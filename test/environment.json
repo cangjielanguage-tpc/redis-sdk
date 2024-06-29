@@ -1,11 +1,11 @@
 {
-    "redisServiceType": "single_instance",
+    "redisServiceType": "sentinels",
     "single_instance": {
-        "host": "127.0.0.1",
+        "host": "192.168.1.95",
         "port": "6379"
     },
     "sentinels": {
-        "sentinelAddresses": "127.0.0.1:26379,127.0.0.1:26380,127.0.0.1:26381",
+        "sentinelAddresses": "192.168.1.95:26379,192.168.1.95:26380,192.168.1.95:26381",
         "masterName": "mymaster",
         "sentinelPassword": "",
         "sentinelUser": ""

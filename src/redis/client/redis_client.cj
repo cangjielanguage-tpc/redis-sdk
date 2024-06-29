@@ -46,6 +46,10 @@ public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommand
 
     private let sentinelCommands: SentinelCommandsImpl
 
+    private let transactionCommands: TransactionCommandsImpl
+
+    private var redisTransaction: ?RedisTransaction = None
+
     private var isInWatch: Bool = false
 
     public init(clientConfig: RedisClientConfigBase, commandExecutor: CommandExecutor) {
@@ -59,6 +63,7 @@ public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommand
         this.pubsubCommands = PubSubCommandsImpl(commandExecutor)
         this.serverCommands = ServerCommandsImpl(commandExecutor, clientConfig.shutdownTimeout)
         this.sentinelCommands = SentinelCommandsImpl(commandExecutor)
+        this.transactionCommands = TransactionCommandsImpl(commandExecutor)
     }
 
     public func getAclCommands(): AclCommands {
@@ -676,6 +681,41 @@ public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommand
         return sentinelCommands.sentinelSet(masterName, parameterMap)
     }
 
+    public func multi(): Transaction {
+        checkIsInMulti()
+        var transaction = RedisTransaction(this, this.getCommandExecutor())
+        this.redisTransaction = transaction
+        return transaction
+    }
+
+    public func watch(keys: Array<String>): String {
+        checkIsInMulti()
+        var status = transactionCommands.watch(keys)
+        isInWatch = true
+        return status
+    }
+
+    public func unwatch(): String {
+        checkIsInMulti()
+        let status = transactionCommands.unwatch()
+        isInWatch = false
+        return status
+    }
+
+    public func resetState() {
+        if (isInWatch) {
+            transactionCommands.unwatch()
+            isInWatch = false
+        }
+        if (let Some(transaction) <- this.redisTransaction) {
+            transaction.close()
+        }
+        this.redisTransaction = None
+    }
+
     public func checkIsInMulti(): Unit {
+        if (let Some(transaction) <- this.redisTransaction) {
+            throw RedisException("Cannot use redis_sdk when in Multi. Please use Transaction or reset redis_sdk state.")
+        }
     }
 }

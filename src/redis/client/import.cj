@@ -42,7 +42,6 @@ from std import sync.ReentrantReadWriteMutex
 from std import sync.Monitor
 from std import sync.IllegalSynchronizationStateException
 from std import sync.Timer
-from std import sync.sleep
 from std import time.DateTime
 from std import time.{Duration, DurationExtension}
 from hyperion import hyperion.logadapter.*

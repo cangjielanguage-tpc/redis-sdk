@@ -68,6 +68,8 @@ public class RedisCommandBuilder {
 
     private static let stringCommandsBuilder = StringCommandsBuilderImpl()
 
+    private static let transactionCommandsBuilder = TransactionCommandsBuilderImpl()
+
     private init() {
     }
 
@@ -1998,6 +2000,26 @@ public class RedisCommandBuilder {
 
     public static func strlen(key: String): ParameterizedRedisCommand<Int64> {
         return stringCommandsBuilder.strlen(key)
+    }
+
+    public static func multi(): ParameterizedRedisCommand<String> {
+        return transactionCommandsBuilder.multi()
+    }
+
+    public static func exec(): ParameterizedRedisCommand<ArrayList<RedisMessage>> {
+        return transactionCommandsBuilder.exec()
+    }
+
+    public static func discard(): ParameterizedRedisCommand<String> {
+        return transactionCommandsBuilder.discard()
+    }
+
+    public static func watch(keys: Array<String>): ParameterizedRedisCommand<String> {
+        return transactionCommandsBuilder.watch(keys)
+    }
+
+    public static func unwatch(): ParameterizedRedisCommand<String> {
+        return transactionCommandsBuilder.unwatch()
     }
 
     public static func spublish(channel: String, message: String): ParameterizedRedisCommand<Int64> {
