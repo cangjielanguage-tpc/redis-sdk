@@ -42,6 +42,8 @@ public abstract class RedisClientConfigBase {
 
     private var waitConnectionTimeoutVal: Duration = Duration.second * 30
 
+    private var checkSubscribeMessageIntervalVal: Duration = Duration.second * 30
+
     // 每个Socket连接使用专有的写线程
     private var asyncWriteVal: Bool = false
 
@@ -95,6 +97,10 @@ public abstract class RedisClientConfigBase {
 
     private var threadIdleTimeoutVal: Duration = Duration.minute * 2
 
+    /**
+     * 持久化订阅的最大恢复时间
+     */
+    private var maxSubscriberRecoverDurationVal = Duration.minute * 20
 
     /**
      * 持久化订阅每分钟尝试的恢复次数
@@ -178,6 +184,15 @@ public abstract class RedisClientConfigBase {
         }
         set(value) {
             this.waitConnectionTimeoutVal = value
+        }
+    }
+
+    public mut prop checkSubscribeMessageInterval: Duration {
+        get() {
+            return checkSubscribeMessageIntervalVal
+        }
+        set(value) {
+            this.checkSubscribeMessageIntervalVal = value
         }
     }
 
@@ -349,6 +364,15 @@ public abstract class RedisClientConfigBase {
         }
     }
 
+    public mut prop maxSubscriberRecoverDuration: Duration {
+        get() {
+            return maxSubscriberRecoverDurationVal
+        }
+        set(value) {
+            this.maxSubscriberRecoverDurationVal = value
+        }
+    }
+
     public mut prop recoverAttemptsPerMinute: Int64 {
         get() {
             return recoverAttemptsPerMinuteVal
@@ -501,6 +525,7 @@ public abstract class RedisClientConfigBase {
 
         hashCode = hashCode + prime * shutdownTimeoutVal.hashCode()
         hashCode = hashCode + prime * waitConnectionTimeoutVal.hashCode()
+        hashCode = hashCode + prime * checkSubscribeMessageIntervalVal.hashCode()
         hashCode = hashCode + prime * asyncWriteVal.hashCode()
 
         if (let Some(receiveBufferSize) <- receiveBufferSizeVal) {
@@ -581,6 +606,10 @@ public abstract class RedisClientConfigBase {
         }
 
         if (waitConnectionTimeoutVal != other.waitConnectionTimeoutVal) {
+            return false
+        }
+
+        if (checkSubscribeMessageIntervalVal != other.checkSubscribeMessageIntervalVal) {
             return false
         }
 
@@ -682,6 +711,7 @@ public abstract class RedisClientConfigBase {
         other.clientName = this.clientName
         other.shutdownTimeout = this.shutdownTimeout
         other.waitConnectionTimeout = this.waitConnectionTimeout
+        other.checkSubscribeMessageInterval = this.checkSubscribeMessageInterval
         other.asyncWrite = this.asyncWrite
         other.receiveBufferSize = this.receiveBufferSize
         other.sendBufferSize = this.sendBufferSize
@@ -698,6 +728,7 @@ public abstract class RedisClientConfigBase {
         other.maxThreads = this.maxThreads
         other.minThreads = this.minThreads
         other.threadIdleTimeout = this.threadIdleTimeout
+        other.maxSubscriberRecoverDuration = this.maxSubscriberRecoverDuration
         other.recoverAttemptsPerMinute = this.recoverAttemptsPerMinute
         other.objectPoolLifo = this.objectPoolLifo
         other.testOnCreate = this.testOnCreate

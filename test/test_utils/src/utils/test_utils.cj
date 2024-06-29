@@ -40,6 +40,8 @@ from redis_sdk import redis.client.UnifiedRedisClient
 from redis_sdk import redis.client.RedisClientBuilder
 from redis_sdk import redis.client.RedisClientConfigBase
 from redis_sdk import redis.client.RedisClientConfig
+from redis_sdk import redis.client.RedisSubscriber
+from redis_sdk import redis.client.RedisSubscriberBuilder
 
 public class TestUtils {
     private static var password: ?String = None
@@ -49,6 +51,7 @@ public class TestUtils {
     private static var unifiedRedisClient: ?UnifiedRedisClient = None
     // RedisClient，连接单实例，或者哨兵模式中的master实例和集群模式中的单个实例，支持所有命令的执行
     private static var redisClient: ?RedisClient = None
+    private static var redisSubscriber: ?RedisSubscriber = None
 
     private static let mutex = ReentrantMutex()
 
@@ -120,6 +123,34 @@ public class TestUtils {
         }
 
         throw RedisException("Could not build RedisClient")
+    }
+
+    public static func getRedisSubscriber() {
+        if (let Some(redisSubscriber) <- TestUtils.redisSubscriber) {
+            // 先使用缓存的RedisSubscriber
+            return redisSubscriber
+        }
+
+        synchronized(mutex) {
+            if (let Some(redisSubscriber) <- TestUtils.redisSubscriber) {
+                return redisSubscriber
+            }
+
+            // 没有缓存RedisSubscriber，创建新的RedisSubscriber
+            let createdRedisSubscriber = buildRedisSubscriber()
+            TestUtils.redisSubscriber = createdRedisSubscriber
+            return createdRedisSubscriber
+        }
+    }
+
+    private static func buildRedisSubscriber() {
+        let redisClientConfig = getRedisClientConfig()
+        if (let Some(redisClientConfig) <- redisClientConfig as RedisClientConfig) {
+            let builder = RedisSubscriberBuilder.builder(redisClientConfig)
+            return builder.build()
+        }
+
+        throw RedisException("Could not build RedisSubscriber")
     }
 
     private static func getConfigJsonValue(path: Path): JsonObject {

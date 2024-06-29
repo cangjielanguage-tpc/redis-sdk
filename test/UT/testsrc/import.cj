@@ -39,6 +39,8 @@ from redis_sdk import redis.client.commands.*
 from redis_sdk import redis.client.commands.impl.RedisCommandBuilder
 from redis_sdk import redis.client.RedisClient
 from redis_sdk import redis.client.RedisClientBuilder
+from redis_sdk import redis.client.RedisSubscriber
+from redis_sdk import redis.client.RedisSubscriberBuilder
 from redis_sdk import redis.client.RedisClientConfig
 from redis_sdk import redis.client.UnifiedRedisClient
 from redis_sdk_test_utils import utils.TestUtils
