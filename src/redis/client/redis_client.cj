@@ -26,7 +26,7 @@ package redis.client
 /**
  * RedisClient, 支持执行所有命令，包括哨兵模式和集群模式的管理命令。
  */
-public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommands & ControlCommands & DataBaseCommands & ModuleCommands & PubSubCommands & ServerCommands & SentinelCommands & ClusterCommands {
+public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommands & ControlCommands & DataBaseCommands & ModuleCommands & PubSubCommands & ServerCommands & SentinelCommands & ClusterCommands & ShardPubSubCommands {
     private let clusterCommands: ClusterCommandsImpl
 
     private let commandCommands: CommandCommandsImpl
@@ -47,6 +47,8 @@ public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommand
 
     private let sentinelCommands: SentinelCommandsImpl
 
+    private let shardPubSubCommands: ShardPubSubCommandsImpl
+
     private let transactionCommands: TransactionCommandsImpl
 
     private var redisTransaction: ?RedisTransaction = None
@@ -65,6 +67,7 @@ public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommand
         this.pubsubCommands = PubSubCommandsImpl(commandExecutor)
         this.serverCommands = ServerCommandsImpl(commandExecutor, clientConfig.shutdownTimeout)
         this.sentinelCommands = SentinelCommandsImpl(commandExecutor)
+        this.shardPubSubCommands = ShardPubSubCommandsImpl(commandExecutor)
         this.transactionCommands = TransactionCommandsImpl(commandExecutor)
     }
 
@@ -626,6 +629,21 @@ public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommand
     public func latencyDoctor(): String {
         checkIsInMulti()
         return serverCommands.latencyDoctor()
+    }
+
+    public func pubsubShardChannels(): ArrayList<String> {
+        checkIsInMulti()
+        return shardPubSubCommands.pubsubShardChannels()
+    }
+
+    public func pubsubShardChannels(pattern: String): ArrayList<String> {
+        checkIsInMulti()
+        return shardPubSubCommands.pubsubShardChannels(pattern)
+    }
+
+    public func pubsubShardNumSub(channels: Array<String>): HashMap<String, Int64> {
+        checkIsInMulti()
+        return shardPubSubCommands.pubsubShardNumSub(channels)
     }
 
     public func sentinelFailover(masterName: String): String {

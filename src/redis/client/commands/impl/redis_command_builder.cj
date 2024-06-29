@@ -64,6 +64,8 @@ public class RedisCommandBuilder {
 
     private static let setCommandsBuilderImpl = SetCommandsBuilderImpl()
 
+    private static let shardPubSubCommandBuilder = ShardPubSubCommandBuilderImpl()
+
     private static let sortedSetCommandsBuilderImpl = SortedSetCommandsBuilderImpl()
 
     private static let streamCommandsBuilderImpl = StreamCommandsBuilderImpl()
@@ -1538,6 +1540,18 @@ public class RedisCommandBuilder {
     public static func sscan(key: String, cursor: String, params: ScanParams): ParameterizedRedisCommand<(String, 
         ArrayList<String>)> {
         return setCommandsBuilderImpl.sscan(key, cursor, params)
+    }
+
+    public static func pubsubShardChannels(): ParameterizedRedisCommand<ArrayList<String>> {
+        return shardPubSubCommandBuilder.pubsubShardChannels()
+    }
+
+    public static func pubsubShardChannels(pattern: String): ParameterizedRedisCommand<ArrayList<String>> {
+        return shardPubSubCommandBuilder.pubsubShardChannels(pattern)
+    }
+
+    public static func pubsubShardNumSub(channels: Array<String>): ParameterizedRedisCommand<HashMap<String, Int64>> {
+        return shardPubSubCommandBuilder.pubsubShardNumSub(channels)
     }
 
     public static func bzmpop(timeout: Int64, args: SortedSetOption, keys: Array<String>): ParameterizedRedisCommand<?(String, 
