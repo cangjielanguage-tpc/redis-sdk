@@ -40,8 +40,11 @@ from redis_sdk import redis.client.UnifiedRedisClient
 from redis_sdk import redis.client.RedisClientBuilder
 from redis_sdk import redis.client.RedisClientConfigBase
 from redis_sdk import redis.client.RedisClientConfig
+from redis_sdk import redis.client.SentinelRedisClientBuilder
 from redis_sdk import redis.client.RedisSubscriber
 from redis_sdk import redis.client.RedisSubscriberBuilder
+from redis_sdk import redis.client.SentinelRedisClientConfig
+from redis_sdk import redis.client.SentinelRedisSubscriberBuilder
 
 public class TestUtils {
     private static var password: ?String = None
@@ -89,6 +92,9 @@ public class TestUtils {
         if (let Some(redisClientConfig) <- redisClientConfig as RedisClientConfig) {
             let builder = RedisClientBuilder.builder(redisClientConfig)
             return builder.build()
+        } else if (let Some(sentinelConfig) <- redisClientConfig as SentinelRedisClientConfig) {
+            let builder = SentinelRedisClientBuilder.builder(sentinelConfig)
+            return builder.build()
         }
 
         throw RedisException("Could not build RedisClient")
@@ -120,6 +126,33 @@ public class TestUtils {
         if (let Some(redisClientConfig) <- redisClientConfig as RedisClientConfig) {
             let builder = RedisClientBuilder.builder(redisClientConfig)
             return builder.build()
+        } else if (let Some(sentinelConfig) <- redisClientConfig as SentinelRedisClientConfig) {
+            let sentinelInstanceConfig = RedisClientConfig()
+            sentinelConfig.cloneTo(sentinelInstanceConfig)
+            if (sentinelConfig.getSentinelHostAndPorts().size > 0) {
+                let hostAndPort = sentinelConfig.getSentinelHostAndPorts()[0]
+                // 使用Sentinel实例的用户名、密码、主机名和端口
+                sentinelInstanceConfig.user = sentinelConfig.sentinelUser
+                sentinelInstanceConfig.password = sentinelConfig.sentinelPassword
+                sentinelInstanceConfig.host = hostAndPort.host
+                sentinelInstanceConfig.port = hostAndPort.port
+                let builder = RedisClientBuilder.builder(sentinelInstanceConfig)
+                let sentinelInstanceClient = builder.build()
+
+                // 获取master的地址
+                if (let Some((address, port)) <- sentinelInstanceClient.sentinelGetMasterAddrByName(
+                    sentinelConfig.masterName)) {
+                    let masterInstanceConfig = RedisClientConfig()
+                    sentinelConfig.cloneTo(masterInstanceConfig)
+                    // 使用Master实例的用主机名和端口, Master实例的用户名、密码已经在clone时复制过去
+                    masterInstanceConfig.host = address
+                    masterInstanceConfig.port = UInt16.parse(port)
+
+                    let builder = RedisClientBuilder.builder(masterInstanceConfig)
+                    let masterInstanceClient = builder.build()
+                    return masterInstanceClient
+                }
+            }
         }
 
         throw RedisException("Could not build RedisClient")
@@ -147,6 +180,9 @@ public class TestUtils {
         let redisClientConfig = getRedisClientConfig()
         if (let Some(redisClientConfig) <- redisClientConfig as RedisClientConfig) {
             let builder = RedisSubscriberBuilder.builder(redisClientConfig)
+            return builder.build()
+        } else if (let Some(sentinelConfig) <- redisClientConfig as SentinelRedisClientConfig) {
+            let builder = SentinelRedisSubscriberBuilder.builder(sentinelConfig)
             return builder.build()
         }
 
@@ -276,6 +312,11 @@ public class TestUtils {
                 } else {
                     throw Exception("Single instance config is not provided")
                 }
+                case "sentinels" => if (let Some(sentinels) <- jsonObj.get("sentinels")) {
+                    return createSentinelRedisClientConfig(sentinels.asObject())
+                } else {
+                    throw Exception("Sentinels config is not provided")
+                }
                 case _ => throw Exception("Unsupported redisServiceType: ${redisServiceType}")
             }
         } else {
@@ -301,6 +342,46 @@ public class TestUtils {
         }
 
         return redisClientConfig
+    }
+
+    /**
+     * 创建连接哨兵模式Redis的配置
+     */
+    private static func createSentinelRedisClientConfig(jsonObj: JsonObject): SentinelRedisClientConfig {
+        let masterName: String
+        if (let Some(jsonValue) <- jsonObj.get("masterName")) {
+            masterName = getValue(jsonValue)
+        } else {
+            throw Exception("masterName is required")
+        }
+
+        let sentinelClientConfig = SentinelRedisClientConfig(masterName)
+        if (let Some(jsonValue) <- jsonObj.get("sentinelAddresses")) {
+            let sentinelAddresses = getValue(jsonValue)
+            let allAddresss = sentinelAddresses.split(",")
+            for (address in allAddresss) {
+                let hostAndPort = address.split(":")
+                sentinelClientConfig.addSentinelHostAndPort(HostAndPort(hostAndPort[0], UInt16.parse(hostAndPort[1])))
+            }
+        } else {
+            throw Exception("sentinelAddresses is required")
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("sentinelUser")) {
+            let sentinelUser = getValue(jsonValue)
+            if (!sentinelUser.isAsciiBlank()) {
+                sentinelClientConfig.sentinelUser = sentinelUser
+            }
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("sentinelPassword")) {
+            let sentinelPassword = getValue(jsonValue)
+            if (!sentinelPassword.isAsciiBlank()) {
+                sentinelClientConfig.sentinelPassword = sentinelPassword.toArray()
+            }
+        }
+
+        return sentinelClientConfig
     }
 
     private static func findEnvironmentConfigFile(currentDir: Directory): Path {
