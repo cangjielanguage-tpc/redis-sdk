@@ -1,0 +1,353 @@
+/**
+ * Copyright 2024 Beijing Baolande Software Corporation
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Runtime Library Exception to the Apache 2.0 License:
+ *
+ * As an exception, if you use this Software to compile your source code and
+ * portions of this Software are embedded into the binary product as a result,
+ * you may redistribute such product without providing attribution as would
+ * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
+ */
+
+package utils
+
+from encoding import json.stream.*
+from encoding import json.*
+from std import fs.*
+from std import collection.*
+from std import convert.*
+from std import sync.ReentrantMutex
+from std import time.{Duration, DurationExtension}
+from std import fs.Path
+from std import fs.OpenOption
+from redis_sdk import redis.client.api.RedisException
+from redis_sdk import redis.client.api.ProtocolVersion
+from redis_sdk import redis.client.api.HostAndPort
+from redis_sdk import redis.client.RedisClient
+from redis_sdk import redis.client.UnifiedRedisClient
+from redis_sdk import redis.client.RedisClientBuilder
+from redis_sdk import redis.client.RedisClientConfigBase
+from redis_sdk import redis.client.RedisClientConfig
+
+public class TestUtils {
+    private static var password: ?String = None
+    private static var clientConfig: ?RedisClientConfigBase = None
+
+    // UnifiedRedisClient，支持哨兵模式/集群模式和单实例共有的命令执行
+    private static var unifiedRedisClient: ?UnifiedRedisClient = None
+    // RedisClient，连接单实例，或者哨兵模式中的master实例和集群模式中的单个实例，支持所有命令的执行
+    private static var redisClient: ?RedisClient = None
+
+    private static let mutex = ReentrantMutex()
+
+    public static func getPassword(): ?String {
+        return password
+    }
+
+    public static func getClientConfig(): ?RedisClientConfigBase {
+        return clientConfig
+    }
+
+    public static func getUnifiedRedisClient(): UnifiedRedisClient {
+        if (let Some(unifiedRedisClient) <- TestUtils.unifiedRedisClient) {
+            // 先使用缓存的RedisClient
+            return unifiedRedisClient
+        }
+
+        synchronized(mutex) {
+            if (let Some(unifiedRedisClient) <- TestUtils.unifiedRedisClient) {
+                return unifiedRedisClient
+            }
+
+            // 没有缓存RedisClient，创建新的RedisClient
+            let createdUnifiedRedisClient = buildUnifiedRedisClient()
+            TestUtils.unifiedRedisClient = createdUnifiedRedisClient
+            return createdUnifiedRedisClient
+        }
+    }
+
+    /**
+     * 新建UnifiedRedisClient
+     */
+    public static func buildUnifiedRedisClient() {
+        let redisClientConfig = getRedisClientConfig()
+        if (let Some(redisClientConfig) <- redisClientConfig as RedisClientConfig) {
+            let builder = RedisClientBuilder.builder(redisClientConfig)
+            return builder.build()
+        }
+
+        throw RedisException("Could not build RedisClient")
+    }
+
+    public static func getRedisClient(): RedisClient {
+        if (let Some(redisClient) <- TestUtils.redisClient) {
+            // 先使用缓存的RedisClient
+            return redisClient
+        }
+
+        synchronized(mutex) {
+            if (let Some(redisClient) <- TestUtils.redisClient) {
+                return redisClient
+            }
+
+            // 没有缓存RedisClient，创建新的RedisClient
+            let createdRedisClient = buildRedisClient()
+            TestUtils.redisClient = createdRedisClient
+            return createdRedisClient
+        }
+    }
+
+    /**
+     * 新建RedisClient
+     */
+    public static func buildRedisClient(): RedisClient {
+        let redisClientConfig = getRedisClientConfig()
+        if (let Some(redisClientConfig) <- redisClientConfig as RedisClientConfig) {
+            let builder = RedisClientBuilder.builder(redisClientConfig)
+            return builder.build()
+        }
+
+        throw RedisException("Could not build RedisClient")
+    }
+
+    private static func getConfigJsonValue(path: Path): JsonObject {
+        let file = File(path, OpenOption.Open(true, false))
+        let size = file.length
+
+        try {
+            let buffer = Array<Byte>(size, item: 0)
+
+            var readCount = 0
+            var totalReadCount = 0
+            while (totalReadCount <= size) {
+                readCount = file.read(buffer)
+                totalReadCount += size
+            }
+
+            let jsonExp = String.fromUtf8(buffer)
+            let jsonVal = JsonValue.fromStr(jsonExp)
+            let jsonObj = jsonVal.asObject()
+            return jsonObj
+        } finally {
+            file.close()
+        }
+    }
+
+    public static func getRedisClientConfig(): RedisClientConfigBase {
+        if (let Some(clientConfig) <- TestUtils.clientConfig) {
+            return clientConfig
+        }
+
+        synchronized(mutex) {
+            if (let Some(clientConfig) <- TestUtils.clientConfig) {
+                return clientConfig
+            }
+
+            let localClientConfig = buildRedisClientConfig()
+            TestUtils.clientConfig = localClientConfig
+            return localClientConfig
+        }
+    }
+
+    private static func buildRedisClientConfig(): RedisClientConfigBase {
+        let path = findEnvironmentConfigFile(Directory("."))
+        let jsonObj = getConfigJsonValue(path)
+        let redisClientConfig = createRedisClientConfig(jsonObj)
+
+        if (let Some(jsonValue) <- jsonObj.get("respVersion")) {
+            redisClientConfig.respVersion = ProtocolVersion.fromInteger(Int64.parse(getValue(jsonValue)))
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("user")) {
+            let user = getValue(jsonValue)
+            if (!user.isAsciiBlank()) {
+                redisClientConfig.user = user
+            }
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("password")) {
+            let password = getValue(jsonValue)
+            if (!password.isAsciiBlank()) {
+                redisClientConfig.password = password.toArray()
+                TestUtils.password = password
+            }
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("waitConnectionTimeoutInSeconds")) {
+            redisClientConfig.waitConnectionTimeout = Int64.parse(getValue(jsonValue)) * Duration.second
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("receiveBufferSize")) {
+            redisClientConfig.receiveBufferSize = Int64.parse(getValue(jsonValue))
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("sendBufferSize")) {
+            redisClientConfig.sendBufferSize = Int64.parse(getValue(jsonValue))
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("noDelay")) {
+            redisClientConfig.noDelay = Bool.parse(getValue(jsonValue))
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("lingerInMills")) {
+            redisClientConfig.linger = Int64.parse(getValue(jsonValue)) * Duration.millisecond
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("readTimeoutInSeconds")) {
+            redisClientConfig.readTimeout = Int64.parse(getValue(jsonValue)) * Duration.second
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("writeTimeoutInSeconds")) {
+            redisClientConfig.writeTimeout = Int64.parse(getValue(jsonValue)) * Duration.second
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("idleTimeoutInSeconds")) {
+            redisClientConfig.idleTimeout = Int64.parse(getValue(jsonValue)) * Duration.second
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("threadPoolName")) {
+            redisClientConfig.threadPoolName = getValue(jsonValue)
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("maxThreads")) {
+            redisClientConfig.maxThreads = Int64.parse(getValue(jsonValue))
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("minThreads")) {
+            redisClientConfig.minThreads = Int64.parse(getValue(jsonValue))
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("threadIdleTimeoutInSeconds")) {
+            redisClientConfig.threadIdleTimeout = Int64.parse(getValue(jsonValue)) * Duration.second
+        }
+
+        return redisClientConfig
+    }
+
+    private static func createRedisClientConfig(jsonObj: JsonObject): RedisClientConfigBase {
+        if (let Some(jsonValue) <- jsonObj.get("redisServiceType")) {
+            let redisServiceType = getValue(jsonValue)
+            match (redisServiceType) {
+                case "single_instance" => if (let Some(single_instance) <- jsonObj.get("single_instance")) {
+                    return createSingleInstanceRedisClientConfig(single_instance.asObject())
+                } else {
+                    throw Exception("Single instance config is not provided")
+                }
+                case _ => throw Exception("Unsupported redisServiceType: ${redisServiceType}")
+            }
+        } else {
+            throw Exception("redisServiceType is required")
+        }
+    }
+
+    /**
+     * 创建连接单个Redis服务的配置
+     */
+    private static func createSingleInstanceRedisClientConfig(jsonObj: JsonObject): RedisClientConfig {
+        let redisClientConfig = RedisClientConfig()
+        if (let Some(jsonValue) <- jsonObj.get("host")) {
+            redisClientConfig.host = getValue(jsonValue)
+        } else {
+            throw Exception("host is required")
+        }
+
+        if (let Some(jsonValue) <- jsonObj.get("port")) {
+            redisClientConfig.port = UInt16.parse(getValue(jsonValue))
+        } else {
+            throw Exception("port is required")
+        }
+
+        return redisClientConfig
+    }
+
+    private static func findEnvironmentConfigFile(currentDir: Directory): Path {
+        let path = currentDir.info.path
+        let environmentPath = path.join("environment.json")
+        try {
+            if (File.exists(environmentPath)) {
+                return environmentPath
+            }
+        } catch (ex: FSException) {
+            ex.printStackTrace()
+        }
+
+        var checkDirInfo = currentDir.info
+        while (let Some(parentInfo) <- checkDirInfo.parentDirectory) {
+            let environmentPath = parentInfo.path.join("environment.json")
+            try {
+                if (File.exists(environmentPath)) {
+                    return environmentPath
+                }
+            } catch (ex: FSException) {
+                ex.printStackTrace()
+            }
+
+            checkDirInfo = parentInfo
+        }
+
+        throw Exception("Could not find file: environment.json")
+    }
+
+    private static func getValue(jsonValue: JsonValue): String {
+        match (jsonValue.kind()) {
+            case JsString => if (let Some(jsonStr) <- jsonValue as JsonString) {
+                return jsonStr.getValue()
+            } else {
+                throw RedisException("Only JsString type is accept")
+            }
+
+            case _ => throw RedisException("Only JsString type is accept")
+        }
+    }
+
+    public static func generateLengthedString(size: Int64): String {
+        var i = 0
+        let builder = StringBuilder(size)
+        while (i < size) {
+            builder.append(Char(b'0' + UInt8(i % 75)))
+            builder.append()
+            i++
+        }
+
+        return builder.toString()
+    }
+
+    public static func deleteKey(redisClient: UnifiedRedisClient, key: String) {
+        try {
+            println("DEL ${key}")
+            var status = redisClient.del(key)
+            println(status)
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+    }
+
+    public static func extractToNoneOptionList(srcArray: ArrayList<?String>) {
+        let result = ArrayList<String>()
+        for (item in srcArray) {
+            if (let Some(item) <- item) {
+                result.append(item)
+            } else {
+                throw Exception("None Value")
+            }
+        }
+
+        return result
+    }
+
+    public static func deviationTime(expireTime: Int64): Int64 {
+        return (expireTime * 110) / 100
+    }
+}

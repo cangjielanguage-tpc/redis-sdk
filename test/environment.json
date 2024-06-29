@@ -1,0 +1,22 @@
+{
+    "redisServiceType": "single_instance",
+    "single_instance": {
+        "host": "127.0.0.1",
+        "port": "6379"
+    },
+    "user": "",
+    "password": "mypassword",
+    "respVersion": "3",
+    "waitConnectionTimeoutInSeconds": "30",
+    "receiveBufferSize": "32768",
+    "sendBufferSize": "32768",
+    "noDelay": "true",
+    "lingerInMills": "100",
+    "readTimeoutInSeconds": "60",
+    "writeTimeoutInSeconds": "30",
+    "idleTimeoutInSeconds": "1200",
+    "threadPoolName": "redis-client",
+    "maxThreads": "10",
+    "minThreads": "0",
+    "threadIdleTimeoutInSeconds": "1200"
+}
