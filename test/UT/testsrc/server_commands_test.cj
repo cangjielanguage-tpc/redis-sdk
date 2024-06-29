@@ -330,6 +330,10 @@ public class ServerCommandsTest {
     @TestCase
     public func testSlaveofNoOne(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         try {
             println("SLAVEOF NO ONE")
             let result = client.slaveofNoOne()
@@ -344,6 +348,10 @@ public class ServerCommandsTest {
     @TestCase
     public func testReplicaofNoOne(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         try {
             println("REPLICAOF NO ONE")
             let result = client.replicaofNoOne()

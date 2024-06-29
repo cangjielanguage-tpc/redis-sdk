@@ -26,7 +26,8 @@ package redis.client
 /**
  * RedisClient, 支持执行所有命令，包括哨兵模式和集群模式的管理命令。
  */
-public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommands & ControlCommands & DataBaseCommands & ModuleCommands & PubSubCommands & ServerCommands & SentinelCommands  {
+public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommands & ControlCommands & DataBaseCommands & ModuleCommands & PubSubCommands & ServerCommands & SentinelCommands & ClusterCommands {
+    private let clusterCommands: ClusterCommandsImpl
 
     private let commandCommands: CommandCommandsImpl
 
@@ -54,6 +55,7 @@ public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommand
 
     public init(clientConfig: RedisClientConfigBase, commandExecutor: CommandExecutor) {
         super(clientConfig, commandExecutor)
+        this.clusterCommands = ClusterCommandsImpl(commandExecutor)
         this.commandCommands = CommandCommandsImpl(commandExecutor)
         this.configCommands = ConfigCommandsImpl(commandExecutor)
         this.controlCommands = ControlCommandsImpl(commandExecutor)
@@ -679,6 +681,176 @@ public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommand
     public func sentinelSet(masterName: String, parameterMap: Map<String, String>): String {
         checkIsInMulti()
         return sentinelCommands.sentinelSet(masterName, parameterMap)
+    }
+
+    public func asking(): String {
+        checkIsInMulti()
+        return clusterCommands.asking()
+    }
+
+    public func clusterAddSlots(slots: Array<Int64>): String {
+        checkIsInMulti()
+        return clusterCommands.clusterAddSlots(slots)
+    }
+
+    public func clusterAddSlotsRange(ranges: Array<Int64>): String {
+        checkIsInMulti()
+        return clusterCommands.clusterAddSlotsRange(ranges)
+    }
+
+    public func clusterBumpEpoch(): String {
+        checkIsInMulti()
+        return clusterCommands.clusterBumpEpoch()
+    }
+
+    public func clusterCountFailureReports(nodeId: String): Int64 {
+        checkIsInMulti()
+        return clusterCommands.clusterCountFailureReports(nodeId)
+    }
+
+    public func clusterCountKeysInSlot(slot: Int64): Int64 {
+        checkIsInMulti()
+        return clusterCommands.clusterCountKeysInSlot(slot)
+    }
+
+    public func clusterDelSlots(slots: Array<Int64>): String {
+        checkIsInMulti()
+        return clusterCommands.clusterDelSlots(slots)
+    }
+
+    public func clusterDelSlotsRange(ranges: Array<Int64>): String {
+        checkIsInMulti()
+        return clusterCommands.clusterDelSlotsRange(ranges)
+    }
+
+    public func clusterFailover(): String {
+        checkIsInMulti()
+        return clusterCommands.clusterFailover()
+    }
+
+    public func clusterFailover(failoverOption: ClusterFailoverOption): String {
+        checkIsInMulti()
+        return clusterCommands.clusterFailover(failoverOption)
+    }
+
+    public func clusterFlushSlots(): String {
+        checkIsInMulti()
+        return clusterCommands.clusterFlushSlots()
+    }
+
+    public func clusterForget(nodeId: String): String {
+        checkIsInMulti()
+        return clusterCommands.clusterForget(nodeId)
+    }
+
+    public func clusterGetKeysInSlot(slot: Int64, count: Int64): ArrayList<String> {
+        checkIsInMulti()
+        return clusterCommands.clusterGetKeysInSlot(slot, count)
+    }
+
+    public func clusterInfo(): String {
+        checkIsInMulti()
+        return clusterCommands.clusterInfo()
+    }
+
+    public func clusterKeySlot(key: String): Int64 {
+        checkIsInMulti()
+        return clusterCommands.clusterKeySlot(key)
+    }
+
+    public func clusterLinks(): ArrayList<HashMap<String, ?Any>> {
+        checkIsInMulti()
+        return clusterCommands.clusterLinks()
+    }
+
+    public func clusterMeet(ip: String, port: Int64) {
+        checkIsInMulti()
+        return clusterCommands.clusterMeet(ip, port)
+    }
+
+    public func clusterMyId(): ?String {
+        checkIsInMulti()
+        return clusterCommands.clusterMyId()
+    }
+
+    public func clusterMyShardId(): String {
+        checkIsInMulti()
+        return clusterCommands.clusterMyShardId()
+    }
+
+    public func clusterNodes(): String {
+        checkIsInMulti()
+        return clusterCommands.clusterNodes()
+    }
+
+    public func clusterReplicas(nodeId: String): ArrayList<String> {
+        checkIsInMulti()
+        return clusterCommands.clusterReplicas(nodeId)
+    }
+
+    public func clusterReplicate(nodeId: String): String {
+        checkIsInMulti()
+        return clusterCommands.clusterReplicate(nodeId)
+    }
+
+    public func clusterReset(): String {
+        checkIsInMulti()
+        return clusterCommands.clusterReset()
+    }
+
+    public func clusterReset(resetType: ClusterResetType): String {
+        checkIsInMulti()
+        return clusterCommands.clusterReset(resetType)
+    }
+
+    public func clusterSaveConfig(): String {
+        checkIsInMulti()
+        return clusterCommands.clusterSaveConfig()
+    }
+
+    public func clusterSetConfigEpoch(configEpoch: Int64): String {
+        checkIsInMulti()
+        return clusterCommands.clusterSetConfigEpoch(configEpoch)
+    }
+
+    public func clusterSetSlotImporting(slot: Int64, nodeId: String): String {
+        checkIsInMulti()
+        return clusterCommands.clusterSetSlotImporting(slot, nodeId)
+    }
+
+    public func clusterSetSlotMigrating(slot: Int64, nodeId: String): String {
+        checkIsInMulti()
+        return clusterCommands.clusterSetSlotMigrating(slot, nodeId)
+    }
+
+    public func clusterSetSlotNode(slot: Int64, nodeId: String): String {
+        checkIsInMulti()
+        return clusterCommands.clusterSetSlotNode(slot, nodeId)
+    }
+
+    public func clusterSetSlotStable(slot: Int64): String {
+        checkIsInMulti()
+        return clusterCommands.clusterSetSlotStable(slot)
+    }
+
+    public func clusterShards(): ArrayList<ClusterShardInfo> {
+        checkIsInMulti()
+        return clusterCommands.clusterShards()
+    }
+
+    public func readonly(): String {
+        checkIsInMulti()
+        return clusterCommands.readonly()
+    }
+
+    public func readwrite(): String {
+        checkIsInMulti()
+        return clusterCommands.readwrite()
+    }
+
+    public func clusterSlots(): ArrayList<Any> {
+        checkIsInMulti()
+        return clusterCommands.clusterSlots()
     }
 
     public func multi(): Transaction {

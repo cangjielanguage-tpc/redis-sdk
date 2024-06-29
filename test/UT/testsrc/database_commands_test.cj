@@ -32,6 +32,10 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testSelect(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         try {
             println("SELECT 1")
             var result = client.select(1)
@@ -60,6 +64,10 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testDbSize(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let testDbSizeKey1 = "testDbSizeKey1"
         let testDbSizeValue1 = "testDbSizeValue1"
 
@@ -119,6 +127,10 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testFlushDB(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let testFlushDBKey1 = "testFlushDBKey1"
         let testFlushDBValue1 = "testFlushDBValue1"
 
@@ -192,6 +204,10 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testFlushAll(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let testFlushAllKey1 = "testFlushAllKey1"
         let testFlushAllValue1 = "testFlushAllValue1"
 
@@ -255,6 +271,10 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testFlushAllSync(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let testFlushAllKey1 = "testFlushAllKey1"
         let testFlushAllValue1 = "testFlushAllValue1"
 
@@ -318,6 +338,10 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testFlushAllASync(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let testFlushAllKey1 = "testFlushAllKey1"
         let testFlushAllValue1 = "testFlushAllValue1"
 
@@ -381,6 +405,10 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testSwapDB(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let testSwapDBKey1 = "testSwapDBKey1"
         let testSwapDBValue1 = "testSwapDBValue1"
 
@@ -444,6 +472,10 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testCopy(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
 
         let testCopyFromStringKey1 = "testCopyFromStringKey1"
         let testCopyFromStringValue1 = "testCopyFromStringValue1"
@@ -536,6 +568,10 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testMove(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
 
         let testMoveStringKey1 = "testMoveStringKey1"
         let testMoveStringValue1 = "testMoveStringValue1"

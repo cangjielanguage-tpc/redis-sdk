@@ -45,6 +45,9 @@ from redis_sdk import redis.client.RedisSubscriber
 from redis_sdk import redis.client.RedisSubscriberBuilder
 from redis_sdk import redis.client.SentinelRedisClientConfig
 from redis_sdk import redis.client.SentinelRedisSubscriberBuilder
+from redis_sdk import redis.client.ClusterRedisClientConfig
+from redis_sdk import redis.client.ClusterRedisClientBuilder
+from redis_sdk import redis.client.ClusterRedisSubscriberBuilder
 
 public class TestUtils {
     private static var password: ?String = None
@@ -95,6 +98,21 @@ public class TestUtils {
         } else if (let Some(sentinelConfig) <- redisClientConfig as SentinelRedisClientConfig) {
             let builder = SentinelRedisClientBuilder.builder(sentinelConfig)
             return builder.build()
+        } else if (let Some(clusterConfig) <- redisClientConfig as ClusterRedisClientConfig) {
+            if (let Some(unifiedRedisClient) <- TestUtils.unifiedRedisClient) {
+                // 避免ClusterInfoCache缓存配置，导致创建出来的多个客户端为同一个底层连接无法解锁阻塞操作
+                let cloneConfig = clusterConfig.clone()
+                if (let Some(sendBufferSize) <- cloneConfig.sendBufferSize) {
+                    cloneConfig.sendBufferSize = sendBufferSize + 16
+                } else {
+                    cloneConfig.sendBufferSize = 32768
+                }
+                let builder = ClusterRedisClientBuilder.builder(cloneConfig)
+                return builder.build()
+            } else {
+                let builder = ClusterRedisClientBuilder.builder(clusterConfig)
+                return builder.build()
+            }
         }
 
         throw RedisException("Could not build RedisClient")
@@ -153,6 +171,18 @@ public class TestUtils {
                     return masterInstanceClient
                 }
             }
+        } else if (let Some(clusterConfig) <- redisClientConfig as ClusterRedisClientConfig) {
+            let redisClientConfig = RedisClientConfig()
+            clusterConfig.cloneTo(redisClientConfig)
+            if (clusterConfig.getClusterHostAndPorts().size > 0) {
+                if (let Some(hostAndPort) <- clusterConfig.getClusterHostAndPorts().iterator().next()) {
+                    // 随机取一个实例的地址
+                    redisClientConfig.host = hostAndPort.host
+                    redisClientConfig.port = hostAndPort.port
+                    let builder = RedisClientBuilder.builder(redisClientConfig)
+                    return builder.build()
+                }
+            }
         }
 
         throw RedisException("Could not build RedisClient")
@@ -183,6 +213,9 @@ public class TestUtils {
             return builder.build()
         } else if (let Some(sentinelConfig) <- redisClientConfig as SentinelRedisClientConfig) {
             let builder = SentinelRedisSubscriberBuilder.builder(sentinelConfig)
+            return builder.build()
+        } else if (let Some(clusterConfig) <- redisClientConfig as ClusterRedisClientConfig) {
+            let builder = ClusterRedisSubscriberBuilder.builder(clusterConfig)
             return builder.build()
         }
 
@@ -317,6 +350,11 @@ public class TestUtils {
                 } else {
                     throw Exception("Sentinels config is not provided")
                 }
+                case "clusters" => if (let Some(clusters) <- jsonObj.get("clusters")) {
+                    return createClusterRedisClientConfig(clusters.asObject())
+                } else {
+                    throw Exception("Clusters config is not provided")
+                }
                 case _ => throw Exception("Unsupported redisServiceType: ${redisServiceType}")
             }
         } else {
@@ -382,6 +420,25 @@ public class TestUtils {
         }
 
         return sentinelClientConfig
+    }
+
+    /**
+     * 创建连接集群模式的Redis配置
+     */
+    private static func createClusterRedisClientConfig(jsonObj: JsonObject): ClusterRedisClientConfig {
+        let clusterClientConfig = ClusterRedisClientConfig()
+        if (let Some(jsonValue) <- jsonObj.get("clusterAddresses")) {
+            let clusterAddresses = getValue(jsonValue)
+            let allAddresss = clusterAddresses.split(",")
+            for (address in allAddresss) {
+                let hostAndPort = address.split(":")
+                clusterClientConfig.addClusterHostAndPort(HostAndPort(hostAndPort[0], UInt16.parse(hostAndPort[1])))
+            }
+        } else {
+            throw Exception("clusterAddresses is required")
+        }
+
+        return clusterClientConfig
     }
 
     private static func findEnvironmentConfigFile(currentDir: Directory): Path {

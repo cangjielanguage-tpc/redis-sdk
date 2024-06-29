@@ -73,6 +73,37 @@ public open class RedisClusterOperationException <: RedisException {
     }
 }
 
+public open class RedisRedirectionException <: RedisException {
+    private let targetNode: HostAndPort
+    private let slot: Int64
+
+    public RedisRedirectionException(message: String, targetNode: HostAndPort, slot: Int64) {
+        super(message)
+        this.targetNode = targetNode
+        this.slot = slot
+    }
+
+    public func getTargetNode(): HostAndPort {
+        return targetNode
+    }
+
+    public func getSlot(): Int64 {
+        return slot
+    }
+}
+
+public open class RedisMovedDataException <: RedisRedirectionException {
+    public RedisMovedDataException(message: String, targetNode: HostAndPort, slot: Int64) {
+        super(message, targetNode, slot)
+    }
+}
+
+public open class RedisAskDataException <: RedisRedirectionException {
+    public RedisAskDataException(message: String, targetNode: HostAndPort, slot: Int64) {
+        super(message, targetNode, slot)
+    }
+}
+
 public open class RedisBroadcastException <: RedisException {
     let BROADCAST_ERROR_MESSAGE = "A failure occurred while broadcasting the command."
 

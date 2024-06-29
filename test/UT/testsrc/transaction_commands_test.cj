@@ -32,6 +32,10 @@ public class TransactionCommandsTest {
     @TestCase
     public func testMulti(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         client.del("foo")
         let transaction: Transaction = client.multi()
         transaction.appendCommand(RedisCommandBuilder.sadd("foo", "a"))
@@ -55,6 +59,10 @@ public class TransactionCommandsTest {
     @TestCase
     public func testTransactionResponse(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         client.set("string", "foo")
         client.lpush("list", "foo")
         client.hset("hash", "foo", "bar")
@@ -92,6 +100,10 @@ public class TransactionCommandsTest {
     @TestCase
     public func testWatch(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let state = client.watch("mykey", "somekey")
         @Assert("OK", state)
         let transaction = client.multi()
@@ -108,6 +120,10 @@ public class TransactionCommandsTest {
     @TestCase
     public func testUnwatch(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let state = client.watch("mykey", "somekey")
         @Assert("OK", state)
         @Assert("OK", client.unwatch())
@@ -129,6 +145,10 @@ public class TransactionCommandsTest {
     @TestCase
     public func testDiscard(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let transaction = client.multi()
         let resp = transaction.discard()
         @Assert("OK", resp)
@@ -137,6 +157,10 @@ public class TransactionCommandsTest {
     @TestCase
     public func testCloseable(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let transaction: Transaction = client.multi()
 
         transaction.appendCommand(RedisCommandBuilder.set("name", "zhangsan"))

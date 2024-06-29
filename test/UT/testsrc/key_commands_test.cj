@@ -1235,6 +1235,10 @@ public class KeyCommandsTest {
     @TestCase
     public func testSortByPatternAndStore(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- client.getClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let testSortByPatternListKey1 = "testSortByPatternListKey1"
         let testSortByPatternListValue1: Array<String> = ["3", "2", "1"]
         let objectKey1 = "object_1"
@@ -1298,6 +1302,10 @@ public class KeyCommandsTest {
     @TestCase
     public func testSortByGETAndStore(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- client.getClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let testSortGetPatternListKey1 = "testSortGetPatternListKey1"
         let testSortGetPatternListValue1: Array<String> = ["3", "2", "1"]
         let objectKey1 = "object_1"
@@ -1405,6 +1413,10 @@ public class KeyCommandsTest {
     @TestCase
     public func testSortReadOnlyByPattern(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- client.getClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let testSortByPatternListKey1 = "testSortByPatternListKey1"
         let testSortByPatternListValue1: Array<String> = ["3", "2", "1"]
         let objectKey1 = "object_1"
@@ -1451,6 +1463,10 @@ public class KeyCommandsTest {
     @TestCase
     public func testSortReadOnlyByGET(): Unit {
         let client = redisClient.getOrThrow()
+        if (let Some(config) <- client.getClientConfig() as ClusterRedisClientConfig) {
+            @Assert(true)
+            return
+        }
         let testSortGetPatternListKey1 = "testSortGetPatternListKey1"
         let testSortGetPatternListValue1: Array<String> = ["3", "2", "1"]
         let objectKey1 = "object_1"

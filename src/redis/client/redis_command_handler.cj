@@ -52,7 +52,11 @@ public class RedisCommandHandler <: SingularMessageIoFilter {
             }
 
             if (let Some(redisMessage) <- inMessage as RedisMessage) {
-                if (let Some(redisMessage) <- redisMessage as PushesRedisMessage) {
+                if (let Some(redisMessage) <- redisMessage as ErrorRedisMessage) {
+                    if (processClusterException(command, redisMessage.getValue())) {
+                        return
+                    }
+                } else if (let Some(redisMessage) <- redisMessage as PushesRedisMessage) {
                     // 跳过Pushes
                     return
                 }
@@ -162,6 +166,36 @@ public class RedisCommandHandler <: SingularMessageIoFilter {
 
             return createdCommandsQueue
         }
+    }
+
+    private func processClusterException(command: RedisCommand, message: String): Bool {
+        var processed = false
+        if (message.startsWith(RedisConstants.MOVED_PREFIX)) {
+            let movedInfo: Array<String> = parseTargetHostAndSlot(message)
+            command.setException(
+                RedisMovedDataException(
+                    message,
+                    HostAndPort.toHostAndPort(movedInfo[1]),
+                    Int64.parse(movedInfo[0])
+                )
+            )
+            processed = true
+        } else if (message.startsWith(RedisConstants.ASK_PREFIX)) {
+            let askInfo: Array<String> = parseTargetHostAndSlot(message)
+            command.setException(
+                RedisAskDataException(
+                    message,
+                    HostAndPort.toHostAndPort(askInfo[1]),
+                    Int64.parse(askInfo[0])
+                )
+            )
+            processed = true
+        } else if (message.startsWith(RedisConstants.CLUSTERDOWN_PREFIX)) {
+            command.setException(RedisClusterOperationException(message))
+            processed = true
+        }
+
+        return processed
     }
 
     public func removeCommandsQueue(conn: Connection) {

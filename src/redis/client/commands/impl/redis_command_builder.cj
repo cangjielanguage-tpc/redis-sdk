@@ -32,6 +32,8 @@ public class RedisCommandBuilder {
 
     private static let clientCommandsBuilder = ClientCommandsBuilderImpl()
 
+    private static let clusterCommandsBuilder = ClusterCommandsBuilderImpl()
+
     private static let configCommandsBuilder = ConfigCommandsBuilderImpl()
 
     private static let controlCommandsBuilder = ControlCommandsBuilderImpl()
@@ -288,6 +290,142 @@ public class RedisCommandBuilder {
 
     public static func clientNoTouchOff(): ParameterizedRedisCommand<String> {
         return clientCommandsBuilder.clientNoTouchOff()
+    }
+
+    public static func asking(): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.asking()
+    }
+
+    public static func clusterAddSlots(slots: Array<Int64>): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterAddSlots(slots)
+    }
+
+    public static func clusterAddSlotsRange(ranges: Array<Int64>): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterAddSlotsRange(ranges)
+    }
+
+    public static func clusterBumpEpoch(): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterBumpEpoch()
+    }
+
+    public static func clusterCountFailureReports(nodeId: String): ParameterizedRedisCommand<Int64> {
+        return clusterCommandsBuilder.clusterCountFailureReports(nodeId)
+    }
+
+    public static func clusterCountKeysInSlot(slot: Int64): ParameterizedRedisCommand<Int64> {
+        return clusterCommandsBuilder.clusterCountKeysInSlot(slot)
+    }
+
+    public static func clusterDelSlots(slots: Array<Int64>): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterDelSlots(slots)
+    }
+
+    public static func clusterDelSlotsRange(ranges: Array<Int64>): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterDelSlotsRange(ranges)
+    }
+
+    public static func clusterFailover(): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterFailover()
+    }
+
+    public static func clusterFailover(failoverOption: ClusterFailoverOption): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterFailover(failoverOption)
+    }
+
+    public static func clusterFlushSlots(): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterFlushSlots()
+    }
+
+    public static func clusterForget(nodeId: String): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterForget(nodeId)
+    }
+
+    public static func clusterGetKeysInSlot(slot: Int64, count: Int64): ParameterizedRedisCommand<ArrayList<String>> {
+        return clusterCommandsBuilder.clusterGetKeysInSlot(slot, count)
+    }
+
+    public static func clusterInfo(): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterInfo()
+    }
+
+    public static func clusterKeySlot(key: String): ParameterizedRedisCommand<Int64> {
+        return clusterCommandsBuilder.clusterKeySlot(key)
+    }
+
+    public static func clusterLinks(): ParameterizedRedisCommand<ArrayList<HashMap<String, ?Any>>> {
+        return clusterCommandsBuilder.clusterLinks()
+    }
+
+    public static func clusterMeet(ip: String, port: Int64): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterMeet(ip, port)
+    }
+
+    public static func clusterMyId(): ParameterizedRedisCommand<?String> {
+        return clusterCommandsBuilder.clusterMyId()
+    }
+
+    public static func clusterMyShardId(): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterMyShardId()
+    }
+
+    public static func clusterNodes(): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterNodes()
+    }
+
+    public static func clusterReplicas(nodeId: String): ParameterizedRedisCommand<ArrayList<String>> {
+        return clusterCommandsBuilder.clusterReplicas(nodeId)
+    }
+
+    public static func clusterReplicate(nodeId: String): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterReplicate(nodeId)
+    }
+
+    public static func clusterReset(): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterReset()
+    }
+
+    public static func clusterReset(resetType: ClusterResetType): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterReset(resetType)
+    }
+
+    public static func clusterSaveConfig(): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterSaveConfig()
+    }
+
+    public static func clusterSetConfigEpoch(configEpoch: Int64): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterSetConfigEpoch(configEpoch)
+    }
+
+    public static func clusterSetSlotImporting(slot: Int64, nodeId: String): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterSetSlotImporting(slot, nodeId)
+    }
+
+    public static func clusterSetSlotMigrating(slot: Int64, nodeId: String): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterSetSlotMigrating(slot, nodeId)
+    }
+
+    public static func clusterSetSlotNode(slot: Int64, nodeId: String): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterSetSlotNode(slot, nodeId)
+    }
+
+    public static func clusterSetSlotStable(slot: Int64): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.clusterSetSlotStable(slot)
+    }
+
+    public static func clusterShards(): ParameterizedRedisCommand<ArrayList<ClusterShardInfo>> {
+        return clusterCommandsBuilder.clusterShards()
+    }
+
+    public static func readonly(): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.readonly()
+    }
+
+    public static func readwrite(): ParameterizedRedisCommand<String> {
+        return clusterCommandsBuilder.readwrite()
+    }
+
+    public static func clusterSlots(): ParameterizedRedisCommand<ArrayList<Any>> {
+        return clusterCommandsBuilder.clusterSlots()
     }
 
     public static func configGet(patterns: Array<String>): ParameterizedRedisCommand<HashMap<String, String>> {
