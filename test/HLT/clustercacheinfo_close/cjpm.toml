@@ -1,12 +1,12 @@
 [dependencies]
-  redis_sdk_test_utils = { path = "../../test_utils", version = "0.1.0" }
+  redis_sdk_test_utils = { path = "../../test_utils", version = "1.0.0" }
 
 [package]
   vendor = "Beijing Baolande Software Corporation"
   cjc-version = "0.51.4"
   name = "ClusterCacheInfo_close_test"
   description = "ClusterCacheInfo close test"
-  version = "0.1.0"
+  version = "1.0.0"
   compile-option = "-g -O0"
   link-option = ""
   output-type = "static"

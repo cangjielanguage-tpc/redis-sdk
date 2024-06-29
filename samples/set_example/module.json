@@ -3,7 +3,7 @@
   "organization": "Beijing Baolande Software Corporation",
   "name": "set_example",
   "description": "Redis Client: Set Example",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "requires": {},
   "package_requires": {
     "package_option": {

@@ -3,11 +3,11 @@
   "organization": "Beijing Baolande Software Corporation",
   "name": "Acl_load_command_test",
   "description": "Acl load command test",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "requires": {
     "redis_sdk_test_utils": {
       "organization": "Beijing Baolande Software Corporation",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "path": "../../test_utils"
     }
   },

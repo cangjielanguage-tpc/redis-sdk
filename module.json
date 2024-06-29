@@ -3,7 +3,7 @@
   "organization": "Beijing Baolande Software Corporation",
   "name": "redis_sdk",
   "description": "Redis Cangjie SDK Implementation",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "requires": {
     "hyperion": {
       "organization": "Beijing Baolande Software Corporation",

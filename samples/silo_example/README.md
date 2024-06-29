@@ -10,7 +10,7 @@
 
 2. 解压[silo_demo_x86_2023-11-23.tar.gz](https://gitee.com/HW-PLLab/silo_binary/blob/master/silo_demo_x86_2023-11-23.tar.gz)，获取silo_demo
 
-3. 下载https://gitcode.com/Cangjie-TPC/redis-sdk.git工程
+3. 下载https://gitee.com/HW-PLLab/redis-sdk.git工程
 
 4. 执行cjpm build编译redis-sdk
 
