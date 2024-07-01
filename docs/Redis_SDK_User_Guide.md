@@ -26,11 +26,35 @@ Redis仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
 使用git下载Redis仓颉语言客户端：<br/>
 `> git clone https://gitcode.com/Cangjie-TPC/redis-sdk.git`
 
-### 1.4 编译Redis仓颉语言客户端
+### 1.4 通过源码方式引入Redis客户端依赖
+仓颉0.51.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+
+```
+[dependencies]
+  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "1.0.0"}
+```
+
+仓颉0.45.2版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+
+```
+  "requires": {
+    "hyperion": {
+      "redis_sdk": "Beijing Baolande Software Corporation",
+      "version": "1.0.0",
+      "branch": "master",
+      "git": "https://gitcode.com/Cangjie-TPC/redis-sdk.git"
+    }
+  },
+```
+
+更新依赖，运行cjpm update会自动下载依赖redis_sdk项目到~/.cjpm目录下<br>
+`$> cjpm update`
+
+### 1.5 编译Redis仓颉语言客户端
 更新依赖，运行cjpm update会自动下载依赖Hyperion TCP框架<br>
 `$> cjpm update`
 
-如果更新依赖失败可以参考"1.5 手动下载依赖"
+如果更新依赖失败可以参考"1.6 手动下载依赖"
 
 清理工程，在工程根目录下运行：<br>
 `$> cjpm clean`
@@ -49,11 +73,12 @@ Redis仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
 `build/release/hyperion/hyperion.threadpool.cjo`<br>
 `build/release/hyperion/hyperion.transport.cjo`<br>
 
-### 1.5 手动下载依赖
+### 1.6 手动下载依赖
 在redis-sdk工程的根目录下执行：<br/>
 `> git clone https://gitcode.com/Cangjie-TPC/hyperion.git`
 
-仓颉0.51.4以上版本：修改cjpm.toml中的requires使用本地依赖：
+仓颉0.51.4以上版本：修改cjpm.toml中的dependencies使用本地依赖：
+
 ```
 [dependencies]
 hyperion = { path = "./hyperion"}
@@ -70,7 +95,10 @@ hyperion = { path = "./hyperion"}
   }
 ```
 
-### 1.6 在项目中引入Redis仓颉客户端的静态库依赖
+### 1.7 在项目中引入Redis仓颉客户端的静态库依赖
+
+引入编译好的静态库依赖和通过源码方式引入依赖，任意选取一种方式即可。 参考"1.4 通过源码方式引入Redis客户端依赖"。
+
 仓颉0.51.4以上版本，需要先确定平台对应的target-name：<br>
 
 例如Windows X64平台执行`cjc -v`命令返回如下：
@@ -122,7 +150,7 @@ Target: x86_64-unknown-linux-gnu
   },
 ```
 
-### 1.6 单元测试
+### 1.8 单元测试
 #### 单实例的Redis服务端
 修改test/environment.json，将single_instance节点下的host和port更改为Redis服务的监听地址和端口：<br>
 ```

@@ -1,5 +1,5 @@
 [dependencies]
-  hyperion = {git = "git@gitcode.com:Cangjie-TPC/hyperion.git", branch = "master", version = "1.0.0"}
+  hyperion = {git = "https://gitcode.com/Cangjie-TPC/hyperion.git", branch = "master", version = "1.0.0"}
 
 [package]
   vendor = "Beijing Baolande Software Corporation"
