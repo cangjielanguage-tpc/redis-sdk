@@ -101,10 +101,36 @@ MEMORY DOCTOR, MEMORY PURGE, MEMORY STATS, ROLE, WAIT, WAITAOF
 
 ## 1. 在工程中使用Redis仓颉语言客户端
 
-### 1.1 编译Redis仓颉语言客户端
+### 1.1 通过源码方式引入Redis客户端依赖
+仓颉0.51.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+
+```
+[dependencies]
+  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "1.0.0"}
+```
+
+仓颉0.45.2版本：在项目的module.json中添加requires引入redis_sdk依赖：
+
+```
+  "requires": {
+    "redis_sdk": {
+      "organization": "Beijing Baolande Software Corporation",
+      "version": "1.0.0",
+      "branch": "master",
+      "git": "https://gitcode.com/Cangjie-TPC/redis-sdk.git"
+    }
+  },
+```
+
+更新依赖，运行cjpm update会自动下载依赖redis_sdk项目到~/.cjpm目录下<br>
+`$> cjpm update`
+
+### 1.2 编译Redis仓颉语言客户端并导入静态库依赖
+
 编译Redis仓颉语言客户端请参考：[用户手册](./docs/Redis_SDK_User_Guide.md)
 
-### 1.2 导入Redis仓颉语言客户端的静态库
+引入编译好的静态库依赖和通过源码方式引入依赖，任意选取一种方式即可。 参考"1.1 通过源码方式引入Redis客户端依赖"。
+
 仓颉0.51.4以上版本，需要先确定平台对应的target-name：<br>
 
 例如Windows X64平台执行`cjc -v`命令返回如下：

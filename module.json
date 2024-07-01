@@ -9,7 +9,7 @@
       "organization": "Beijing Baolande Software Corporation",
       "version": "1.0.0",
       "branch": "master",
-      "git": "git@gitcode.com:Cangjie-TPC/hyperion.git"
+      "git": "https://gitcode.com/Cangjie-TPC/hyperion.git"
     }
   },
   "package_requires": {

@@ -34,12 +34,12 @@ Redis仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
   redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "1.0.0"}
 ```
 
-仓颉0.45.2版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+仓颉0.45.2版本：在项目的module.json中添加requires引入redis_sdk依赖：
 
 ```
   "requires": {
-    "hyperion": {
-      "redis_sdk": "Beijing Baolande Software Corporation",
+    "redis_sdk": {
+      "organization": "Beijing Baolande Software Corporation",
       "version": "1.0.0",
       "branch": "master",
       "git": "https://gitcode.com/Cangjie-TPC/redis-sdk.git"
