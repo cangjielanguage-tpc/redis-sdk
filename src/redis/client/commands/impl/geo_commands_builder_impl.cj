@@ -305,7 +305,7 @@ public class GeospatialCommandsBuilderImpl <: GeoCommandsBuilder {
         let commandArgs = CommandArgs().key(key).add(CommandKeyword.FROMMEMBER).add(member).add(CommandKeyword.BYRADIUS).
             add(radius)
         unit.buildArgs(commandArgs)
-        return return ParameterizedRedisCommand<ArrayList<GeoRadiusResponse>>(
+        return ParameterizedRedisCommand<ArrayList<GeoRadiusResponse>>(
             CommandType.GEOSEARCH,
             commandArgs,
             ListOfGeoRadiusResponseBuilder()
@@ -316,7 +316,7 @@ public class GeospatialCommandsBuilderImpl <: GeoCommandsBuilder {
         let commandArgs = CommandArgs().key(key).add(CommandKeyword.FROMLONLAT).add(coord.getLongitude()).add(
             coord.getLatitude()).add(CommandKeyword.BYRADIUS).add(radius)
         unit.buildArgs(commandArgs)
-        return return ParameterizedRedisCommand<ArrayList<GeoRadiusResponse>>(
+        return ParameterizedRedisCommand<ArrayList<GeoRadiusResponse>>(
             CommandType.GEOSEARCH,
             commandArgs,
             ListOfGeoRadiusResponseBuilder()
@@ -327,7 +327,7 @@ public class GeospatialCommandsBuilderImpl <: GeoCommandsBuilder {
         let commandArgs = CommandArgs().key(key).add(CommandKeyword.FROMMEMBER).add(member).add(CommandKeyword.BYBOX).
             add(width).add(height)
         unit.buildArgs(commandArgs)
-        return return ParameterizedRedisCommand<ArrayList<GeoRadiusResponse>>(
+        return ParameterizedRedisCommand<ArrayList<GeoRadiusResponse>>(
             CommandType.GEOSEARCH,
             commandArgs,
             ListOfGeoRadiusResponseBuilder()
@@ -338,7 +338,7 @@ public class GeospatialCommandsBuilderImpl <: GeoCommandsBuilder {
         let commandArgs = CommandArgs().key(key).add(CommandKeyword.FROMLONLAT).add(coord.getLongitude()).add(
             coord.getLatitude()).add(CommandKeyword.BYBOX).add(width).add(height)
         unit.buildArgs(commandArgs)
-        return return ParameterizedRedisCommand<ArrayList<GeoRadiusResponse>>(
+        return ParameterizedRedisCommand<ArrayList<GeoRadiusResponse>>(
             CommandType.GEOSEARCH,
             commandArgs,
             ListOfGeoRadiusResponseBuilder()
@@ -348,7 +348,7 @@ public class GeospatialCommandsBuilderImpl <: GeoCommandsBuilder {
     public func geosearch(key: String, params: GeoSearchParam): ParameterizedRedisCommand<ArrayList<GeoRadiusResponse>> {
         let commandArgs = CommandArgs().key(key)
         params.buildArgs(commandArgs)
-        return return ParameterizedRedisCommand<ArrayList<GeoRadiusResponse>>(
+        return ParameterizedRedisCommand<ArrayList<GeoRadiusResponse>>(
             CommandType.GEOSEARCH,
             commandArgs,
             ListOfGeoRadiusResponseBuilder()
@@ -359,7 +359,7 @@ public class GeospatialCommandsBuilderImpl <: GeoCommandsBuilder {
         let commandArgs = CommandArgs().key(dest).key(src).add(CommandKeyword.FROMMEMBER).add(member).add(
             CommandKeyword.BYRADIUS).add(radius)
         unit.buildArgs(commandArgs)
-        return return ParameterizedRedisCommand<Int64>(
+        return ParameterizedRedisCommand<Int64>(
             CommandType.GEOSEARCHSTORE,
             commandArgs,
             ResponseBuilderFactory.integerBuilder
@@ -370,7 +370,7 @@ public class GeospatialCommandsBuilderImpl <: GeoCommandsBuilder {
         let commandArgs = CommandArgs().key(dest).key(src).add(CommandKeyword.FROMLONLAT).add(coord.getLongitude()).add(
             coord.getLatitude()).add(CommandKeyword.BYRADIUS).add(radius)
         unit.buildArgs(commandArgs)
-        return return ParameterizedRedisCommand<Int64>(
+        return ParameterizedRedisCommand<Int64>(
             CommandType.GEOSEARCHSTORE,
             commandArgs,
             ResponseBuilderFactory.integerBuilder
@@ -381,7 +381,7 @@ public class GeospatialCommandsBuilderImpl <: GeoCommandsBuilder {
         let commandArgs = CommandArgs().key(dest).key(src).add(CommandKeyword.FROMMEMBER).add(member).add(
             CommandKeyword.BYBOX).add(width).add(height)
         unit.buildArgs(commandArgs)
-        return return ParameterizedRedisCommand<Int64>(
+        return ParameterizedRedisCommand<Int64>(
             CommandType.GEOSEARCHSTORE,
             commandArgs,
             ResponseBuilderFactory.integerBuilder
@@ -399,7 +399,7 @@ public class GeospatialCommandsBuilderImpl <: GeoCommandsBuilder {
         let commandArgs = CommandArgs().key(dest).key(src).add(CommandKeyword.FROMLONLAT).add(coord.getLongitude()).add(
             coord.getLatitude()).add(CommandKeyword.BYBOX).add(width).add(height)
         unit.buildArgs(commandArgs)
-        return return ParameterizedRedisCommand<Int64>(
+        return ParameterizedRedisCommand<Int64>(
             CommandType.GEOSEARCHSTORE,
             commandArgs,
             ResponseBuilderFactory.integerBuilder
@@ -409,7 +409,7 @@ public class GeospatialCommandsBuilderImpl <: GeoCommandsBuilder {
     public func geosearchStore(dest: String, src: String, params: GeoSearchParam): ParameterizedRedisCommand<Int64> {
         let commandArgs = CommandArgs().key(dest).key(src)
         params.buildArgs(commandArgs)
-        return return ParameterizedRedisCommand<Int64>(
+        return ParameterizedRedisCommand<Int64>(
             CommandType.GEOSEARCHSTORE,
             commandArgs,
             ResponseBuilderFactory.integerBuilder
@@ -420,7 +420,7 @@ public class GeospatialCommandsBuilderImpl <: GeoCommandsBuilder {
         let commandArgs = CommandArgs().key(dest).key(src)
         params.buildArgs(commandArgs)
         commandArgs.add(CommandKeyword.STOREDIST)
-        return return ParameterizedRedisCommand<Int64>(
+        return ParameterizedRedisCommand<Int64>(
             CommandType.GEOSEARCHSTORE,
             commandArgs,
             ResponseBuilderFactory.integerBuilder
