@@ -471,7 +471,7 @@ RedisSubscriberBuilder用于创建RedisSubscriber， 获取RedisSubscriber可以
 | static func buildRecoverableRedisSubscriber(host: String, port: UInt16, user: String, password: String): RecoverableRedisSubscriber | 提供Redis服务的主机名、端口、用户名密码，创建RecoverableRedisSubscriber  |
 
 #### 创建支持故障恢复的RedisSubscriber，当连接断开后可自动恢复
-```
+```cangjie
 public func getRecoverableRedisSubscriber(): RedisSubscriber {
     let redisSubscriber = RecoverableRedisSubscriberBuilder.builder()
         .host("127.0.0.1")
@@ -505,7 +505,7 @@ SentinelRedisClientBuilder用于创建连接哨兵模式的master实例的RedisC
 
 
 为了便捷创建UnifiedRedisClient，RedisClientBuilder提供了如下工具方法：
-```
+```cangjie
     // 提供主从集群的名称和哨兵实例的地址列表创建连接master实例的UnifiedRedisClient
     static func buildSentineledClient(
        masterName: String, 
