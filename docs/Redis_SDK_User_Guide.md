@@ -224,7 +224,7 @@ RedisClientBuilder用于创建RedisClient， 获取RedisClientBuilder可以使�
 | static func buildRedisClient(host: String, port: UInt16, user: String, password: String): RedisClient  | 提供Redis服务的主机名、端口、用户名密码，创建RedisClient  |
 
 ### 2.3 创建RedisClient
-```
+```cangjie
 from redis_sdk import redis.client.api.*
 from redis_sdk import redis.client.commands.*
 from redis_sdk import redis.client.*
@@ -243,7 +243,7 @@ public func getRedisClient(): RedisClient {
 ```
 
 ### 2.4 使用RedisClient执行Redis命令操作
-```
+```cangjie
 from redis_sdk import redis.client.api.*
 from redis_sdk import redis.client.commands.*
 from redis_sdk import redis.client.*
@@ -311,7 +311,7 @@ RedisSubscriberBuilder用于创建RedisSubscriber， 获取RedisSubscriber可以
 
 ### 3.3 SubscriberListener接口
 为了处理订阅客户端收到的消息，需要向RedisSubscriber设置一个SubscriberListener的实现。下面是一个SubscriberListener的实现示例：
-```
+```cangjie
 from redis_sdk import redis.client.api.*
 from redis_sdk import redis.client.commands.*
 from redis_sdk import redis.client.*
@@ -354,7 +354,7 @@ public class PrintSubscriberListener <: SubscriberListener {
 
 ### 3.4 SubscriberAwareListener类
 如果在处理订阅消息的过程中，需要取消或者增加订阅的频道，可以继承SubscriberAwareListener类来处理相关逻辑。SubscriberAwareListener类的声明如下：
-```
+```cangjie
 public abstract class SubscriberAwareListener <: SubscriberListener {
     private let subscriber: Subscriber
 
@@ -393,7 +393,7 @@ public abstract class SubscriberAwareListener <: SubscriberListener {
 ```
 
 ### 3.5 创建RedisSubscriber
-```
+```cangjie
 from redis_sdk import redis.client.api.*
 from redis_sdk import redis.client.commands.*
 from redis_sdk import redis.client.*
@@ -412,7 +412,7 @@ public func getRedisSubscriber(): RedisSubscriber {
 ```
 
 ### 3.6 使用RedisSubscriber订阅消息
-```
+```cangjie
 from redis_sdk import redis.client.api.*
 from redis_sdk import redis.client.commands.*
 from redis_sdk import redis.client.*
@@ -564,7 +564,7 @@ SentinelRedisClientBuilder用于创建连接哨兵模式的master实例的RedisC
 连接哨兵模式的Redis集群，需要提供哨兵实例的地址列表，并创建连接到master实例的连接用于执行Redis命令。<br>
 当master实例发生变化时，Redis客户端会监听到新的master实例的地址，并创建连接到新的master实例的连接。<br>
 
-```
+```cangjie
 from redis_sdk import redis.client.api.*
 from redis_sdk import redis.client.*
 
@@ -600,7 +600,7 @@ SentinelRedisSubscriberBuilder用于创建连接哨兵模式的master实例的Re
 | func build(): RedisSubscriber | 创建RedisSubscriber |
 
 为了便捷创建RedisSubscriber，SentinelRedisSubscriberBuilder提供了如下工具方法：
-```
+```cangjie
     // 提供主从集群的名称和哨兵实例的地址列表创建连接master实例的RedisSubscriber
     static func buildSentineledSubscriber(
        masterName: String, 
@@ -656,7 +656,7 @@ SentinelRedisSubscriberBuilder用于创建连接哨兵模式的master实例的Re
 ```
 
 #### 使用哨兵模式时，创建连接Master实例的RedisSubscriber
-```
+```cangjie
 from redis_sdk import redis.client.api.*
 from redis_sdk import redis.client.*
 
@@ -690,7 +690,7 @@ public func getSentinelRedisSubscriber(): RedisSubscriber {
 | func build(): ClusterRedisClient | 创建ClusterRedisClient |
 为了便捷创建ClusterRedisClient，ClusterRedisClientBuilder提供了如下工具方法：
 
-```
+```cangjie
     // 提供集群其中一个实例的主机名和端口用于创建集群客户端ClusterRedisClient
     public static func buildClusterRedisClient(host: String, port: UInt16): ClusterRedisClient {
         let clientBuilder = builder()
@@ -731,7 +731,7 @@ public func getSentinelRedisSubscriber(): RedisSubscriber {
 
 连接集群模式的Redis集群，需要提供集群实例的地址列表，并创建连接到集群实例的连接用于执行Redis命令。
 
-```
+```cangjie
 from redis_sdk import redis.client.api.*
 from redis_sdk import redis.client.*
 
@@ -767,7 +767,7 @@ ClusterRedisSubscriberBuilder用于创建连接集群模式的RedisSubscriber，
 
 为了便捷创建RedisSubscriber，ClusterRedisSubscriberBuilder提供了如下工具方法：
 
-```
+```cangjie
 	// 提供集群其中一个实例的主机名和端口用于创建集群RedisSubscriber
     public static func buildClusterRedisSubscriber(host: String, port: UInt16): RedisSubscriber {
         let clientBuilder = builder()
@@ -806,7 +806,7 @@ ClusterRedisSubscriberBuilder用于创建连接集群模式的RedisSubscriber，
 
 #### 使用集群模式时，创建连接集群实例的RedisSubscriber
 
-```
+```cangjie
 from redis_sdk import redis.client.api.*
 from redis_sdk import redis.client.*
 

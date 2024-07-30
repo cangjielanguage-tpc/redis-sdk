@@ -183,7 +183,7 @@ Target: x86_64-unknown-linux-gnu
 ```
 
 ### 1.3 创建RedisClient用于执行Redis命令
-```
+```cangjie
 from redis_sdk import redis.client.api.*
 from redis_sdk import redis.client.commands.*
 from redis_sdk import redis.client.*
@@ -202,7 +202,7 @@ public func getRedisClient(): RedisClient {
 ```
 
 ### 1.4 使用RedisClient执行Redis命令操作
-```
+```cangjie
 from redis_sdk import redis.client.api.*
 from redis_sdk import redis.client.commands.*
 from redis_sdk import redis.client.*
@@ -352,7 +352,7 @@ RedisClient类需要实现StringCommands接口，并将String类型的相关方�
 ![Local Image](./docs/images/command_impl.png)
 
 String类型，支持超时参数的SET命令按如下方式构建（参考StringCommansBuidlerImpl类）：
-```
+```cangjie
     public func set(key: String, value: String, params: SetParams): ParameterizedRedisCommand<?String> {
         let commandArgs = CommandArgs().add(StringArg(key)).add(StringArg(value))
         let command = ParameterizedRedisCommand<?String>(
@@ -366,7 +366,7 @@ String类型，支持超时参数的SET命令按如下方式构建（参考Strin
 ```
 
 String类型，支持超时参数的SET命令的实现如下：
-```
+```cangjie
     public func set(key: String, value: String, params: SetParams): ?String {
         let redisCommand = RedisCommandBuilder.set(key, value, params)
         return executeCommand<String>(redisCommand)
@@ -374,7 +374,7 @@ String类型，支持超时参数的SET命令的实现如下：
 ```
 
 调用String类型，支持超时参数的SET命令：
-```
+```cangjie
     let client = RedisClientBuilder.builder()
        .host(servHost)
        .port(servPort)
