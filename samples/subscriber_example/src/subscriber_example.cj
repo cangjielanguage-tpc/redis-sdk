@@ -32,7 +32,6 @@ import hyperion.logadapter.*
 import hyperion.transport.LengthBasedFrameCodec
 import hyperion.transport.LengthBasedFrameEncoder
 import hyperion.transport.LengthBasedFrameDecoder
-import hyperion.transport.ProtocolCodecFilter
 import hyperion.transport.ByteAndStringCodec
 import hyperion.transport.ProtocolCodecFilter
 import hyperion.transport.IoSession

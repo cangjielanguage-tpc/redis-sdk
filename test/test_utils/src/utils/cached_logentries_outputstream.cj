@@ -25,7 +25,6 @@ package redis_sdk_test_utils.utils
 
 internal import std.io.OutputStream
 internal import std.collection.ArrayList
-internal import std.sync.ReentrantMutex
 
 /**
  * 缓存日志信息的OutputStream

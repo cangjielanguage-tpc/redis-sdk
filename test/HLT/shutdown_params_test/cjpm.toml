@@ -10,7 +10,7 @@
   compile-option = "-g -O0"
   link-option = ""
   output-type = "static"
-  src-dir = "."
+  src-dir = "src"
   target-dir = "build"
   package-configuration = {}
 
