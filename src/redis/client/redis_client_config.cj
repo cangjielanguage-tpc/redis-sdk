@@ -45,7 +45,19 @@ public abstract class RedisClientConfigBase {
     private var checkSubscribeMessageIntervalVal: Duration = Duration.second * 30
 
     // 每个Socket连接使用专有的写线程
-    private var asyncWriteVal: Bool = false
+    private var asyncWriteVal: Bool = true
+
+    // 写队列长度，asyncWrite为true时使用
+    private var writeQueueSizeVal: Int64 = 8192
+
+    // 写缓冲区大小，asyncWrite为true时使用，可以减少Socket write系统调用
+    private var writeBufferSizeVal: Int64 = 8192
+
+    // 为每个连接固定一个读数据的线程
+    private var stickyReadVal: Bool = true
+
+    // 在读线程上执行编解码
+    private var execOnReadThreadVal: Bool = true
 
     // 将要处理的消息报文从读缓存通过片的方式分割出来，可以减少数组的拷贝
     private var sliceExceedBufferVal: Bool = true
@@ -202,6 +214,46 @@ public abstract class RedisClientConfigBase {
         }
         set(value) {
             this.asyncWriteVal = value
+        }
+    }
+
+    public mut prop writeQueueSize: Int64 {
+        get() {
+            writeQueueSizeVal
+        }
+        set(v) {
+            if (v > 0) {
+                this.writeQueueSizeVal = v
+            }
+        }
+    }
+
+    public mut prop writeBufferSize: Int64 {
+        get() {
+            writeBufferSizeVal
+        }
+        set(v) {
+            if (v > 0) {
+                this.writeBufferSizeVal = v
+            }
+        }
+    }
+
+    public mut prop stickyRead: Bool {
+        get() {
+            stickyReadVal
+        }
+        set(v) {
+            this.stickyReadVal = v
+        }
+    }
+
+    public mut prop execOnReadThread: Bool {
+        get() {
+            execOnReadThreadVal
+        }
+        set(v) {
+            this.execOnReadThreadVal = v
         }
     }
 
@@ -449,6 +501,10 @@ public abstract class RedisClientConfigBase {
         endpoint.waitConnectionTimeout = waitConnectionTimeout
 
         endpoint.asyncWrite = this.asyncWrite
+        endpoint.writeQueueSize = this.writeQueueSize
+        endpoint.writeBufferSize = this.writeBufferSize
+        endpoint.stickyRead = this.stickyRead
+        endpoint.execOnReadThread = this.execOnReadThread
         endpoint.sliceExceedBuffer = this.sliceExceedBuffer
         endpoint.maxMessageSizeInBytes = this.maxMessageSizeInBytes
 
@@ -527,6 +583,10 @@ public abstract class RedisClientConfigBase {
         hashCode = hashCode + prime * waitConnectionTimeoutVal.hashCode()
         hashCode = hashCode + prime * checkSubscribeMessageIntervalVal.hashCode()
         hashCode = hashCode + prime * asyncWriteVal.hashCode()
+        hashCode = hashCode + prime * writeQueueSize.hashCode()
+        hashCode = hashCode + prime * writeBufferSize.hashCode()
+        hashCode = hashCode + prime * stickyRead.hashCode()
+        hashCode = hashCode + prime * execOnReadThread.hashCode()
 
         if (let Some(receiveBufferSize) <- receiveBufferSizeVal) {
             hashCode = hashCode + prime * receiveBufferSize.hashCode()
@@ -614,6 +674,22 @@ public abstract class RedisClientConfigBase {
         }
 
         if (asyncWriteVal != other.asyncWriteVal) {
+            return false
+        }
+
+        if (writeQueueSizeVal != other.writeQueueSizeVal) {
+            return false
+        }
+
+        if (writeBufferSizeVal != other.writeBufferSizeVal) {
+            return false
+        }
+
+        if (stickyReadVal != other.stickyReadVal) {
+            return false
+        }
+
+        if (execOnReadThreadVal != other.execOnReadThreadVal) {
             return false
         }
 
@@ -713,6 +789,10 @@ public abstract class RedisClientConfigBase {
         other.waitConnectionTimeout = this.waitConnectionTimeout
         other.checkSubscribeMessageInterval = this.checkSubscribeMessageInterval
         other.asyncWrite = this.asyncWrite
+        other.writeQueueSize = this.writeQueueSize
+        other.writeBufferSize = this.writeBufferSize
+        other.stickyRead = this.stickyRead
+        other.execOnReadThread = this.execOnReadThread
         other.receiveBufferSize = this.receiveBufferSize
         other.sendBufferSize = this.sendBufferSize
         other.noDelay = this.noDelay

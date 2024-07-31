@@ -79,6 +79,26 @@ public abstract class RedisClientBuilderBase {
         return this
     }
 
+    public func writeQueueSize(writeQueueSize: Int64) {
+        clientConfig.writeQueueSize = writeQueueSize
+        return this
+    }
+
+    public func writeBufferSize(writeBufferSize: Int64) {
+        clientConfig.writeBufferSize = writeBufferSize
+        return this
+    }
+
+    public func stickyRead(stickyRead: Bool) {
+        clientConfig.stickyRead = stickyRead
+        return this
+    }
+
+    public func execOnReadThread(execOnReadThread: Bool) {
+        clientConfig.execOnReadThread = execOnReadThread
+        return this
+    }
+
     public func sliceExceedBuffer(sliceExceedBuffer: Bool) {
         clientConfig.sliceExceedBuffer = sliceExceedBuffer
         return this
