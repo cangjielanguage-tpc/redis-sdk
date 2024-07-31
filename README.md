@@ -102,11 +102,11 @@ MEMORY DOCTOR, MEMORY PURGE, MEMORY STATS, ROLE, WAIT, WAITAOF
 ## 1. 在工程中使用Redis仓颉语言客户端
 
 ### 1.1 通过源码方式引入Redis客户端依赖
-仓颉0.51.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+仓颉0.51.4版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
 
 ```
 [dependencies]
-  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "1.0.0"}
+  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "Branch_cj0.51.4", version = "1.0.0"}
 ```
 
 仓颉0.45.2版本：在项目的module.json中添加requires引入redis_sdk依赖：
@@ -116,7 +116,7 @@ MEMORY DOCTOR, MEMORY PURGE, MEMORY STATS, ROLE, WAIT, WAITAOF
     "redis_sdk": {
       "organization": "Beijing Baolande Software Corporation",
       "version": "1.0.0",
-      "branch": "master",
+      "branch": "Branch_cj0.51.4",
       "git": "https://gitcode.com/Cangjie-TPC/redis-sdk.git"
     }
   },

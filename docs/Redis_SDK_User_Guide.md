@@ -27,11 +27,11 @@ Redis仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
 `> git clone https://gitcode.com/Cangjie-TPC/redis-sdk.git`
 
 ### 1.4 通过源码方式引入Redis客户端依赖
-仓颉0.51.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+仓颉0.51.4版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
 
 ```
 [dependencies]
-  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "1.0.0"}
+  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "Branch_cj0.51.4", version = "1.0.0"}
 ```
 
 仓颉0.45.2版本：在项目的module.json中添加requires引入redis_sdk依赖：
@@ -41,7 +41,7 @@ Redis仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
     "redis_sdk": {
       "organization": "Beijing Baolande Software Corporation",
       "version": "1.0.0",
-      "branch": "master",
+      "branch": "Branch_cj0.51.4",
       "git": "https://gitcode.com/Cangjie-TPC/redis-sdk.git"
     }
   },
@@ -77,14 +77,23 @@ Redis仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
 在redis-sdk工程的根目录下执行：<br/>
 `> git clone https://gitcode.com/Cangjie-TPC/hyperion.git`
 
-仓颉0.51.4以上版本：修改cjpm.toml中的dependencies使用本地依赖：
+仓颉0.51.4版本：需要先将依赖库hyperion切换到Branch_cj0.51.4分支，然后修改cjpm.toml中的dependencies使用本地依赖：
+```shell
+> cd hyperion
+> git checkout Branch_cj0.51.4
+```
 
 ```
 [dependencies]
 hyperion = { path = "./hyperion"}
 ```
 
-仓颉0.45.2版本：修改module.json中的requires使用本地依赖：
+仓颉0.45.2版本：需要先将依赖库hyperion切换到Branch_cj0.51.4分支，然后修改module.json中的requires使用本地依赖：
+```shell
+> cd hyperion
+> git checkout Branch_cj0.51.4
+```
+
 ```
   "requires": {
     "hyperion": {
