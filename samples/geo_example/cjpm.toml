@@ -2,7 +2,7 @@
 
 [package]
   vendor = "Beijing Baolande Software Corporation"
-  cjc-version = "0.51.4"
+  cjc-version = "0.53.4"
   name = "geo_example"
   description = "Redis Client: Geo Example"
   version = "2.0.0"
