@@ -3,12 +3,12 @@
   "organization": "Beijing Baolande Software Corporation",
   "name": "redis_sdk",
   "description": "Redis Cangjie SDK Implementation",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "requires": {
     "hyperion": {
       "organization": "Beijing Baolande Software Corporation",
-      "version": "Branch_cj0.51.4",
-      "branch": "master",
+      "version": "1.0.0",
+      "branch": "Branch_cj0.51.4",
       "git": "https://gitcode.com/Cangjie-TPC/hyperion.git"
     }
   },

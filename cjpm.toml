@@ -6,7 +6,7 @@
   cjc-version = "0.51.4"
   name = "redis_sdk"
   description = "Redis Cangjie SDK Implementation"
-  version = "1.0.0"
+  version = "2.0.0"
   compile-option = ""
   link-option = ""
   output-type = "static"

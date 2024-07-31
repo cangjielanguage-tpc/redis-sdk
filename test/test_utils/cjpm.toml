@@ -5,7 +5,7 @@
   cjc-version = "0.51.4"
   name = "redis_sdk_test_utils"
   description = "Redis Client SDK Test Utils"
-  version = "1.0.0"
+  version = "2.0.0"
   compile-option = "-g -O0"
   link-option = ""
   output-type = "static"
