@@ -27,6 +27,7 @@ from std import collection.ArrayList
 from std import collection.Map
 from std import collection.HashMap
 from std import collection.HashSet
+from std import collection.LinkedList
 from std import collection.Set
 from std import convert.Parsable
 from std import math.MathExtension

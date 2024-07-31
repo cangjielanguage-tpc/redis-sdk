@@ -45,9 +45,9 @@ public class NoOpArg <: CommandArg {
 }
 
 public class CommandArgs {
-    private let args = ArrayList<CommandArg>()
+    private let args = LinkedList<CommandArg>()
 
-    private var keyArgs = ArrayList<String>()
+    private var keyArgs = LinkedList<String>()
 
     private var encodeSize = 0
 
@@ -145,24 +145,24 @@ public class CommandArgs {
     }
 
     public func addAll(appendArgs: Array<CommandArg>): CommandArgs {
-        args.appendAll(appendArgs)
         for (commmandArg in appendArgs) {
+            args.append(commmandArg)
             encodeSize += commmandArg.getEncodeSize()
         }
         return this
     }
 
     public func addAll(appendArgs: ArrayList<CommandArg>): CommandArgs {
-        args.appendAll(appendArgs)
         for (commmandArg in appendArgs) {
+            args.append(commmandArg)
             encodeSize += commmandArg.getEncodeSize()
         }
         return this
     }
 
     public func addAll(appendArgs: CommandArgs): CommandArgs {
-        args.appendAll(appendArgs.args)
         for (commmandArg in appendArgs.args) {
+            args.append(commmandArg)
             encodeSize += commmandArg.getEncodeSize()
         }
         return this
