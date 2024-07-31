@@ -27,7 +27,7 @@ Redis仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
 `> git clone https://gitcode.com/Cangjie-TPC/redis-sdk.git`
 
 ### 1.4 通过源码方式引入Redis客户端依赖
-仓颉0.51.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+仓颉0.53.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
 
 ```
 [dependencies]
