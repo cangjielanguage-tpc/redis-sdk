@@ -21,9 +21,11 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-from std import sync.AtomicBool
-from std import sync.AtomicUInt64
-from std import sync.AtomicOptionReference
+package multi_thread
+
+internal import std.sync.AtomicBool
+internal import std.sync.AtomicUInt64
+internal import std.sync.AtomicOptionReference
 
 public class RedisSetGetTask {
     static let totalInvokeCount = AtomicInt64(0)

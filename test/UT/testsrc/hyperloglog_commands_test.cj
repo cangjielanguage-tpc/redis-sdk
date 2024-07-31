@@ -21,8 +21,10 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-from std import unittest.*
-from std import unittest.testmacro.*
+package redis_client_unit_test
+
+import std.unittest.*
+import std.unittest.testmacro.*
 
 @Test
 public class HyperLogLogCommandsTest {

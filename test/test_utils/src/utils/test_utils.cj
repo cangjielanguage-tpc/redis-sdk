@@ -21,33 +21,33 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package utils
+package redis_sdk_test_utils.utils
 
-from encoding import json.stream.*
-from encoding import json.*
-from std import fs.*
-from std import collection.*
-from std import convert.*
-from std import sync.ReentrantMutex
-from std import time.{Duration, DurationExtension}
-from std import fs.Path
-from std import fs.OpenOption
-from redis_sdk import redis.client.api.RedisException
-from redis_sdk import redis.client.api.ProtocolVersion
-from redis_sdk import redis.client.api.HostAndPort
-from redis_sdk import redis.client.RedisClient
-from redis_sdk import redis.client.UnifiedRedisClient
-from redis_sdk import redis.client.RedisClientBuilder
-from redis_sdk import redis.client.RedisClientConfigBase
-from redis_sdk import redis.client.RedisClientConfig
-from redis_sdk import redis.client.SentinelRedisClientBuilder
-from redis_sdk import redis.client.RedisSubscriber
-from redis_sdk import redis.client.RedisSubscriberBuilder
-from redis_sdk import redis.client.SentinelRedisClientConfig
-from redis_sdk import redis.client.SentinelRedisSubscriberBuilder
-from redis_sdk import redis.client.ClusterRedisClientConfig
-from redis_sdk import redis.client.ClusterRedisClientBuilder
-from redis_sdk import redis.client.ClusterRedisSubscriberBuilder
+internal import encoding.json.stream.*
+internal import encoding.json.*
+internal import std.fs.*
+internal import std.collection.*
+internal import std.convert.*
+internal import std.sync.ReentrantMutex
+internal import std.time.{Duration, DurationExtension}
+internal import std.fs.Path
+internal import std.fs.OpenOption
+internal import redis_sdk.client.api.RedisException
+internal import redis_sdk.client.api.ProtocolVersion
+internal import redis_sdk.client.api.HostAndPort
+internal import redis_sdk.client.RedisClient
+internal import redis_sdk.client.UnifiedRedisClient
+internal import redis_sdk.client.RedisClientBuilder
+internal import redis_sdk.client.RedisClientConfigBase
+internal import redis_sdk.client.RedisClientConfig
+internal import redis_sdk.client.SentinelRedisClientBuilder
+internal import redis_sdk.client.RedisSubscriber
+internal import redis_sdk.client.RedisSubscriberBuilder
+internal import redis_sdk.client.SentinelRedisClientConfig
+internal import redis_sdk.client.SentinelRedisSubscriberBuilder
+internal import redis_sdk.client.ClusterRedisClientConfig
+internal import redis_sdk.client.ClusterRedisClientBuilder
+internal import redis_sdk.client.ClusterRedisSubscriberBuilder
 
 public class TestUtils {
     private static var password: ?String = None
@@ -485,7 +485,7 @@ public class TestUtils {
         var i = 0
         let builder = StringBuilder(size)
         while (i < size) {
-            builder.append(Char(b'0' + UInt8(i % 75)))
+            builder.append(Rune(b'0' + UInt8(i % 75)))
             builder.append()
             i++
         }

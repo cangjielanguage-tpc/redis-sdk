@@ -1,25 +1,50 @@
-from std import collection.LinkedList
-from std import time.Duration
-from std import time.DurationExtension
-from std import sync.sleep
-from hyperion import hyperion.buffer.ByteBuffer
-from hyperion import hyperion.logadapter.*
-from hyperion import hyperion.transport.LengthBasedFrameCodec
-from hyperion import hyperion.transport.LengthBasedFrameEncoder
-from hyperion import hyperion.transport.LengthBasedFrameDecoder
-from hyperion import hyperion.transport.ProtocolCodecFilter
-from hyperion import hyperion.transport.ByteAndStringCodec
-from hyperion import hyperion.transport.ProtocolCodecFilter
-from hyperion import hyperion.transport.IoSession
-from hyperion import hyperion.transport.IoFilter
-from hyperion import hyperion.transport.ClientEndpointConfig
-from hyperion import hyperion.transport.ClientTcpEndpoint
-from hyperion import hyperion.threadpool.ThreadPoolConfig
-from hyperion import hyperion.threadpool.ThreadPoolFactory
-from redis_sdk import redis.client.commands.*
-from redis_sdk import redis.client.commands.impl.*
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.*
+/**
+ * Copyright 2024 Beijing Baolande Software Corporation
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Runtime Library Exception to the Apache 2.0 License:
+ *
+ * As an exception, if you use this Software to compile your source code and
+ * portions of this Software are embedded into the binary product as a result,
+ * you may redistribute such product without providing attribution as would
+ * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
+ */
+
+package shard_subscriber_example
+
+import std.collection.LinkedList
+import std.time.Duration
+import std.time.DurationExtension
+import std.sync.sleep
+import hyperion.buffer.ByteBuffer
+import hyperion.logadapter.*
+import hyperion.transport.LengthBasedFrameCodec
+import hyperion.transport.LengthBasedFrameEncoder
+import hyperion.transport.LengthBasedFrameDecoder
+import hyperion.transport.ProtocolCodecFilter
+import hyperion.transport.ByteAndStringCodec
+import hyperion.transport.ProtocolCodecFilter
+import hyperion.transport.IoSession
+import hyperion.transport.IoFilter
+import hyperion.transport.ClientEndpointConfig
+import hyperion.transport.ClientTcpEndpoint
+import hyperion.threadpool.ThreadPoolConfig
+import hyperion.threadpool.ThreadPoolFactory
+import redis_sdk.client.commands.*
+import redis_sdk.client.commands.impl.*
+import redis_sdk.client.api.*
+import redis_sdk.client.*
 
 main() {
     let builder = ClusterRedisClientBuilder.builder()

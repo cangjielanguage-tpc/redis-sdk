@@ -21,11 +21,13 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-from std import time.Duration
-from std import time.DurationExtension
-from std import sync.Barrier
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.*
+ package multi_thread_example
+
+import std.time.Duration
+import std.time.DurationExtension
+import std.sync.Barrier
+import redis_sdk.client.api.*
+import redis_sdk.client.*
 
 //  最大循环次数
 let maxLoopCount = 100

@@ -20,8 +20,11 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-from std import collection.HashMap
-from redis_sdk import redis.client.*
+
+package sentinel_example
+
+import std.collection.HashMap
+import redis_sdk.client.*
 
 main(): Unit {
 

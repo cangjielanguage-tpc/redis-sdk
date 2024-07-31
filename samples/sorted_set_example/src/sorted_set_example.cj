@@ -21,11 +21,13 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-from std import time.Duration
-from std import time.DurationExtension
-from std import collection.HashMap
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.*
+package sorted_set_example
+
+import std.time.Duration
+import std.time.DurationExtension
+import std.collection.HashMap
+import redis_sdk.client.api.*
+import redis_sdk.client.*
 
 main() {
     let redisClient = RedisClientBuilder.builder().host("127.0.0.1").port(6379).password("mypassword").respVersion(3).

@@ -21,28 +21,29 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import collection.Set
-from std import collection.HashSet
-from std import collection.HashMap
-from std import collection.ArrayList
-from std import collection.concurrent.BlockingQueue
-from std import convert.*
-from std import math.*
-from std import sort.*
-from std import time.*
-from std import sync.*
-from std import regex.*
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.commands.*
-from redis_sdk import redis.client.commands.impl.RedisCommandBuilder
-from redis_sdk import redis.client.RedisClient
-from redis_sdk import redis.client.RedisClientBuilder
-from redis_sdk import redis.client.RedisSubscriber
-from redis_sdk import redis.client.RedisSubscriberBuilder
-from redis_sdk import redis.client.SentinelRedisClientConfig
-from redis_sdk import redis.client.ClusterRedisClientConfig
-from redis_sdk import redis.client.RedisClientConfig
-from redis_sdk import redis.client.UnifiedRedisClient
-from redis_sdk_test_utils import utils.TestUtils
+package redis_client_unit_test
+
+internal import std.unittest.*
+internal import std.collection.Set
+internal import std.collection.HashSet
+internal import std.collection.HashMap
+internal import std.collection.ArrayList
+internal import std.collection.concurrent.BlockingQueue
+internal import std.convert.*
+internal import std.math.*
+internal import std.sort.*
+internal import std.time.*
+internal import std.sync.*
+internal import std.regex.*
+internal import redis_sdk.client.api.*
+internal import redis_sdk.client.commands.*
+internal import redis_sdk.client.commands.impl.RedisCommandBuilder
+internal import redis_sdk.client.RedisClient
+internal import redis_sdk.client.RedisClientBuilder
+internal import redis_sdk.client.RedisSubscriber
+internal import redis_sdk.client.RedisSubscriberBuilder
+internal import redis_sdk.client.SentinelRedisClientConfig
+internal import redis_sdk.client.ClusterRedisClientConfig
+internal import redis_sdk.client.RedisClientConfig
+internal import redis_sdk.client.UnifiedRedisClient
+internal import redis_sdk_test_utils.utils.TestUtils

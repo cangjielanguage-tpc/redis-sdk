@@ -21,18 +21,20 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import collection.Set
-from std import collection.HashSet
-from std import collection.ArrayList
-from std import convert.*
-from std import math.*
-from std import sort.*
-from std import time.*
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.RedisClient
-from redis_sdk_test_utils import utils.TestUtils
+package redis_client_unit_test
+
+import std.unittest.*
+import std.unittest.testmacro.*
+import std.collection.Set
+import std.collection.HashSet
+import std.collection.ArrayList
+import std.convert.*
+import std.math.*
+import std.sort.*
+import std.time.*
+import redis_sdk.client.api.*
+import redis_sdk.client.RedisClient
+import redis_sdk_test_utils.utils.TestUtils
 
 @Test
 public class ControlCommandsTest {

@@ -21,6 +21,10 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
+package redis_client_unit_test
+
+import std.unittest.testmacro.*
+
 @Test
 public class ClientCommandsTest {
     private var redisClient: ?RedisClient = None<RedisClient>
@@ -149,7 +153,7 @@ public class ClientCommandsTest {
         let pauseTimeMills = 300
         try {
             println("CLIENT PAUSE ${pauseTimeMills}")
-            let begin = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let begin = DateTime.now().toUnixTimeStamp().toMilliseconds()
             var result = client.clientPause(pauseTimeMills)
             println(result)
 
@@ -157,7 +161,7 @@ public class ClientCommandsTest {
             var id = client.clientId()
             println(id)
 
-            let end = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let end = DateTime.now().toUnixTimeStamp().toMilliseconds()
             @Assert(end - begin >= pauseTimeMills)
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -173,7 +177,7 @@ public class ClientCommandsTest {
         let pauseTimeMills = 300
         try {
             println("CLIENT PAUSE ${pauseTimeMills} ALL")
-            let begin = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let begin = DateTime.now().toUnixTimeStamp().toMilliseconds()
             var result = client.clientPause(pauseTimeMills, ClientPauseMode.ALL)
             println(result)
 
@@ -181,7 +185,7 @@ public class ClientCommandsTest {
             var id = client.clientId()
             println(id)
 
-            let end = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let end = DateTime.now().toUnixTimeStamp().toMilliseconds()
             println("Pause time: ${end - begin} milliseconds")
             @Assert(end - begin >= pauseTimeMills)
         } catch (ex: Exception) {
@@ -198,14 +202,14 @@ public class ClientCommandsTest {
         let pauseTimeMills = 300
         try {
             println("CLIENT PAUSE ${pauseTimeMills} WRITE")
-            let begin = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let begin = DateTime.now().toUnixTimeStamp().toMilliseconds()
             var result = client.clientPause(pauseTimeMills, ClientPauseMode.WRITE)
             println(result)
 
             println("eval return 2")
             var setResult = client.eval("return 2")
 
-            let end = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let end = DateTime.now().toUnixTimeStamp().toMilliseconds()
             println("Pause time: ${end - begin} milliseconds")
             @Assert(end - begin >= pauseTimeMills)
         } catch (ex: Exception) {
@@ -222,7 +226,7 @@ public class ClientCommandsTest {
         let otherClients = ArrayList<RedisClient>()
         try {
             println("CLIENT PAUSE ${pauseTimeMills} WRITE")
-            let begin = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let begin = DateTime.now().toUnixTimeStamp().toMilliseconds()
             var result = client.clientPause(pauseTimeMills, ClientPauseMode.WRITE)
             println(result)
 
@@ -238,7 +242,7 @@ public class ClientCommandsTest {
             println("eval return 2")
             var setResult = client.eval("return 2")
 
-            let end = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let end = DateTime.now().toUnixTimeStamp().toMilliseconds()
             println("Pause time: ${end - begin} milliseconds")
             @Assert(end - begin < pauseTimeMills)
         } catch (ex: Exception) {
@@ -263,7 +267,7 @@ public class ClientCommandsTest {
         let clientBlockListKey1 = "clientBlockListKey1"
         let otherClients = ArrayList<RedisClient>()
         try {
-            let begin = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let begin = DateTime.now().toUnixTimeStamp().toMilliseconds()
             let clientId = client.clientId()
             spawn {
                 //  先启动另一个客户端
@@ -285,7 +289,7 @@ public class ClientCommandsTest {
                 ex.printStackTrace()
             }
 
-            let end = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let end = DateTime.now().toUnixTimeStamp().toMilliseconds()
             println("Block time: ${end - begin} milliseconds")
             @Assert(end - begin < blockTimeMills)
         } catch (ex: Exception) {
@@ -316,7 +320,7 @@ public class ClientCommandsTest {
         let clientBlockListKey1 = "clientBlockListKey1"
         let otherClients = ArrayList<RedisClient>()
         try {
-            let begin = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let begin = DateTime.now().toUnixTimeStamp().toMilliseconds()
             let clientId = client.clientId()
             spawn {
                 //  先启动另一个客户端
@@ -338,7 +342,7 @@ public class ClientCommandsTest {
                 ex.printStackTrace()
             }
 
-            let end = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let end = DateTime.now().toUnixTimeStamp().toMilliseconds()
             println("Block time: ${end - begin} milliseconds")
             @Assert(end - begin < blockTimeMills)
         } catch (ex: Exception) {
@@ -369,7 +373,7 @@ public class ClientCommandsTest {
         let clientBlockListKey1 = "clientBlockListKey1"
         let otherClients = ArrayList<RedisClient>()
         try {
-            let begin = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let begin = DateTime.now().toUnixTimeStamp().toMilliseconds()
             let clientId = client.clientId()
             spawn {
                 //  先启动另一个客户端
@@ -393,7 +397,7 @@ public class ClientCommandsTest {
                 ex.printStackTrace()
             }
 
-            let end = time.DateTime.now().toUnixTimeStamp().toMilliseconds()
+            let end = DateTime.now().toUnixTimeStamp().toMilliseconds()
             println("Block time: ${end - begin} milliseconds")
             @Assert(end - begin < blockTimeMills)
         } catch (ex: Exception) {

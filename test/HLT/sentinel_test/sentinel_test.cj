@@ -21,15 +21,17 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-from std import convert.Parsable
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import time.*
-from std import sync.*
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.RedisClient
-from redis_sdk import redis.client.RedisClientBuilder
-from redis_sdk import redis.client.RedisSubscriberBuilder
+package sentinel_test
+
+import std.convert.Parsable
+import std.unittest.*
+import std.unittest.testmacro.*
+import std.time.*
+import std.sync.*
+import redis_sdk.client.api.*
+import redis_sdk.client.RedisClient
+import redis_sdk.client.RedisClientBuilder
+import redis_sdk.client.RedisSubscriberBuilder
 
 // 哨兵节点
 let sentinel = HostAndPort("127.0.0.1", 26379)

@@ -21,19 +21,21 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-from hyperion import hyperion.logadapter.*
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.*
-from std import argopt.ArgOpt
-from std import convert.Parsable
-from std import os.getArgs
-from std import runtime.GC
-from std import sync.AtomicInt64
-from std import sync.AtomicBool
-from std import sync.SyncCounter
-from std import sync.sleep
-from std import time.Duration
-from std import time.DateTime
+package single_thread
+
+import hyperion.logadapter.*
+import redis_sdk.client.api.*
+import redis_sdk.client.*
+import std.argopt.ArgOpt
+import std.convert.Parsable
+import std.os.getArgs
+import std.runtime.GC
+import std.sync.AtomicInt64
+import std.sync.AtomicBool
+import std.sync.SyncCounter
+import std.sync.sleep
+import std.time.Duration
+import std.time.DateTime
 
 let DEFAULT_HOST = "127.0.0.1"
 let DEFAULT_PORT: UInt16 = 6379

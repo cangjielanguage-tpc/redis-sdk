@@ -21,16 +21,18 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-from std import convert.Parsable
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import time.*
-from std import sync.*
-from std import console.Console
-from hyperion import hyperion.logadapter.*
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.*
-from redis_sdk_test_utils import utils.CachedLogEntriesOutputStream
+package sentinelmanager_close
+
+import std.convert.Parsable
+import std.unittest.*
+import std.unittest.testmacro.*
+import std.time.*
+import std.sync.*
+import std.console.Console
+import hyperion.logadapter.*
+import redis_sdk.client.api.*
+import redis_sdk.client.*
+import redis_sdk_test_utils.utils.CachedLogEntriesOutputStream
 
 /**
  * 测试SentinelManager的延迟关闭

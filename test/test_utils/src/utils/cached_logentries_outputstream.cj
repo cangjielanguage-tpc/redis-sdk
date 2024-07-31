@@ -21,11 +21,11 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package utils
+package redis_sdk_test_utils.utils
 
-from std import io.OutputStream
-from std import collection.ArrayList
-from std import sync.ReentrantMutex
+internal import std.io.OutputStream
+internal import std.collection.ArrayList
+internal import std.sync.ReentrantMutex
 
 /**
  * 缓存日志信息的OutputStream

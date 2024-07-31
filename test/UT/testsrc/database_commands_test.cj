@@ -21,6 +21,10 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
+package redis_client_unit_test
+
+import std.unittest.testmacro.*
+
 @Test
 public class DatabaseCommandsTest {
     private var redisClient: ?RedisClient = None<RedisClient>

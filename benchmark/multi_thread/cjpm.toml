@@ -3,7 +3,7 @@
 [package]
   vendor = "Beijing Baolande Software Corporation"
   cjc-version = "0.51.4"
-  name = "benchmark_multi_thread"
+  name = "multi_thread"
   description = "Redis Client: Benchmark multi thread"
   version = "2.0.0"
   compile-option = "-O2"
