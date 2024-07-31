@@ -31,21 +31,10 @@ Redis仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
 
 ```
 [dependencies]
-  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "1.0.0"}
+  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "2.0.0"}
 ```
 
-仓颉0.45.2版本：在项目的module.json中添加requires引入redis_sdk依赖：
-
-```
-  "requires": {
-    "redis_sdk": {
-      "organization": "Beijing Baolande Software Corporation",
-      "version": "1.0.0",
-      "branch": "master",
-      "git": "https://gitcode.com/Cangjie-TPC/redis-sdk.git"
-    }
-  },
-```
+仓颉0.45.2和0.51.4版本，请参考[Branch_cj0.51.4](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.51.4)分支中的说明。
 
 更新依赖，运行cjpm update会自动下载依赖redis_sdk项目到~/.cjpm目录下<br>
 `$> cjpm update`
@@ -63,10 +52,10 @@ Redis仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
 `$> cjpm build`
 
 编译的静态库位于工程根目录下的如下位置：<br>
-`build/release/redis_sdk/redis.client.api.cjo`<br>
-`build/release/redis_sdk/redis.client.commands.cjo`<br>
-`build/release/redis_sdk/redis.client.commands.impl.cjo`<br>
-`build/release/redis_sdk/redis.client.cjo`<br>
+`build/release/redis_sdk/redis_sdk.client.api.cjo`<br>
+`build/release/redis_sdk/redis_sdk.client.commands.cjo`<br>
+`build/release/redis_sdk/redis_sdk.client.commands.impl.cjo`<br>
+`build/release/redis_sdk/redis_sdk.client.cjo`<br>
 `build/release/hyperion/hyperion.buffer.cjo`<br>
 `build/release/hyperion/hyperion.logadapter.cjo`<br>
 `build/release/hyperion/hyperion.objectpool.cjo`<br>
@@ -77,35 +66,26 @@ Redis仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
 在redis-sdk工程的根目录下执行：<br/>
 `> git clone https://gitcode.com/Cangjie-TPC/hyperion.git`
 
-仓颉0.51.4以上版本：修改cjpm.toml中的dependencies使用本地依赖：
+仓颉0.53.4以上版本：修改cjpm.toml中的dependencies使用本地依赖：
 
 ```
 [dependencies]
 hyperion = { path = "./hyperion"}
 ```
 
-仓颉0.45.2版本：修改module.json中的requires使用本地依赖：
-```
-  "requires": {
-    "hyperion": {
-      "organization": "Beijing Baolande Software Corporation",
-      "version": "1.0.0",
-      "path": "./hyperion"
-    }
-  }
-```
+仓颉0.45.2和0.51.4版本，请参考[Branch_cj0.51.4](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.51.4)分支中的说明。
 
 ### 1.7 在项目中引入Redis仓颉客户端的静态库依赖
 
 引入编译好的静态库依赖和通过源码方式引入依赖，任意选取一种方式即可。 参考"1.4 通过源码方式引入Redis客户端依赖"。
 
-仓颉0.51.4以上版本，需要先确定平台对应的target-name：<br>
+仓颉0.53.4以上版本，需要先确定平台对应的target-name：<br>
 
 例如Windows X64平台执行`cjc -v`命令返回如下：
 
 ```
 $cjc -v
-Cangjie Compiler: 0.51.4 (cjnative)
+Cangjie Compiler: 0.53.4 (cjnative)
 Target: x86_64-w64-mingw32
 ```
 
@@ -113,7 +93,7 @@ Target: x86_64-w64-mingw32
 
 ```
 $cjc -v
-Cangjie Compiler: 0.51.4 (cjnative)
+Cangjie Compiler: 0.53.4 (cjnative)
 Target: x86_64-unknown-linux-gnu
 ```
 
@@ -121,34 +101,18 @@ Target: x86_64-unknown-linux-gnu
 
 ```
 [target.x86_64-unknown-linux-gnu.bin-dependencies.package-option]
-"hyperion_hyperion.buffer" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.buffer.cjo"
-"hyperion_hyperion.logadapter" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.logadapter.cjo"
-"hyperion_hyperion.objectpool" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.objectpool.cjo"
-"hyperion_hyperion.threadpool" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.threadpool.cjo"
-"hyperion_hyperion.transport" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.transport.cjo"
-"redis_sdk_redis.client.api" = "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.api.cjo"
-"redis_sdk_redis.client.commands" = "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.commands.cjo"
-"redis_sdk_redis.client.commands.impl" = "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.commands.impl.cjo"
-"redis_sdk_redis.client" = "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.cjo"
+  "hyperion.buffer" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.buffer.cjo"
+  "hyperion.logadapter" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.logadapter.cjo"
+  "hyperion.objectpool" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.objectpool.cjo"
+  "hyperion.threadpool" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.threadpool.cjo"
+  "hyperion.transport" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.transport.cjo"
+  "redis_sdk.client.api" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.api.cjo"
+  "redis_sdk.client.commands" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.commands.cjo"
+  "redis_sdk.client.commands.impl" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.commands.impl.cjo"
+  "redis_sdk.client" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.cjo"
 ```
 
-仓颉0.45.2版本，在工程的module.json中引入Redis仓颉语言客户端的静态库：<br>
-```
-  "package_requires": {
-    "package_option": {
-      "hyperion_hyperion.buffer": "${path_to_redis_sdk}/build/release/hyperion/hyperion.buffer.cjo",
-      "hyperion_hyperion.logadapter": "${path_to_redis_sdk}/build/release/hyperion/hyperion.logadapter.cjo",
-      "hyperion_hyperion.objectpool": "${path_to_redis_sdk}/build/release/hyperion/hyperion.objectpool.cjo",
-      "hyperion_hyperion.threadpool": "${path_to_redis_sdk}/build/release/hyperion/hyperion.threadpool.cjo",
-      "hyperion_hyperion.transport": "${path_to_redis_sdk}/build/release/hyperion/hyperion.transport.cjo",
-      "redis_sdk_redis.client.api": "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.api.cjo",
-      "redis_sdk_redis.client.commands": "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.commands.cjo",
-      "redis_sdk_redis.client.commands.impl": "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.commands.impl.cjo",
-      "redis_sdk_redis.client": "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.cjo"
-    },
-    "path_option": []
-  },
-```
+仓颉0.45.2和0.51.4版本，请参考[Branch_cj0.51.4](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.51.4)分支中的说明。
 
 ### 1.8 单元测试
 #### 单实例的Redis服务端
@@ -225,9 +189,9 @@ RedisClientBuilder用于创建RedisClient， 获取RedisClientBuilder可以使�
 
 ### 2.3 创建RedisClient
 ```cangjie
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.commands.*
-from redis_sdk import redis.client.*
+import redis_sdk.client.api.*
+import redis_sdk.client.commands.*
+import redis_sdk.client.*
 
 public func getRedisClient(): RedisClient {
     let redisClient = RedisClientBuilder.builder()
@@ -244,9 +208,9 @@ public func getRedisClient(): RedisClient {
 
 ### 2.4 使用RedisClient执行Redis命令操作
 ```cangjie
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.commands.*
-from redis_sdk import redis.client.*
+import redis_sdk.client.api.*
+import redis_sdk.client.commands.*
+import redis_sdk.client.*
 
 main() {
     // 获取Redis客户端
@@ -312,9 +276,9 @@ RedisSubscriberBuilder用于创建RedisSubscriber， 获取RedisSubscriber可以
 ### 3.3 SubscriberListener接口
 为了处理订阅客户端收到的消息，需要向RedisSubscriber设置一个SubscriberListener的实现。下面是一个SubscriberListener的实现示例：
 ```cangjie
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.commands.*
-from redis_sdk import redis.client.*
+import redis_sdk.client.api.*
+import redis_sdk.client.commands.*
+import redis_sdk.client.*
 
 public class PrintSubscriberListener <: SubscriberListener {
     public func onMessage(channel: String, message: String): Unit {
@@ -394,9 +358,9 @@ public abstract class SubscriberAwareListener <: SubscriberListener {
 
 ### 3.5 创建RedisSubscriber
 ```cangjie
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.commands.*
-from redis_sdk import redis.client.*
+import redis_sdk.client.api.*
+import redis_sdk.client.commands.*
+import redis_sdk.client.*
 
 public func getRedisSubscriber(): RedisSubscriber {
     let redisSubscriber = RedisSubscriberBuilder.builder()
@@ -413,9 +377,9 @@ public func getRedisSubscriber(): RedisSubscriber {
 
 ### 3.6 使用RedisSubscriber订阅消息
 ```cangjie
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.commands.*
-from redis_sdk import redis.client.*
+import redis_sdk.client.api.*
+import redis_sdk.client.commands.*
+import redis_sdk.client.*
 
 main() {
     let redisSubscriber = getRedisSubscriber()
@@ -565,8 +529,8 @@ SentinelRedisClientBuilder用于创建连接哨兵模式的master实例的RedisC
 当master实例发生变化时，Redis客户端会监听到新的master实例的地址，并创建连接到新的master实例的连接。<br>
 
 ```cangjie
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.*
+import redis_sdk.client.api.*
+import redis_sdk.client.*
 
 public func getSentinelRedisClient(): UnifiedRedisClient {
     let redisClient = SentinelRedisClientBuilder
@@ -657,8 +621,8 @@ SentinelRedisSubscriberBuilder用于创建连接哨兵模式的master实例的Re
 
 #### 使用哨兵模式时，创建连接Master实例的RedisSubscriber
 ```cangjie
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.*
+import redis_sdk.client.api.*
+import redis_sdk.client.*
 
 public func getSentinelRedisSubscriber(): RedisSubscriber {
     let redisSubscriber = SentinelRedisSubscriberBuilder
@@ -732,8 +696,8 @@ public func getSentinelRedisSubscriber(): RedisSubscriber {
 连接集群模式的Redis集群，需要提供集群实例的地址列表，并创建连接到集群实例的连接用于执行Redis命令。
 
 ```cangjie
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.*
+import redis_sdk.client.api.*
+import redis_sdk.client.*
 
 public func getClusterRedisClient(): ClusterRedisClient {
 	let clusterRedisClient = ClusterRedisClientBuilder
@@ -807,8 +771,8 @@ ClusterRedisSubscriberBuilder用于创建连接集群模式的RedisSubscriber，
 #### 使用集群模式时，创建连接集群实例的RedisSubscriber
 
 ```cangjie
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.*
+import redis_sdk.client.api.*
+import redis_sdk.client.*
 
 public func getClusterRedisSubscriber(): RedisSubscriber {
     let redisSubscriber = ClusterRedisSubscriberBuilder

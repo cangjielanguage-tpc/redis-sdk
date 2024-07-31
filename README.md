@@ -102,25 +102,14 @@ MEMORY DOCTOR, MEMORY PURGE, MEMORY STATS, ROLE, WAIT, WAITAOF
 ## 1. 在工程中使用Redis仓颉语言客户端
 
 ### 1.1 通过源码方式引入Redis客户端依赖
-仓颉0.51.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+仓颉0.53.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
 
 ```
 [dependencies]
-  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "1.0.0"}
+  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "2.0.0"}
 ```
 
-仓颉0.45.2版本：在项目的module.json中添加requires引入redis_sdk依赖：
-
-```
-  "requires": {
-    "redis_sdk": {
-      "organization": "Beijing Baolande Software Corporation",
-      "version": "1.0.0",
-      "branch": "master",
-      "git": "https://gitcode.com/Cangjie-TPC/redis-sdk.git"
-    }
-  },
-```
+仓颉0.45.2和0.51.4版本，请参考[Branch_cj0.51.4](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.51.4)分支中的说明。
 
 更新依赖，运行cjpm update会自动下载依赖redis_sdk项目到~/.cjpm目录下<br>
 `$> cjpm update`
@@ -131,13 +120,13 @@ MEMORY DOCTOR, MEMORY PURGE, MEMORY STATS, ROLE, WAIT, WAITAOF
 
 引入编译好的静态库依赖和通过源码方式引入依赖，任意选取一种方式即可。 参考"1.1 通过源码方式引入Redis客户端依赖"。
 
-仓颉0.51.4以上版本，需要先确定平台对应的target-name：<br>
+仓颉0.53.4以上版本，需要先确定平台对应的target-name：<br>
 
 例如Windows X64平台执行`cjc -v`命令返回如下：
 
 ```
 $cjc -v
-Cangjie Compiler: 0.51.4 (cjnative)
+Cangjie Compiler: 0.53.4 (cjnative)
 Target: x86_64-w64-mingw32
 ```
 
@@ -145,48 +134,33 @@ Target: x86_64-w64-mingw32
 
 ```
 $cjc -v
-Cangjie Compiler: 0.51.4 (cjnative)
+Cangjie Compiler: 0.53.4 (cjnative)
 Target: x86_64-unknown-linux-gnu
 ```
 
-在工程的cjpm.toml中添加平台对应的二进制依赖，以Linux X64为例：
+仓颉0.53.4版本，在工程的cjpm.toml中添加平台对应的二进制依赖，以Linux X64为例：
 
 ```
 [target.x86_64-unknown-linux-gnu.bin-dependencies.package-option]
-"hyperion_hyperion.buffer" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.buffer.cjo"
-"hyperion_hyperion.logadapter" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.logadapter.cjo"
-"hyperion_hyperion.objectpool" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.objectpool.cjo"
-"hyperion_hyperion.threadpool" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.threadpool.cjo"
-"hyperion_hyperion.transport" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.transport.cjo"
-"redis_sdk_redis.client.api" = "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.api.cjo"
-"redis_sdk_redis.client.commands" = "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.commands.cjo"
-"redis_sdk_redis.client.commands.impl" = "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.commands.impl.cjo"
-"redis_sdk_redis.client" = "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.cjo"
+  "hyperion.buffer" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.buffer.cjo"
+  "hyperion.logadapter" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.logadapter.cjo"
+  "hyperion.objectpool" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.objectpool.cjo"
+  "hyperion.threadpool" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.threadpool.cjo"
+  "hyperion.transport" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.transport.cjo"
+  "redis_sdk.client.api" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.api.cjo"
+  "redis_sdk.client.commands" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.commands.cjo"
+  "redis_sdk.client.commands.impl" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.commands.impl.cjo"
+  "redis_sdk.client" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.cjo"
 ```
 
-仓颉0.45.2版本，在工程的module.json中引入Redis仓颉语言客户端的静态库：<br>
-```
-  "package_requires": {
-    "package_option": {
-      "hyperion_hyperion.buffer": "${path_to_redis_sdk}/build/release/hyperion/hyperion.buffer.cjo",
-      "hyperion_hyperion.logadapter": "${path_to_redis_sdk}/build/release/hyperion/hyperion.logadapter.cjo",
-      "hyperion_hyperion.objectpool": "${path_to_redis_sdk}/build/release/hyperion/hyperion.objectpool.cjo",
-      "hyperion_hyperion.threadpool": "${path_to_redis_sdk}/build/release/hyperion/hyperion.threadpool.cjo",
-      "hyperion_hyperion.transport": "${path_to_redis_sdk}/build/release/hyperion/hyperion.transport.cjo",
-      "redis_sdk_redis.client.api": "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.api.cjo",
-      "redis_sdk_redis.client.commands": "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.commands.cjo",
-      "redis_sdk_redis.client.commands.impl": "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.commands.impl.cjo",
-      "redis_sdk_redis.client": "${path_to_redis_sdk}/build/release/redis_sdk/redis.client.cjo"
-    },
-    "path_option": []
-  },
-```
+仓颉0.45.2和0.51.4版本，请参考[Branch_cj0.51.4](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.51.4)分支中的说明。
+
 
 ### 1.3 创建RedisClient用于执行Redis命令
 ```cangjie
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.commands.*
-from redis_sdk import redis.client.*
+import redis_sdk.client.api.*
+import redis_sdk.client.commands.*
+import redis_sdk.client.*
 
 public func getRedisClient(): RedisClient {
     let redisClient = RedisClientBuilder.builder()
@@ -203,9 +177,9 @@ public func getRedisClient(): RedisClient {
 
 ### 1.4 使用RedisClient执行Redis命令操作
 ```cangjie
-from redis_sdk import redis.client.api.*
-from redis_sdk import redis.client.commands.*
-from redis_sdk import redis.client.*
+import redis_sdk.client.api.*
+import redis_sdk.client.commands.*
+import redis_sdk.client.*
 
 main() {
     // 获取Redis客户端
