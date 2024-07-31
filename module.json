@@ -7,8 +7,8 @@
   "requires": {
     "hyperion": {
       "organization": "Beijing Baolande Software Corporation",
-      "version": "1.0.0",
-      "branch": "Branch_cj0.51.4",
+      "version": "2.0.0",
+      "branch": "master",
       "git": "https://gitcode.com/Cangjie-TPC/hyperion.git"
     }
   },
