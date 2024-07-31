@@ -1,6 +1,6 @@
 # Redis仓颉语言客户端
 
-仓颉原生Redis客户端。 <br>
+仓颉原生Redis客户端。已适配仓颉0.53.4 Beta版本 <br>
 依赖库为[Hyperion TCP框架](https://gitcode.com/Cangjie-TPC/hyperion.git)，由[北京宝兰德软件股份有限公司](https://www.bessystem.com)实现。<br>
 API设计参考如下项目： <br>
 https://github.com/redis/jedis <br>
