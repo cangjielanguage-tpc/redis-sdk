@@ -23,17 +23,16 @@
 
 package redis.client.api
 
-public class ByteToRedisMessageDecoder <: TypedProtocolDecoder<ByteBuffer, RedisMessage> & MessageCompletedHandler {
-    public func doDecode(session: Session, inMessage: ByteBuffer): ProtocolCodecResult<RedisMessage> {
+public class ByteToRedisMessageDecoder <: TypedUnmarsahllerDecoder<ByteBuffer> & MessageCompletedHandler {
+    public func doDecode(context: IoFilterContext, session: Session, inMessage: ByteBuffer): Unit {
         if (logger.isTraceEnabled()) {
             logger.log(LogLevel.TRACE, "Decoding message: ${inMessage}")
         }
 
-        let out = ProtocolCodecResult<RedisMessage>()
 
         if (inMessage.remaining() > 1) {
             let redisMessage = decodeRedisMessage(inMessage)
-            out.offer(redisMessage)
+            context.offerMessage(redisMessage)
 
             if (logger.isTraceEnabled()) {
                 logger.log(LogLevel.TRACE, "Decoding result: ${redisMessage}")
@@ -42,7 +41,6 @@ public class ByteToRedisMessageDecoder <: TypedProtocolDecoder<ByteBuffer, Redis
             throw ProtocolCodecException("Failure to decode RedisMessage, not enough data available")
         }
 
-        return out
     }
 
     private func decodeRedisMessage(inMessage: ByteBuffer): RedisMessage {
@@ -756,17 +754,15 @@ public class ByteToRedisMessageDecoder <: TypedProtocolDecoder<ByteBuffer, Redis
     }
 }
 
-public class RedisCommandToByteEncoder <: TypedProtocolEncoder<RedisCommand, ByteBuffer> {
-    public func doEncode(session: Session, outMessage: RedisCommand): ProtocolCodecResult<ByteBuffer> {
-        let out = ProtocolCodecResult<ByteBuffer>()
+public class RedisCommandToByteEncoder <: TypedMarshallerEncoder<RedisCommand> {
+    public func doEncode(context: IoFilterContext, session: Session, outMessage: RedisCommand): Unit {
 
         let encodeSize = outMessage.getEncodeSize()
         let buffer = ByteBuffer.allocate(encodeSize, expandSupport: false)
         outMessage.encode(buffer)
 
         buffer.flip()
-        out.offer(buffer)
-        return out
+        context.offerMessage(buffer)
     }
 
     public override func toString() {

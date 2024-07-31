@@ -122,7 +122,7 @@ public class RedisCommandHandler <: SingularMessageIoFilter {
             if (let Some(promise) <- context.getWritePromise()) {
                 promise.addWriteActionListener(actionListener)
             } else {
-                let promise = WritePromise()
+                let promise = WriteBeforePromise()
                 promise.addWriteActionListener(actionListener)
                 context.setWritePromise(promise)
             }
