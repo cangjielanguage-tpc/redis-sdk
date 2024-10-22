@@ -103,7 +103,7 @@ public abstract class RedisClientConfigBase {
 
     private var threadPoolQueueSizeVal: Int64 = 4096
 
-    private var maxThreadsVal: Int64 = 64
+    private var maxThreadsVal: Int64 = 256
 
     private var minThreadsVal: Int64 = 0
 

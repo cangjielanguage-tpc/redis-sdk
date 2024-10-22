@@ -829,7 +829,7 @@ public func getClusterRedisSubscriber(): RedisSubscriber {
 | func threadPoolName(String)                       | 设置客户端使用的线程池的名称          | RedisClient    |
 | func threadPoolQueueSize(Int64)                   | 设置客户端线程池的队列大小            | 4096           |
 | func minThreads(Int64)                            | 设置客户端线程池的最小线程数          | 0              |
-| func maxThreads(Int64)                            | 设置客户端线程池的最大线程数          | 64             |
+| func maxThreads(Int64)                            | 设置客户端线程池的最大线程数          | 256             |
 | func threadIdleTimeout(Duration)                  | 设置客户端线程池的线程空闲超时时间    | 2分钟          |
 
 ##### 连接池配置
