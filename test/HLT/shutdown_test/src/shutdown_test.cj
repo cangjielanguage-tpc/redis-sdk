@@ -36,6 +36,7 @@ import redis_sdk_test_utils.utils.TestUtils
 public class ShutdownCommandTests {
     private var redisClient: ?RedisClient = None<RedisClient>
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         redisClient = TestUtils.getRedisClient()
     }

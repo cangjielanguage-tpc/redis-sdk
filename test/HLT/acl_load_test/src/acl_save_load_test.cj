@@ -39,6 +39,7 @@ public class AclSaveLoadCommandTests {
     private let user = "acl_load_save_user1"
     private let password = "acl_load_save_password"
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         redisClient = TestUtils.getRedisClient()
         try {
@@ -51,6 +52,7 @@ public class AclSaveLoadCommandTests {
         }
     }
 
+    @AfterAll
     protected func afterAll(): Unit {
         let client = redisClient.getOrThrow()
         try {

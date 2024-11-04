@@ -29,6 +29,7 @@ import std.unittest.testmacro.*
 public class GeospatialCommandsTest {
     private var redisClient: ?UnifiedRedisClient = None<UnifiedRedisClient>
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         redisClient = TestUtils.getUnifiedRedisClient()
     }

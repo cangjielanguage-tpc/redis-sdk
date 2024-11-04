@@ -29,6 +29,7 @@ import std.unittest.testmacro.*
 public class SortedSetCommandsTest {
     private var redisClient: ?UnifiedRedisClient = None<UnifiedRedisClient>
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         redisClient = TestUtils.getUnifiedRedisClient()
     }

@@ -31,6 +31,7 @@ public class SentinelCommandsTest {
 
     private var sentinelInstanceClient: ?RedisClient = None<RedisClient>
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         if (let Some(sentinelConfig) <- (TestUtils.getUnifiedRedisClient().getClientConfig() as SentinelRedisClientConfig)) {
             this.sentinelConfig = sentinelConfig
@@ -50,6 +51,7 @@ public class SentinelCommandsTest {
         }
     }
 
+    @AfterAll
     protected func afterAll(): Unit {
         if (let Some(sentinelInstanceClient) <- sentinelInstanceClient) {
             sentinelInstanceClient.close()

@@ -40,6 +40,7 @@ public class PubsubCommandsTest {
     private let myGroupBChannel1 = "myGroupBChannel1"
     private let myGroupBPattern = "myGroupB*"
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         let client = TestUtils.getRedisClient()
         this.redisClient = client
@@ -70,6 +71,7 @@ public class PubsubCommandsTest {
 
     }
 
+    @AfterAll
     protected func afterAll(): Unit {
         if (let Some(subscriber) <- redisSubscriber) {
             println("UNSUSCRIBE ${myTestChannel1}")

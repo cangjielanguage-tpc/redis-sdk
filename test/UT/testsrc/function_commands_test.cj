@@ -30,6 +30,7 @@ public class FunctionCommandsTest {
     private var redisClient: ?UnifiedRedisClient = None<UnifiedRedisClient>
     private let BROADCAST_READ_ONLY = "READONLY You can't write against a read only"
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         redisClient = TestUtils.getUnifiedRedisClient()
     }

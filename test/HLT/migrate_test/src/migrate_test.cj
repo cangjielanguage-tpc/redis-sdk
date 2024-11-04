@@ -44,6 +44,7 @@ public class MigrateCommandTests {
     let destHost = "127.0.0.1"
     let destPort: UInt16 = 6380
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         redisClient = TestUtils.getRedisClient()
         migrateDestClient = RedisClientBuilder.buildRedisClient(destHost, destPort)

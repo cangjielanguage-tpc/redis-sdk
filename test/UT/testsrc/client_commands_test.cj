@@ -29,6 +29,7 @@ import std.unittest.testmacro.*
 public class ClientCommandsTest {
     private var redisClient: ?RedisClient = None<RedisClient>
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         redisClient = TestUtils.getRedisClient()
     }

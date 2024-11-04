@@ -31,6 +31,7 @@ public class KeyCommandsTest {
     private var singleRedisClient: ?RedisClient = None<RedisClient>
     private let BROADCAST_READ_ONLY = "READONLY You can't write against a read only"
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         redisClient = TestUtils.getUnifiedRedisClient()
         singleRedisClient = TestUtils.getRedisClient()

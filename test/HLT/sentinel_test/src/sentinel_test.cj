@@ -50,9 +50,11 @@ public class SentinelCommandTests {
 
     private let subscriber = RedisSubscriberBuilder.builder().host(sentinel.host).port(sentinel.port).build()
 
+    @BeforeAll
     protected func beforeAll(): Unit {
     }
 
+    @AfterAll
     protected func afterAll(): Unit {
     }
 

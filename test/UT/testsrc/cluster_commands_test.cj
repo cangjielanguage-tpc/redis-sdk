@@ -33,6 +33,7 @@ public class ClusterCommandsTest {
     private var forgetOperateNodeId: ?String = None
     private let mutex = ReentrantMutex()
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             this.clusterConfig = config
@@ -71,6 +72,7 @@ public class ClusterCommandsTest {
         }
     }
 
+    @AfterAll
     protected func afterAll(): Unit {
         if (clusterConfig.isNone()) {
             return

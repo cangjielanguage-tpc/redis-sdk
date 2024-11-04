@@ -46,6 +46,7 @@ public class MigrateAuth2CommandTests {
     let user: String = "default"
     let password: String = "mypassword"
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         redisClient = TestUtils.getRedisClient()
         migrateDestClient = RedisClientBuilder.buildRedisClient(destHost, destPort, user, password)
