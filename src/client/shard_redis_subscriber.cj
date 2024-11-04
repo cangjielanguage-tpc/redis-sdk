@@ -152,7 +152,7 @@ public class ShardRedisSubscriber <: ShardSubscriber & Resource {
             } catch (ex: Exception) {
                 exitSubscribeMode()
 
-                if (let Some(redisEx) <- ex as RedisException) {
+                if (let Some(redisEx) <- (ex as RedisException)) {
                     throw redisEx
                 }
                 let redisEx = RedisException(ex.message, ex)
@@ -374,18 +374,18 @@ public class ShardRedisSubscriber <: ShardSubscriber & Resource {
     }
 
     protected func processSubscribeMessage(redisMessage: RedisMessage) {
-        if (let Some(arraysMessage) <- redisMessage as ArraysRedisMessage) {
+        if (let Some(arraysMessage) <- (redisMessage as ArraysRedisMessage)) {
             if (let Some(children) <- arraysMessage.getValue()) {
                 processChildren(children)
                 return
             }
 
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(pushesMessage) <- redisMessage as PushesRedisMessage) {
+        } else if (let Some(pushesMessage) <- (redisMessage as PushesRedisMessage)) {
             processChildren(pushesMessage.getValue())
-        } else if (let Some(stringMessage) <- redisMessage as StringRedisMessage) {
+        } else if (let Some(stringMessage) <- (redisMessage as StringRedisMessage)) {
             this.onPong(stringMessage.getValue())
-        } else if (let Some(stringMessage) <- redisMessage as BulkStringRedisMessage) {
+        } else if (let Some(stringMessage) <- (redisMessage as BulkStringRedisMessage)) {
             if (let Some(message) <- stringMessage.getStringValue()) {
                 this.onPong(message)
             } else {

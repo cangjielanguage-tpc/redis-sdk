@@ -139,7 +139,7 @@ public open class SentinelMasterProvider <: Hashable & Equatable<SentinelMasterP
                     masterEndpoint.store(endpoint)
                 } catch (ex: Exception) {
                     logger.error("Failure to connect master: ${newMaster}", ex)
-                    if (let Some(redisEx) <- ex as RedisException) {
+                    if (let Some(redisEx) <- (ex as RedisException)) {
                         throw redisEx
                     }
 

@@ -128,7 +128,7 @@ public open class RedisCommand {
         }
 
         if (let Some(exception) <- exception) {
-            if (let Some(redisException) <- exception as RedisException) {
+            if (let Some(redisException) <- (exception as RedisException)) {
                 throw redisException
             } else {
                 throw RedisException(exception.message, exception)
@@ -151,7 +151,7 @@ public open class RedisCommand {
                     return message
                 }
                 if (let Some(exception) <- exception) {
-                    if (let Some(redisException) <- exception as RedisException) {
+                    if (let Some(redisException) <- (exception as RedisException)) {
                         throw redisException
                     } else {
                         throw RedisException(exception.message, exception)

@@ -459,7 +459,7 @@ public open class ClusterInfoCache {
             ClusterUtils.fillNone(slotNodes)
             let hostAndPortKeys = HashSet<String>()
             for (slotObj in slotsInfo) {
-                if (let Some(slotObj) <- slotObj as ArrayList<Any>) {
+                if (let Some(slotObj) <- (slotObj as ArrayList<Any>)) {
                     if (slotObj.size <= MASTER_NODE_INDEX) {
                         continue
                     }
@@ -467,7 +467,7 @@ public open class ClusterInfoCache {
 
                     var size = slotObj.size
                     for (i in MASTER_NODE_INDEX..size : 1) {
-                        if (let Some(items) <- slotObj[i] as ArrayList<Any>) {
+                        if (let Some(items) <- (slotObj[i] as ArrayList<Any>)) {
                             if (items.isEmpty()) {
                                 continue
                             }
@@ -510,14 +510,14 @@ public open class ClusterInfoCache {
             reset()
             let hostAndPortKeys = HashSet<String>()
             for (slotObj in clusterSlots) {
-                if (let Some(slotObj) <- slotObj as ArrayList<Any>) {
+                if (let Some(slotObj) <- (slotObj as ArrayList<Any>)) {
                     if (slotObj.size <= MASTER_NODE_INDEX) {
                         continue
                     }
                     var slotNums = getAssignedSlotArray(slotObj)
                     var size = slotObj.size
                     for (i in MASTER_NODE_INDEX..size : 1) {
-                        if (let Some(items) <- slotObj[i] as ArrayList<Any>) {
+                        if (let Some(items) <- (slotObj[i] as ArrayList<Any>)) {
                             if (items.isEmpty()) {
                                 continue
                             }
@@ -676,14 +676,14 @@ public open class ClusterInfoCache {
     }
 
     private func getStringFromAny(obj: Any): String {
-        if (let Some(v) <- obj as String) {
+        if (let Some(v) <- (obj as String)) {
             return v
         }
         throw RedisException("Failure to convert any type to string type")
     }
 
     private func getInt64FromAny(obj: Any): Int64 {
-        if (let Some(v) <- obj as Int64) {
+        if (let Some(v) <- (obj as Int64)) {
             return v
         }
         throw RedisException("Failure to convert any type to int64 type")

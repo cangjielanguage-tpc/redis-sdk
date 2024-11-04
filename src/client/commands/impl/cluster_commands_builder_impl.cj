@@ -260,7 +260,7 @@ public class ListOfClusterShardInfoResponseBuilder <: ResponseBuilder<ArrayList<
     public static let INSTANCE = ListOfClusterShardInfoResponseBuilder()
 
     public func build(message: RedisMessage): ArrayList<ClusterShardInfo> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let res = ArrayList<ClusterShardInfo>()
             if (message.isNull()) {
                 return res
@@ -273,7 +273,7 @@ public class ListOfClusterShardInfoResponseBuilder <: ResponseBuilder<ArrayList<
                 }
             }
             return res
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
         throw RedisException("Unsupported message type: ${message.getType()}")
@@ -301,7 +301,7 @@ public class ClusterShardInfoResponseBuilder <: ResponseBuilder<ClusterShardInfo
     }
 
     private func buildNodes(message: RedisMessage): ArrayList<ClusterShardNodeInfo> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let nodes = ArrayList<ClusterShardNodeInfo>()
             let children = message.getValue()
             if (let Some(children) <- children) {
@@ -328,7 +328,7 @@ public class ClusterShardInfoResponseBuilder <: ResponseBuilder<ClusterShardInfo
     }
 
     private func buildSlots(message: RedisMessage): ArrayList<ArrayList<Int64>> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let slots = ArrayList<ArrayList<Int64>>()
             let children = message.getValue()
             if (let Some(children) <- children) {
@@ -356,7 +356,7 @@ public class ClusterLinksResponseBuilder <: ResponseBuilder<ArrayList<HashMap<St
     public static let INSTANCE = ClusterLinksResponseBuilder()
 
     public func build(message: RedisMessage): ArrayList<HashMap<String, ?Any>> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let res = ArrayList<HashMap<String, ?Any>>()
             if (message.isNull()) {
                 return res
@@ -369,7 +369,7 @@ public class ClusterLinksResponseBuilder <: ResponseBuilder<ArrayList<HashMap<St
                 }
             }
             return res
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
         throw RedisException("Unsupported message type: ${message.getType()}")
@@ -392,13 +392,13 @@ public class IntegerResponseBuilder <: ResponseBuilder<Int64> {
     public static let INSTANCE = IntegerResponseBuilder()
 
     public func build(message: RedisMessage): Int64 {
-        if (let Some(message) <- message as IntegerRedisMessage) {
+        if (let Some(message) <- (message as IntegerRedisMessage)) {
             return message.getValue()
-        } else if (let Some(message) <- message as BulkStringRedisMessage) {
+        } else if (let Some(message) <- (message as BulkStringRedisMessage)) {
             if (let Some(value) <- message.getStringValue()) {
                 return Int64.parse(value)
             }
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
         throw RedisException("Unsupported message type: ${message.getType()}")

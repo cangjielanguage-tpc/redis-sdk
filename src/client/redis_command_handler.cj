@@ -51,12 +51,12 @@ public class RedisCommandHandler <: SingularMessageIoFilter {
                 return
             }
 
-            if (let Some(redisMessage) <- inMessage as RedisMessage) {
-                if (let Some(redisMessage) <- redisMessage as ErrorRedisMessage) {
+            if (let Some(redisMessage) <- (inMessage as RedisMessage)) {
+                if (let Some(redisMessage) <- (redisMessage as ErrorRedisMessage)) {
                     if (processClusterException(command, redisMessage.getValue())) {
                         return
                     }
-                } else if (let Some(redisMessage) <- redisMessage as PushesRedisMessage) {
+                } else if (let Some(redisMessage) <- (redisMessage as PushesRedisMessage)) {
                     // 跳过Pushes
                     return
                 }
@@ -113,7 +113,7 @@ public class RedisCommandHandler <: SingularMessageIoFilter {
             return
         }
 
-        if (let Some(redisCommand) <- outMessage as RedisCommand) {
+        if (let Some(redisCommand) <- (outMessage as RedisCommand)) {
             context.offerMessage(redisCommand)
             let commandsQueue = getCommandsQueue(session.connection)
 

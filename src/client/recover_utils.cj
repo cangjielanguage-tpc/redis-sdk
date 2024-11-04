@@ -28,26 +28,26 @@ public class RecoverUtils {
      * 判断是否为通信异常
      */
     public static func isTransportException(ex: Exception) {
-        if (let Some(transportEx) <- ex as TransportException) {
+        if (let Some(transportEx) <- (ex as TransportException)) {
             return true
         }
 
-        if (let Some(transportEx) <- ex as SocketException) {
+        if (let Some(transportEx) <- (ex as SocketException)) {
             return true
         }
 
         var cause = ex
-        while (let Some(causeEmbbed) <- cause as CauseEmbedded) {
+        while (let Some(causeEmbbed) <- (cause as CauseEmbedded)) {
             if (let Some(innerCause) <- causeEmbbed.getCause()) {
                 if (refEq(innerCause, cause)) {
                     break
                 }
 
-                if (let Some(transportEx) <- innerCause as TransportException) {
+                if (let Some(transportEx) <- (innerCause as TransportException)) {
                     return true
                 }
 
-                if (let Some(transportEx) <- ex as SocketException) {
+                if (let Some(transportEx) <- (ex as SocketException)) {
                     return true
                 }
 

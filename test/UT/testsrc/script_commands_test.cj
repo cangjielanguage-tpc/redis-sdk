@@ -50,21 +50,21 @@ public class ScriptCommandsTest {
             args.append("second")
             args.append("third")
             var result = client.eval(script, keys, args).getOrThrow()
-            if (let Some(result) <- result as ArrayList<?Any>) {
+            if (let Some(result) <- (result as ArrayList<?Any>)) {
                 @Assert(result.size,5)
-                if (let Some(v) <- result[0].getOrThrow() as String) {
+                if (let Some(v) <- (result[0].getOrThrow() as String)) {
                     @Assert(v,key1)
                 }
-                if (let Some(v) <- result[1].getOrThrow() as String) {
+                if (let Some(v) <- (result[1].getOrThrow() as String)) {
                     @Assert(v,key2)
                 }
-                if (let Some(v) <- result[2].getOrThrow() as String) {
+                if (let Some(v) <- (result[2].getOrThrow() as String)) {
                     @Assert(v,"first")
                 }
-                if (let Some(v) <- result[3].getOrThrow() as String) {
+                if (let Some(v) <- (result[3].getOrThrow() as String)) {
                     @Assert(v,"second")
                 }
-                if (let Some(v) <- result[4].getOrThrow() as String) {
+                if (let Some(v) <- (result[4].getOrThrow() as String)) {
                     @Assert(v,"third")
                 }
             }
@@ -85,7 +85,7 @@ public class ScriptCommandsTest {
         try {
             println("eval ${script}")
             var result = client.eval(script, keys, args).getOrThrow()
-            if (let Some(result) <- result as String) {
+            if (let Some(result) <- (result as String)) {
                 @Assert(result,"key1")
             } else {
                 @Assert(false)
@@ -105,7 +105,7 @@ public class ScriptCommandsTest {
         try {
             println("eval ${script}")
             var result = client.eval(script, keys, ArrayList<String>()).getOrThrow()
-            if (let Some(result) <- result as Int64) {
+            if (let Some(result) <- (result as Int64)) {
                 @Assert(result,2)
             } else {
                 @Assert(false)
@@ -124,14 +124,14 @@ public class ScriptCommandsTest {
         try {
             println("eval ${script}")
             var result = client.eval(script, 1, "key1").getOrThrow()
-            if (let Some(result) <- result as ArrayList<?Any>) {
-                if (let Some(v) <- result[0].getOrThrow() as ArrayList<?Any>) {
-                    if (let Some(vv) <- v[0].getOrThrow() as String) {
+            if (let Some(result) <- (result as ArrayList<?Any>)) {
+                if (let Some(v) <- (result[0].getOrThrow() as ArrayList<?Any>)) {
+                    if (let Some(vv) <- (v[0].getOrThrow() as String)) {
                         @Assert(vv,"key1")
                     }
                 }
-                if (let Some(v) <- result[1].getOrThrow() as ArrayList<?Any>) {
-                    if (let Some(vv) <- v[0].getOrThrow() as Int64) {
+                if (let Some(v) <- (result[1].getOrThrow() as ArrayList<?Any>)) {
+                    if (let Some(vv) <- (v[0].getOrThrow() as Int64)) {
                         @Assert(vv,2)
                     }
                 }
@@ -152,7 +152,7 @@ public class ScriptCommandsTest {
         try {
             println("eval ${script}")
             var result = client.eval(script, keys, ArrayList<String>()).getOrThrow()
-            if (let Some(result) <- result as String) {
+            if (let Some(result) <- (result as String)) {
                 @Assert(result,"key1")
             } else {
                 @Assert(false)
@@ -176,7 +176,7 @@ public class ScriptCommandsTest {
             println("evalReadonly ${script}")
             client.scriptLoad(script)
             var result = client.evalReadonly(script, keys, args).getOrThrow()
-            if (let Some(result) <- result as String) {
+            if (let Some(result) <- (result as String)) {
                 @Assert(result,"key1")
             } else {
                 @Assert(false)
@@ -200,7 +200,7 @@ public class ScriptCommandsTest {
             client.scriptLoad(script)
             client.eval(script)
             var result = client.evalsha("6b1bf486c81ceb7edf3c093f4c48582e38c0e791").getOrThrow()
-            if (let Some(result) <- result as String) {
+            if (let Some(result) <- (result as String)) {
                 @Assert(result,value)
             } else {
                 @Assert(false)
@@ -238,7 +238,7 @@ public class ScriptCommandsTest {
                 ArrayList<String>(),
                 ArrayList<String>()
             ).getOrThrow()
-            if (let Some(result) <- result as String) {
+            if (let Some(result) <- (result as String)) {
                 @Assert(result,value)
             } else {
                 @Assert(false)
@@ -365,7 +365,7 @@ public class ScriptCommandsTest {
             client.del(key1)
             client.del(key2)
             var result = client.eval(script, 2, key1, key2, "1", "2").getOrThrow()
-            if (let Some(result) <- result as ArrayList<?Any>) {
+            if (let Some(result) <- (result as ArrayList<?Any>)) {
                 @Assert(result.size,2)
                 if (let None <- result[0]) {
                     @Assert(true)
@@ -391,7 +391,7 @@ public class ScriptCommandsTest {
             client.del(key2)
             var sha1 = client.scriptLoad(script)
             var result = client.evalsha(sha1, 2, key1, key2, "1", "2").getOrThrow()
-            if (let Some(result) <- result as ArrayList<?Any>) {
+            if (let Some(result) <- (result as ArrayList<?Any>)) {
                 @Assert(result.size,2)
                 if (let None <- result[0]) {
                     @Assert(true)
@@ -425,12 +425,12 @@ public class ScriptCommandsTest {
             var sha1 = client.scriptLoad(script)
             var result = client.evalsha(sha1, ArrayList<String>([key1, key2]), ArrayList<String>([field1, field2])).
                 getOrThrow()
-            if (let Some(result) <- result as ArrayList<?Any>) {
+            if (let Some(result) <- (result as ArrayList<?Any>)) {
                 @Assert(result.size,2)
-                if (let Some(v) <- result[0].getOrThrow() as String) {
+                if (let Some(v) <- (result[0].getOrThrow() as String)) {
                     @Assert(v,fieldValue1)
                 }
-                if (let Some(v) <- result[1].getOrThrow() as String) {
+                if (let Some(v) <- (result[1].getOrThrow() as String)) {
                     @Assert(v,fieldValue2)
                 }
             }

@@ -131,7 +131,7 @@ public class ListOfMapResponseBuilder <: ResponseBuilder<ArrayList<HashMap<Strin
     public static let INSTANCE = ListOfMapResponseBuilder()
 
     public func build(message: RedisMessage): ArrayList<HashMap<String, String>> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let results = ArrayList<HashMap<String, String>>()
             if (message.isNull() || message.getSize() == 0) {
                 return results
@@ -144,7 +144,7 @@ public class ListOfMapResponseBuilder <: ResponseBuilder<ArrayList<HashMap<Strin
                 }
             }
             return results
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
         throw RedisException("Unsupported message type: ${message.getType()}")

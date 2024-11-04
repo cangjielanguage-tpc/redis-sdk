@@ -113,7 +113,7 @@ public class AclSaveLoadCommandTests {
             var getUserResult = client.aclGetUser(user)
             if (let Some(getUserResult) <- getUserResult) {
                 for ((k, v) in getUserResult) {
-                    if (let Some(v) <- v as ToString) {
+                    if (let Some(v) <- (v as ToString)) {
                         println("${k} => ${v}")
                     }
                 }

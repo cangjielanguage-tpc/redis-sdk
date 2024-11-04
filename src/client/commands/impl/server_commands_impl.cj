@@ -87,7 +87,7 @@ public class ServerCommandsImpl <: BaseCommand & ServerCommands {
         try {
             onewayCommand(endpoint, command)
             let redisMessage = command.waitForResponse(shutdownTimeout)
-            if (let Some(errMessage) <- redisMessage as ErrorRedisMessage) {
+            if (let Some(errMessage) <- (redisMessage as ErrorRedisMessage)) {
                 throw RedisException(errMessage.getValue())
             }
         } catch (ex: RedisTimeoutException) {
@@ -108,7 +108,7 @@ public class ServerCommandsImpl <: BaseCommand & ServerCommands {
         try {
             onewayCommand(endpoint, command)
             let redisMessage = command.waitForResponse(shutdownTimeout)
-            if (let Some(errMessage) <- redisMessage as ErrorRedisMessage) {
+            if (let Some(errMessage) <- (redisMessage as ErrorRedisMessage)) {
                 throw RedisException(errMessage.getValue())
             }
         } catch (ex: RedisTimeoutException) {

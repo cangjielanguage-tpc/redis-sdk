@@ -67,7 +67,7 @@ public class TransactionCommandsBuilderImpl <: TransactionCommandsBuilder {
 
 public class TransactionExecResponseBuilder <: ResponseBuilder<ArrayList<RedisMessage>> {
     public func build(message: RedisMessage): ArrayList<RedisMessage> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             if (let Some(val) <- message.getValue()) {
                 return val
             } else if (message.isNull()) {
@@ -75,7 +75,7 @@ public class TransactionExecResponseBuilder <: ResponseBuilder<ArrayList<RedisMe
                 results.append(NullRedisMessage())
                 return results
             }
-        } else if (let Some(message) <- message as NullRedisMessage) {
+        } else if (let Some(message) <- (message as NullRedisMessage)) {
             let results = ArrayList<RedisMessage>()
             results.append(message)
             return results

@@ -319,7 +319,7 @@ public class StreamGroupFullInfo <: ToString {
         for (list in pending) {
             builder.append("[")
             for (v in list) {
-                if (let Some(v) <- v as ToString) {
+                if (let Some(v) <- (v as ToString)) {
                     builder.append(v)
                     builder.append("\t")
                 }
@@ -414,7 +414,7 @@ public class StreamConsumerFullInfo <: ToString {
         for (list in pending) {
             builder.append("[")
             for (v in list) {
-                if (let Some(v) <- v as ToString) {
+                if (let Some(v) <- (v as ToString)) {
                     builder.append(v)
                     builder.append("\t")
                 }

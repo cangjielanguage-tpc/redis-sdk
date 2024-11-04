@@ -84,7 +84,7 @@ public class ModuleCommandsBuilderImpl <: ModuleCommandsBuilder {
  */
 public class ModuleListResponseBuilder <: ResponseBuilder<ArrayList<Module>> {
     public func build(message: RedisMessage): ArrayList<Module> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let results = ArrayList<Module>()
             if (message.isNull() || message.getSize() == 0) {
                 return results
@@ -98,7 +98,7 @@ public class ModuleListResponseBuilder <: ResponseBuilder<ArrayList<Module>> {
             }
 
             return results
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 

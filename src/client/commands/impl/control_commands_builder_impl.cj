@@ -58,7 +58,7 @@ public class ControlCommandsBuilderImpl <: ControlCommandsBuilder {
 
 public class RoleBuilder <: ResponseBuilder<ReplicationRole> {
     public func build(redisMessage: RedisMessage): ReplicationRole {
-        if (let Some(arraysMessage) <- redisMessage as ArraysRedisMessage) {
+        if (let Some(arraysMessage) <- (redisMessage as ArraysRedisMessage)) {
             if (let Some(children) <- arraysMessage.getValue()) {
                 let roleName = ResponseBuilderFactory.stringBuilder.build(children[0])
                 let role = buildRole(roleName, children)
@@ -74,7 +74,7 @@ public class RoleBuilder <: ResponseBuilder<ReplicationRole> {
             case "master" =>
                 let replicaOffset = ResponseBuilderFactory.integerBuilder.build(children[1])
                 let replicas = ArrayList<Replica>()
-                if (let Some(arraysMessage) <- children[2] as ArraysRedisMessage) {
+                if (let Some(arraysMessage) <- (children[2] as ArraysRedisMessage)) {
                     if (let Some(children) <- arraysMessage.getValue()) {
                         for (child in children) {
                             let replica = buildReplica(child)
@@ -99,7 +99,7 @@ public class RoleBuilder <: ResponseBuilder<ReplicationRole> {
     }
 
     private func buildReplica(child: RedisMessage): Replica {
-        if (let Some(arraysMessage) <- child as ArraysRedisMessage) {
+        if (let Some(arraysMessage) <- (child as ArraysRedisMessage)) {
             if (let Some(children) <- arraysMessage.getValue()) {
                 let host = ResponseBuilderFactory.stringBuilder.build(children[0])
                 let port = ResponseBuilderFactory.stringBuilder.build(children[1])

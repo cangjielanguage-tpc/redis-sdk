@@ -25,7 +25,7 @@ package redis_sdk.client.api
 
 public class ListOfAnyResponseBuilder <: ResponseBuilder<ArrayList<Any>> {
     public func build(message: RedisMessage): ArrayList<Any> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let results = ArrayList<Any>()
             if (message.isNull() || message.getSize() == 0) {
                 return results
@@ -37,7 +37,7 @@ public class ListOfAnyResponseBuilder <: ResponseBuilder<ArrayList<Any>> {
             }
 
             return results
-        } else if (let Some(message) <- message as SetRedisMessage) {
+        } else if (let Some(message) <- (message as SetRedisMessage)) {
             let results = ArrayList<Any>()
             if (message.getSize() == 0) {
                 return results
@@ -46,7 +46,7 @@ public class ListOfAnyResponseBuilder <: ResponseBuilder<ArrayList<Any>> {
             let children = message.getValue()
             processChildren(children, results)
             return results
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -64,36 +64,36 @@ public class ListOfAnyResponseBuilder <: ResponseBuilder<ArrayList<Any>> {
      * 将RedisMessage解析为任意类型
      */
     public static func buildToAny(redisMessage: RedisMessage): Any {
-        if (let Some(integerMessage) <- redisMessage as IntegerRedisMessage) {
+        if (let Some(integerMessage) <- (redisMessage as IntegerRedisMessage)) {
             return integerMessage.getValue()
-        } else if (let Some(stringMessage) <- redisMessage as StringRedisMessage) {
+        } else if (let Some(stringMessage) <- (redisMessage as StringRedisMessage)) {
             return stringMessage.getValue()
-        } else if (let Some(bulkStringMesage) <- redisMessage as BulkStringRedisMessage) {
+        } else if (let Some(bulkStringMesage) <- (redisMessage as BulkStringRedisMessage)) {
             if (let Some(value) <- bulkStringMesage.getStringValue()) {
                 return value
             } else {
                 throw RedisException("Null value")
             }
-        } else if (let Some(verbatimRedisMessage) <- redisMessage as VerbatimRedisMessage) {
+        } else if (let Some(verbatimRedisMessage) <- (redisMessage as VerbatimRedisMessage)) {
             return verbatimRedisMessage.getStringContent()
-        } else if (let Some(boolMessage) <- redisMessage as BooleanRedisMessage) {
+        } else if (let Some(boolMessage) <- (redisMessage as BooleanRedisMessage)) {
             return boolMessage.getValue()
-        } else if (let Some(dobuleMessage) <- redisMessage as DoubleRedisMessage) {
+        } else if (let Some(dobuleMessage) <- (redisMessage as DoubleRedisMessage)) {
             return dobuleMessage.getValue()
-        } else if (let Some(bigNumberMessage) <- redisMessage as BigNumberRedisMessage) {
+        } else if (let Some(bigNumberMessage) <- (redisMessage as BigNumberRedisMessage)) {
             return bigNumberMessage.getValue()
-        } else if (let Some(arraysMessage) <- redisMessage as ArraysRedisMessage) {
+        } else if (let Some(arraysMessage) <- (redisMessage as ArraysRedisMessage)) {
             return ResponseBuilderFactory.listOfAnyBuilder.build(arraysMessage)
-        } else if (let Some(mapsMessage) <- redisMessage as MapRedisMessage) {
+        } else if (let Some(mapsMessage) <- (redisMessage as MapRedisMessage)) {
             return ResponseBuilderFactory.mapOfAnyBuilder.build(mapsMessage)
-        } else if (let Some(setMessage) <- redisMessage as SetRedisMessage) {
+        } else if (let Some(setMessage) <- (redisMessage as SetRedisMessage)) {
             // 将SetRedisMessage也转换为List
             return ResponseBuilderFactory.listOfAnyBuilder.build(setMessage)
-        } else if (let Some(nullMesage) <- redisMessage as NullRedisMessage) {
+        } else if (let Some(nullMesage) <- (redisMessage as NullRedisMessage)) {
             throw RedisException("Null value")
-        } else if (let Some(errorMesage) <- redisMessage as BulkErrorRedisMessage) {
+        } else if (let Some(errorMesage) <- (redisMessage as BulkErrorRedisMessage)) {
             throw RedisException(errorMesage.getValue())
-        } else if (let Some(errorMesage) <- redisMessage as ErrorRedisMessage) {
+        } else if (let Some(errorMesage) <- (redisMessage as ErrorRedisMessage)) {
             throw RedisException(errorMesage.getValue())
         }
 
@@ -103,7 +103,7 @@ public class ListOfAnyResponseBuilder <: ResponseBuilder<ArrayList<Any>> {
 
 public class ListOfNillableAnyResponseBuilder <: ResponseBuilder<ArrayList<?Any>> {
     public func build(message: RedisMessage): ArrayList<?Any> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let results = ArrayList<?Any>()
             if (message.isNull() || message.getSize() == 0) {
                 return results
@@ -115,7 +115,7 @@ public class ListOfNillableAnyResponseBuilder <: ResponseBuilder<ArrayList<?Any>
             }
 
             return results
-        } else if (let Some(message) <- message as SetRedisMessage) {
+        } else if (let Some(message) <- (message as SetRedisMessage)) {
             let results = ArrayList<?Any>()
             if (message.getSize() == 0) {
                 return results
@@ -124,7 +124,7 @@ public class ListOfNillableAnyResponseBuilder <: ResponseBuilder<ArrayList<?Any>
             let children = message.getValue()
             processChildren(children, results)
             return results
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -142,36 +142,36 @@ public class ListOfNillableAnyResponseBuilder <: ResponseBuilder<ArrayList<?Any>
      * 将RedisMessage解析为Option<任意类型>
      */
     public static func buildToNillableAny(redisMessage: RedisMessage): ?Any {
-        if (let Some(integerMessage) <- redisMessage as IntegerRedisMessage) {
+        if (let Some(integerMessage) <- (redisMessage as IntegerRedisMessage)) {
             return integerMessage.getValue()
-        } else if (let Some(stringMessage) <- redisMessage as StringRedisMessage) {
+        } else if (let Some(stringMessage) <- (redisMessage as StringRedisMessage)) {
             return stringMessage.getValue()
-        } else if (let Some(bulkStringMesage) <- redisMessage as BulkStringRedisMessage) {
+        } else if (let Some(bulkStringMesage) <- (redisMessage as BulkStringRedisMessage)) {
             if (let Some(value) <- bulkStringMesage.getStringValue()) {
                 return value
             } else {
                 return None
             }
-        } else if (let Some(verbatimRedisMessage) <- redisMessage as VerbatimRedisMessage) {
+        } else if (let Some(verbatimRedisMessage) <- (redisMessage as VerbatimRedisMessage)) {
             return verbatimRedisMessage.getStringContent()
-        } else if (let Some(boolMessage) <- redisMessage as BooleanRedisMessage) {
+        } else if (let Some(boolMessage) <- (redisMessage as BooleanRedisMessage)) {
             return boolMessage.getValue()
-        } else if (let Some(dobuleMessage) <- redisMessage as DoubleRedisMessage) {
+        } else if (let Some(dobuleMessage) <- (redisMessage as DoubleRedisMessage)) {
             return dobuleMessage.getValue()
-        } else if (let Some(bigNumberMessage) <- redisMessage as BigNumberRedisMessage) {
+        } else if (let Some(bigNumberMessage) <- (redisMessage as BigNumberRedisMessage)) {
             return bigNumberMessage.getValue()
-        } else if (let Some(arraysMessage) <- redisMessage as ArraysRedisMessage) {
+        } else if (let Some(arraysMessage) <- (redisMessage as ArraysRedisMessage)) {
             return ResponseBuilderFactory.listOfAnyBuilder.build(arraysMessage)
-        } else if (let Some(mapsMessage) <- redisMessage as MapRedisMessage) {
+        } else if (let Some(mapsMessage) <- (redisMessage as MapRedisMessage)) {
             return ResponseBuilderFactory.mapOfAnyBuilder.build(mapsMessage)
-        } else if (let Some(setMessage) <- redisMessage as SetRedisMessage) {
+        } else if (let Some(setMessage) <- (redisMessage as SetRedisMessage)) {
             // 将SetRedisMessage也转换为List
             return ResponseBuilderFactory.listOfAnyBuilder.build(setMessage)
-        } else if (let Some(nullMesage) <- redisMessage as NullRedisMessage) {
+        } else if (let Some(nullMesage) <- (redisMessage as NullRedisMessage)) {
             return None
-        } else if (let Some(errorMesage) <- redisMessage as BulkErrorRedisMessage) {
+        } else if (let Some(errorMesage) <- (redisMessage as BulkErrorRedisMessage)) {
             throw RedisException(errorMesage.getValue())
-        } else if (let Some(errorMesage) <- redisMessage as ErrorRedisMessage) {
+        } else if (let Some(errorMesage) <- (redisMessage as ErrorRedisMessage)) {
             throw RedisException(errorMesage.getValue())
         }
 

@@ -83,7 +83,7 @@ public open class ClusterCommandExecutor <: CommandExecutor {
                 if (let Some(redirect) <- redirect) {
                     let tempEndPoint = getEndpoint(redirect.getTargetNode())
                     endPoint = tempEndPoint
-                    if (let Some(redirect) <- redirect as RedisAskDataException) {
+                    if (let Some(redirect) <- (redirect as RedisAskDataException)) {
                         executeAsking(tempEndPoint)
                     }
                 } else {
@@ -95,7 +95,7 @@ public open class ClusterCommandExecutor <: CommandExecutor {
                 throw jnrcne
             } catch (jre: RedisRedirectionException) {
                 if (let Some(ex) <- lastException) {
-                    if (let Some(ex) <- ex as RedisRedirectionException) {
+                    if (let Some(ex) <- (ex as RedisRedirectionException)) {
                         lastException = jre
                     }
                 } else {
@@ -104,7 +104,7 @@ public open class ClusterCommandExecutor <: CommandExecutor {
                 logger.warn("Redirected by server to ${jre.getTargetNode()}, error msg: ${jre.message}")
                 redirect = jre
                 // if MOVED redirection occurred
-                if (let Some(jre) <- jre as RedisMovedDataException) {
+                if (let Some(jre) <- (jre as RedisMovedDataException)) {
                     try {
                         provider.renewSlotCache(endPoint.getOrThrow())
                     } catch (ex: Exception) {
@@ -151,9 +151,9 @@ public open class ClusterCommandExecutor <: CommandExecutor {
             // 命令可能会被发送多次，需要调用clear方法清除上次结果
             command.clear()
             var aReply = executeCommand(pool, command)
-            if (let Some(message) <- aReply as ErrorRedisMessage) {
+            if (let Some(message) <- (aReply as ErrorRedisMessage)) {
                 bcastError.addReply(HostAndPort.toHostAndPort(key), message.getValue())
-            } else if (let Some(message) <- aReply as BulkErrorRedisMessage) {
+            } else if (let Some(message) <- (aReply as BulkErrorRedisMessage)) {
                 bcastError.addReply(HostAndPort.toHostAndPort(key), message.getValue())
             } else {
                 if (let Some(message) <- reply) {
@@ -189,7 +189,7 @@ public open class ClusterCommandExecutor <: CommandExecutor {
     ): Bool {
         if (!RecoverUtils.isTransportException(ex)) {
             // 非通信异常，直接抛出异常，不再重试
-            if (let Some(redisEx) <- ex as RedisException) {
+            if (let Some(redisEx) <- (ex as RedisException)) {
                 throw redisEx
             } else {
                 throw RedisException(ex.message, ex)

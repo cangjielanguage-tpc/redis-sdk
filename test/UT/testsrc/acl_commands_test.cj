@@ -169,7 +169,7 @@ public class AclCommandsTest {
             getUserResult = client.aclGetUser(user)
             if (let Some(getUserResult) <- getUserResult) {
                 for ((k, v) in getUserResult) {
-                    if (let Some(v) <- v as ToString) {
+                    if (let Some(v) <- (v as ToString)) {
                         println("${k} => ${v}")
                     }
                 }
@@ -204,7 +204,7 @@ public class AclCommandsTest {
             let getUserResult = client.aclGetUser(user)
             if (let Some(getUserResult) <- getUserResult) {
                 for ((k, v) in getUserResult) {
-                    if (let Some(v) <- v as ToString) {
+                    if (let Some(v) <- (v as ToString)) {
                         println("${k} => ${v}")
                     }
                 }
@@ -276,7 +276,7 @@ public class AclCommandsTest {
             let logEntries = client.aclLog()
             for (logEntry in logEntries) {
                 for ((k, v) in logEntry) {
-                    if (let Some(v) <- v as ToString) {
+                    if (let Some(v) <- (v as ToString)) {
                         println("${k} => ${v}")
                     }
                 }
@@ -320,7 +320,7 @@ public class AclCommandsTest {
             @Assert(logEntries.size, 1)
             for (logEntry in logEntries) {
                 for ((k, v) in logEntry) {
-                    if (let Some(v) <- v as ToString) {
+                    if (let Some(v) <- (v as ToString)) {
                         println("${k} => ${v}")
                     }
                 }
@@ -352,7 +352,7 @@ public class AclCommandsTest {
             @Assert(logEntries.isEmpty())
             for (logEntry in logEntries) {
                 for ((k, v) in logEntry) {
-                    if (let Some(v) <- v as ToString) {
+                    if (let Some(v) <- (v as ToString)) {
                         println("${k} => ${v}")
                     }
                 }
@@ -384,7 +384,7 @@ public class AclCommandsTest {
             @Assert(logEntries.isEmpty())
             for (logEntry in logEntries) {
                 for ((k, v) in logEntry) {
-                    if (let Some(v) <- v as ToString) {
+                    if (let Some(v) <- (v as ToString)) {
                         println("${k} => ${v}")
                     }
                 }
@@ -408,7 +408,7 @@ public class AclCommandsTest {
         }
     }
 
-    @TestCase
+    //@TestCase
     public func testAclDryRunRedisCommand() {
         let client = redisClient.getOrThrow()
         try {

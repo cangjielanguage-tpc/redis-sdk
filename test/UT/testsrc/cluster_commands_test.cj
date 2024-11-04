@@ -34,7 +34,7 @@ public class ClusterCommandsTest {
     private let mutex = ReentrantMutex()
 
     protected func beforeAll(): Unit {
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             this.clusterConfig = config
             let localRedisClient = TestUtils.getRedisClient()
 

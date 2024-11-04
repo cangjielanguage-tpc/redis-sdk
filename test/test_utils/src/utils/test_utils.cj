@@ -92,13 +92,13 @@ public class TestUtils {
      */
     public static func buildUnifiedRedisClient() {
         let redisClientConfig = getRedisClientConfig()
-        if (let Some(redisClientConfig) <- redisClientConfig as RedisClientConfig) {
+        if (let Some(redisClientConfig) <- (redisClientConfig as RedisClientConfig)) {
             let builder = RedisClientBuilder.builder(redisClientConfig)
             return builder.build()
-        } else if (let Some(sentinelConfig) <- redisClientConfig as SentinelRedisClientConfig) {
+        } else if (let Some(sentinelConfig) <- (redisClientConfig as SentinelRedisClientConfig)) {
             let builder = SentinelRedisClientBuilder.builder(sentinelConfig)
             return builder.build()
-        } else if (let Some(clusterConfig) <- redisClientConfig as ClusterRedisClientConfig) {
+        } else if (let Some(clusterConfig) <- (redisClientConfig as ClusterRedisClientConfig)) {
             if (let Some(unifiedRedisClient) <- TestUtils.unifiedRedisClient) {
                 // 避免ClusterInfoCache缓存配置，导致创建出来的多个客户端为同一个底层连接无法解锁阻塞操作
                 let cloneConfig = clusterConfig.clone()
@@ -141,10 +141,10 @@ public class TestUtils {
      */
     public static func buildRedisClient(): RedisClient {
         let redisClientConfig = getRedisClientConfig()
-        if (let Some(redisClientConfig) <- redisClientConfig as RedisClientConfig) {
+        if (let Some(redisClientConfig) <- (redisClientConfig as RedisClientConfig)) {
             let builder = RedisClientBuilder.builder(redisClientConfig)
             return builder.build()
-        } else if (let Some(sentinelConfig) <- redisClientConfig as SentinelRedisClientConfig) {
+        } else if (let Some(sentinelConfig) <- (redisClientConfig as SentinelRedisClientConfig)) {
             let sentinelInstanceConfig = RedisClientConfig()
             sentinelConfig.cloneTo(sentinelInstanceConfig)
             if (sentinelConfig.getSentinelHostAndPorts().size > 0) {
@@ -171,7 +171,7 @@ public class TestUtils {
                     return masterInstanceClient
                 }
             }
-        } else if (let Some(clusterConfig) <- redisClientConfig as ClusterRedisClientConfig) {
+        } else if (let Some(clusterConfig) <- (redisClientConfig as ClusterRedisClientConfig)) {
             let redisClientConfig = RedisClientConfig()
             clusterConfig.cloneTo(redisClientConfig)
             if (clusterConfig.getClusterHostAndPorts().size > 0) {
@@ -208,13 +208,13 @@ public class TestUtils {
 
     private static func buildRedisSubscriber() {
         let redisClientConfig = getRedisClientConfig()
-        if (let Some(redisClientConfig) <- redisClientConfig as RedisClientConfig) {
+        if (let Some(redisClientConfig) <- (redisClientConfig as RedisClientConfig)) {
             let builder = RedisSubscriberBuilder.builder(redisClientConfig)
             return builder.build()
-        } else if (let Some(sentinelConfig) <- redisClientConfig as SentinelRedisClientConfig) {
+        } else if (let Some(sentinelConfig) <- (redisClientConfig as SentinelRedisClientConfig)) {
             let builder = SentinelRedisSubscriberBuilder.builder(sentinelConfig)
             return builder.build()
-        } else if (let Some(clusterConfig) <- redisClientConfig as ClusterRedisClientConfig) {
+        } else if (let Some(clusterConfig) <- (redisClientConfig as ClusterRedisClientConfig)) {
             let builder = ClusterRedisSubscriberBuilder.builder(clusterConfig)
             return builder.build()
         }
@@ -471,7 +471,7 @@ public class TestUtils {
 
     private static func getValue(jsonValue: JsonValue): String {
         match (jsonValue.kind()) {
-            case JsString => if (let Some(jsonStr) <- jsonValue as JsonString) {
+            case JsString => if (let Some(jsonStr) <- (jsonValue as JsonString)) {
                 return jsonStr.getValue()
             } else {
                 throw RedisException("Only JsString type is accept")

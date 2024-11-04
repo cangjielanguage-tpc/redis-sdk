@@ -241,7 +241,7 @@ public class ServerCommandsBuilderImpl {
 
 public class IntegerTupleResponseBuilder <: ResponseBuilder<(Int64, Int64)> {
     public func build(message: RedisMessage): (Int64, Int64) {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             if (message.isNull()) {
                 throw RedisException("Incompatible type, Nil/Null message is not the expect type")
             }
@@ -258,7 +258,7 @@ public class IntegerTupleResponseBuilder <: ResponseBuilder<(Int64, Int64)> {
                     children.get(0),
                     RedisMessageType.INTEGERS
                 )
-                if (let Some(keyMesage) <- firstMessage as IntegerRedisMessage) {
+                if (let Some(keyMesage) <- (firstMessage as IntegerRedisMessage)) {
                     key = keyMesage.getValue()
                 } else {
                     throw RedisException(
@@ -271,7 +271,7 @@ public class IntegerTupleResponseBuilder <: ResponseBuilder<(Int64, Int64)> {
                     children.get(1),
                     RedisMessageType.INTEGERS
                 )
-                if (let Some(valueMessage) <- secondMessage as IntegerRedisMessage) {
+                if (let Some(valueMessage) <- (secondMessage as IntegerRedisMessage)) {
                     value = valueMessage.getValue()
                 } else {
                     throw RedisException(
@@ -283,7 +283,7 @@ public class IntegerTupleResponseBuilder <: ResponseBuilder<(Int64, Int64)> {
             }
 
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 

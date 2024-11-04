@@ -27,9 +27,9 @@ public class StreamXreadResponseBuilder <: ResponseBuilder<?ArrayList<(String, A
     public static let INSTANCE = StreamXreadResponseBuilder()
 
     public func build(message: RedisMessage): ?ArrayList<(String, ArrayList<StreamEntry>)> {
-        if (let Some(message) <- message as NullRedisMessage) {
+        if (let Some(message) <- (message as NullRedisMessage)) {
             return None
-        } else if (let Some(message) <- message as ArraysRedisMessage) {
+        } else if (let Some(message) <- (message as ArraysRedisMessage)) {
             if (message.isNull()) {
                 return None
             }
@@ -41,7 +41,7 @@ public class StreamXreadResponseBuilder <: ResponseBuilder<?ArrayList<(String, A
                 }
             }
             return response
-        } else if (let Some(message) <- message as MapRedisMessage) {
+        } else if (let Some(message) <- (message as MapRedisMessage)) {
             if (message.getSize() == 0) {
                 return None
             }
@@ -49,7 +49,7 @@ public class StreamXreadResponseBuilder <: ResponseBuilder<?ArrayList<(String, A
             let keyValues = message.getValue()
             processChildren(response, keyValues)
             return response
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -73,7 +73,7 @@ public class StreamPendingEntryListResponseBuilder <: ResponseBuilder<ArrayList<
     public static let INSTANCE = StreamPendingEntryListResponseBuilder()
 
     public func build(message: RedisMessage): ArrayList<StreamPendingEntry> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let children = message.getValue()
             if (let Some(children) <- children) {
                 let response = ArrayList<StreamPendingEntry>()
@@ -83,7 +83,7 @@ public class StreamPendingEntryListResponseBuilder <: ResponseBuilder<ArrayList<
                 return response
             }
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -95,7 +95,7 @@ public class StreamPendingEntryResponseBuilder <: ResponseBuilder<StreamPendingE
     public static let INSTANCE = StreamPendingEntryResponseBuilder()
 
     public func build(message: RedisMessage): StreamPendingEntry {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let children = message.getValue()
             if (let Some(children) <- children) {
                 if (children.size != 4) {
@@ -130,7 +130,7 @@ public class StreamPendingEntryResponseBuilder <: ResponseBuilder<StreamPendingE
                 )
             }
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -142,7 +142,7 @@ public class StreamPendingSummaryResponseBuilder <: ResponseBuilder<StreamPendin
     public static let INSTANCE = StreamPendingSummaryResponseBuilder()
 
     public func build(message: RedisMessage): StreamPendingSummary {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let children = message.getValue()
             if (let Some(children) <- children) {
                 if (children.size != 4) {
@@ -177,7 +177,7 @@ public class StreamPendingSummaryResponseBuilder <: ResponseBuilder<StreamPendin
                 )
             }
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -189,7 +189,7 @@ public class StreamXreadGroupResponseBuilder <: ResponseBuilder<?ArrayList<(Stri
     public static let INSTANCE = StreamXreadGroupResponseBuilder()
 
     public func build(message: RedisMessage): ?ArrayList<(String, ArrayList<StreamEntry>)> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             if (message.isNull()) {
                 return None
             }
@@ -202,7 +202,7 @@ public class StreamXreadGroupResponseBuilder <: ResponseBuilder<?ArrayList<(Stri
                 }
             }
             return response
-        } else if (let Some(message) <- message as MapRedisMessage) {
+        } else if (let Some(message) <- (message as MapRedisMessage)) {
             if (message.getSize() == 0) {
                 return None
             }
@@ -210,7 +210,7 @@ public class StreamXreadGroupResponseBuilder <: ResponseBuilder<?ArrayList<(Stri
             let response = ArrayList<(String, ArrayList<StreamEntry>)>()
             processChildren(response, keyValues)
             return response
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -257,7 +257,7 @@ public class StreamGroupFullInfoListResponseBuilder <: ResponseBuilder<ArrayList
     public static let INSTANCE = StreamGroupFullInfoListResponseBuilder()
 
     public func build(message: RedisMessage): ArrayList<StreamGroupFullInfo> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let response = ArrayList<StreamGroupFullInfo>()
             if (message.isNull()) {
                 return response
@@ -270,7 +270,7 @@ public class StreamGroupFullInfoListResponseBuilder <: ResponseBuilder<ArrayList
                 }
                 return response
             }
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -297,7 +297,7 @@ public class StreamGroupFullInfoResponseBuilder <: ResponseBuilder<StreamGroupFu
             } else if (key == StreamConsumerFullInfo.PENDING) {
                 let value = keyValue.getValue()
 
-                if (let Some(value) <- value as ArraysRedisMessage) {
+                if (let Some(value) <- (value as ArraysRedisMessage)) {
                     let results = ArrayList<ArrayList<Any>>()
                     if (!value.isNull() && value.getSize() > 0) {
                         let children = value.getValue()
@@ -320,7 +320,7 @@ public class StreamConsumerFullInfoListResponseBuilder <: ResponseBuilder<ArrayL
     public static let INSTANCE = StreamConsumerFullInfoListResponseBuilder()
 
     public func build(message: RedisMessage): ArrayList<StreamConsumerFullInfo> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let response = ArrayList<StreamConsumerFullInfo>()
             if (message.isNull()) {
                 return response
@@ -333,7 +333,7 @@ public class StreamConsumerFullInfoListResponseBuilder <: ResponseBuilder<ArrayL
                 }
                 return response
             }
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -357,7 +357,7 @@ public class StreamConsumerFullInfoResponseBuilder <: ResponseBuilder<StreamCons
             } else if (key == StreamConsumerFullInfo.PENDING) {
                 let value = keyValue.getValue()
 
-                if (let Some(value) <- value as ArraysRedisMessage) {
+                if (let Some(value) <- (value as ArraysRedisMessage)) {
                     let results = ArrayList<ArrayList<Any>>()
                     if (!value.isNull() && value.getSize() > 0) {
                         let children = value.getValue()
@@ -401,7 +401,7 @@ public class StreamGroupInfoListResponseBuilder <: ResponseBuilder<ArrayList<Str
     public static let INSTANCE = StreamGroupInfoListResponseBuilder()
 
     public func build(message: RedisMessage): ArrayList<StreamGroupInfo> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let children = message.getValue()
             let response = ArrayList<StreamGroupInfo>()
             if (let Some(children) <- children) {
@@ -411,7 +411,7 @@ public class StreamGroupInfoListResponseBuilder <: ResponseBuilder<ArrayList<Str
                 return response
             }
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -443,7 +443,7 @@ public class StreamConsumerInfoListResponseBuilder <: ResponseBuilder<ArrayList<
     public static let INSTANCE = StreamConsumerInfoListResponseBuilder()
 
     public func build(message: RedisMessage): ArrayList<StreamConsumerInfo> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let children = message.getValue()
             let response = ArrayList<StreamConsumerInfo>()
             if (let Some(children) <- children) {
@@ -453,7 +453,7 @@ public class StreamConsumerInfoListResponseBuilder <: ResponseBuilder<ArrayList<
                 return response
             }
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -483,7 +483,7 @@ public class StreamXautoClaimJustidResponseBuilder <: ResponseBuilder<(StreamEnt
     public static let INSTANCE = StreamXautoClaimJustidResponseBuilder()
 
     public func build(message: RedisMessage): (StreamEntryID, ArrayList<StreamEntryID>) {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let children = message.getValue()
             if (let Some(children) <- children) {
                 if (children.size < 2) {
@@ -506,7 +506,7 @@ public class StreamXautoClaimJustidResponseBuilder <: ResponseBuilder<(StreamEnt
                     StreamEntryIDListResponseBuilder.INSTANCE.build(streamEntryIdListMessage))
             }
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -518,7 +518,7 @@ public class StreamXautoClaimResponseBuilder <: ResponseBuilder<(StreamEntryID, 
     public static let INSTANCE = StreamXautoClaimResponseBuilder()
 
     public func build(message: RedisMessage): (StreamEntryID, ArrayList<StreamEntry>) {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let children = message.getValue()
             if (let Some(children) <- children) {
                 if (children.size < 2) {
@@ -541,7 +541,7 @@ public class StreamXautoClaimResponseBuilder <: ResponseBuilder<(StreamEntryID, 
                     StreamEntryListResponseBuilder.INSTANCE.build(streamEntryListMessage))
             }
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -553,7 +553,7 @@ public class StreamEntryListResponseBuilder <: ResponseBuilder<ArrayList<StreamE
     public static let INSTANCE = StreamEntryListResponseBuilder()
 
     public func build(message: RedisMessage): ArrayList<StreamEntry> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let response = ArrayList<StreamEntry>()
             if (message.isNull()) {
                 return response
@@ -566,7 +566,7 @@ public class StreamEntryListResponseBuilder <: ResponseBuilder<ArrayList<StreamE
                 }
                 return response
             }
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -578,7 +578,7 @@ public class StreamEntryIDListResponseBuilder <: ResponseBuilder<ArrayList<Strea
     public static let INSTANCE = StreamEntryIDListResponseBuilder()
 
     public func build(message: RedisMessage): ArrayList<StreamEntryID> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let response = ArrayList<StreamEntryID>()
             if (message.isNull()) {
                 return response
@@ -591,7 +591,7 @@ public class StreamEntryIDListResponseBuilder <: ResponseBuilder<ArrayList<Strea
                 }
                 return response
             }
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -603,7 +603,7 @@ public class StreamEntryResponseBuilder <: ResponseBuilder<StreamEntry> {
     public static let INSTANCE = StreamEntryResponseBuilder()
 
     public func build(message: RedisMessage): StreamEntry {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let children = message.getValue()
             if (let Some(children) <- children) {
                 if (children.size != 2) {
@@ -627,7 +627,7 @@ public class StreamEntryResponseBuilder <: ResponseBuilder<StreamEntry> {
                 )
             }
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -639,15 +639,15 @@ public class NillableStreamEntryIDResponseBuilder <: ResponseBuilder<?StreamEntr
     public static let INSTANCE = NillableStreamEntryIDResponseBuilder()
 
     public func build(message: RedisMessage): ?StreamEntryID {
-        if (let Some(message) <- message as NullRedisMessage) {
+        if (let Some(message) <- (message as NullRedisMessage)) {
             return None
-        } else if (let Some(message) <- message as BulkStringRedisMessage) {
+        } else if (let Some(message) <- (message as BulkStringRedisMessage)) {
             if (let Some(value) <- message.getStringValue()) {
                 return StreamEntryID(value)
             } else {
                 return None
             }
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 

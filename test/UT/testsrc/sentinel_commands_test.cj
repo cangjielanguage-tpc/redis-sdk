@@ -32,7 +32,7 @@ public class SentinelCommandsTest {
     private var sentinelInstanceClient: ?RedisClient = None<RedisClient>
 
     protected func beforeAll(): Unit {
-        if (let Some(sentinelConfig) <- TestUtils.getUnifiedRedisClient().getClientConfig() as SentinelRedisClientConfig) {
+        if (let Some(sentinelConfig) <- (TestUtils.getUnifiedRedisClient().getClientConfig() as SentinelRedisClientConfig)) {
             this.sentinelConfig = sentinelConfig
 
             let sentinelInstanceConfig = RedisClientConfig()
@@ -109,7 +109,7 @@ public class SentinelCommandsTest {
             let myid = client.sentinelMyId()
             println(myid)
 
-            if (let Some(config) <- client.getClientConfig() as RedisClientConfig) {
+            if (let Some(config) <- (client.getClientConfig() as RedisClientConfig)) {
                 idToPort.put(myid, config.port.getOrThrow().toString())
             }
 

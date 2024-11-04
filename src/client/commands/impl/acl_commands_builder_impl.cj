@@ -222,13 +222,13 @@ public class AclCommandsBuilderImpl <: AclCommandsBuilder {
 
 public class AclGetUserResponseBuilder <: ResponseBuilder<?HashMap<String, Any>> {
     public func build(redisMessage: RedisMessage): ?HashMap<String, Any> {
-        if (let Some(stringMessage) <- redisMessage as BulkStringRedisMessage) {
+        if (let Some(stringMessage) <- (redisMessage as BulkStringRedisMessage)) {
             if (stringMessage.isNull()) {
                 return None
             } else {
                 throw RedisException("Incompatible type, not null/nil BULK_STRINGS is not the expect type")
             }
-        } else if (let Some(nullMessage) <- redisMessage as NullRedisMessage) {
+        } else if (let Some(nullMessage) <- (redisMessage as NullRedisMessage)) {
             return None
         }
 
@@ -262,10 +262,10 @@ public class AclGetUserResponseBuilder <: ResponseBuilder<?HashMap<String, Any>>
             case "commands" =>
                 let value = ResponseBuilderFactory.stringBuilder.build(valueMessage)
                 userInfo.put(key, value)
-            case "keys" => if (let Some(arrayMessage) <- valueMessage as ArraysRedisMessage) {
+            case "keys" => if (let Some(arrayMessage) <- (valueMessage as ArraysRedisMessage)) {
                 let value = ResponseBuilderFactory.listOfStringBuilder.build(arrayMessage)
                 userInfo.put(key, value)
-            } else if (let Some(stringMessage) <- valueMessage as BulkStringRedisMessage) {
+            } else if (let Some(stringMessage) <- (valueMessage as BulkStringRedisMessage)) {
                 // Redis 7.0.0 
                 let value = ResponseBuilderFactory.stringBuilder.build(stringMessage)
                 let array = value.split(" ")
@@ -277,10 +277,10 @@ public class AclGetUserResponseBuilder <: ResponseBuilder<?HashMap<String, Any>>
             } else {
                 throw RedisException("Incompatible type, ${valueMessage.getType()} is not the expect type")
             }
-            case "channels" => if (let Some(arrayMessage) <- valueMessage as ArraysRedisMessage) {
+            case "channels" => if (let Some(arrayMessage) <- (valueMessage as ArraysRedisMessage)) {
                 let value = ResponseBuilderFactory.listOfStringBuilder.build(arrayMessage)
                 userInfo.put(key, value)
-            } else if (let Some(stringMessage) <- valueMessage as BulkStringRedisMessage) {
+            } else if (let Some(stringMessage) <- (valueMessage as BulkStringRedisMessage)) {
                 // Redis 7.0.0 
                 let value = ResponseBuilderFactory.stringBuilder.build(stringMessage)
                 let array = value.split(" ")
@@ -292,7 +292,7 @@ public class AclGetUserResponseBuilder <: ResponseBuilder<?HashMap<String, Any>>
             } else {
                 throw RedisException("Incompatible type, ${valueMessage.getType()} is not the expect type")
             }
-            case "selectors" => if (let Some(arrayMessage) <- valueMessage as ArraysRedisMessage) {
+            case "selectors" => if (let Some(arrayMessage) <- (valueMessage as ArraysRedisMessage)) {
                 // List of Map
                 let selectors = ArrayList<HashMap<String, String>>()
                 if (let Some(children) <- arrayMessage.getValue()) {
@@ -312,7 +312,7 @@ public class AclGetUserResponseBuilder <: ResponseBuilder<?HashMap<String, Any>>
 public class AclLogEntriesResponseBuilder <: ResponseBuilder<ArrayList<HashMap<String, Any>>> {
     public func build(redisMessage: RedisMessage): ArrayList<HashMap<String, Any>> {
         let allLogEntries = ArrayList<HashMap<String, Any>>()
-        if (let Some(arrayMessage) <- redisMessage as ArraysRedisMessage) {
+        if (let Some(arrayMessage) <- (redisMessage as ArraysRedisMessage)) {
             if (arrayMessage.isNull() || arrayMessage.getSize() == 0) {
                 return allLogEntries
             }
@@ -325,7 +325,7 @@ public class AclLogEntriesResponseBuilder <: ResponseBuilder<ArrayList<HashMap<S
             }
 
             return allLogEntries
-        } else if (let Some(errorMessage) <- redisMessage as ErrorRedisMessage) {
+        } else if (let Some(errorMessage) <- (redisMessage as ErrorRedisMessage)) {
             throw RedisException(errorMessage.getValue())
         }
 

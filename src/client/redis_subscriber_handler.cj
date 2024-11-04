@@ -63,7 +63,7 @@ public class RedisSubscriberHandler <: SingularMessageIoFilter {
                 return
             }
 
-            if (let Some(redisMessage) <- inMessage as RedisMessage) {
+            if (let Some(redisMessage) <- (inMessage as RedisMessage)) {
                 // 订阅模式时，不能忽略Pushes
                 subscribeResponse.redisMessage = redisMessage
                 responseQueue.enqueue(subscribeResponse)
@@ -82,8 +82,8 @@ public class RedisSubscriberHandler <: SingularMessageIoFilter {
                 return
             }
 
-            if (let Some(redisMessage) <- inMessage as RedisMessage) {
-                if (let Some(redisMessage) <- redisMessage as PushesRedisMessage) {
+            if (let Some(redisMessage) <- (inMessage as RedisMessage)) {
+                if (let Some(redisMessage) <- (redisMessage as PushesRedisMessage)) {
                     // 非订阅模式忽略Pushes
                     return
                 }
@@ -126,7 +126,7 @@ public class RedisSubscriberHandler <: SingularMessageIoFilter {
             return
         }
 
-        if (let Some(redisCommand) <- outMessage as RedisCommand) {
+        if (let Some(redisCommand) <- (outMessage as RedisCommand)) {
             context.offerMessage(redisCommand)
 
             if (getResponseQueue(session.connection).isNone()) {
@@ -195,7 +195,7 @@ public class RedisSubscriberHandler <: SingularMessageIoFilter {
 
             throw RedisException("Not in subscribe mode")
         } catch (ex: Exception) {
-            if (let Some(redisEx) <- ex as RedisException) {
+            if (let Some(redisEx) <- (ex as RedisException)) {
                 throw redisEx
             }
 

@@ -430,7 +430,7 @@ public class GeospatialCommandsBuilderImpl <: GeoCommandsBuilder {
 
 public class GeoRadiusResponseBuilder <: ResponseBuilder<GeoRadiusResponse> {
     public func build(message: RedisMessage): GeoRadiusResponse {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let children = message.getValue()
             if (let Some(children) <- children) {
                 let member = ResponseBuilderHelper.getRedisMessageOrThrow(
@@ -442,9 +442,9 @@ public class GeoRadiusResponseBuilder <: ResponseBuilder<GeoRadiusResponse> {
 
                 for (i in 1..children.size) {
                     let item = children.get(i).getOrThrow()
-                    if (let Some(item) <- item as ArraysRedisMessage) {
+                    if (let Some(item) <- (item as ArraysRedisMessage)) {
                         response.setCoordinate(GeoCoordinateResponseBuilder().build(item))
-                    } else if (let Some(item) <- item as IntegerRedisMessage) {
+                    } else if (let Some(item) <- (item as IntegerRedisMessage)) {
                         response.setRawScore(ResponseBuilderFactory.integerBuilder.build(item))
                     } else {
                         response.setDistance(ResponseBuilderFactory.doubleBuilder.build(item))
@@ -454,7 +454,7 @@ public class GeoRadiusResponseBuilder <: ResponseBuilder<GeoRadiusResponse> {
             }
 
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -464,7 +464,7 @@ public class GeoRadiusResponseBuilder <: ResponseBuilder<GeoRadiusResponse> {
 
 public class ListOfGeoRadiusResponseBuilder <: ResponseBuilder<ArrayList<GeoRadiusResponse>> {
     public func build(message: RedisMessage): ArrayList<GeoRadiusResponse> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let results = ArrayList<GeoRadiusResponse>()
             if (message.isNull() || message.getSize() == 0) {
                 return results
@@ -473,15 +473,15 @@ public class ListOfGeoRadiusResponseBuilder <: ResponseBuilder<ArrayList<GeoRadi
             let children = message.getValue()
             if (let Some(children) <- children) {
                 for (item in children) {
-                    if (let Some(item) <- item as ArraysRedisMessage) {
+                    if (let Some(item) <- (item as ArraysRedisMessage)) {
                         results.append(GeoRadiusResponseBuilder().build(item))
-                    } else if (let Some(item) <- item as BulkStringRedisMessage) {
+                    } else if (let Some(item) <- (item as BulkStringRedisMessage)) {
                         results.append(GeoRadiusResponse(ResponseBuilderFactory.stringBuilder.build(item)))
                     }
                 }
             }
             return results
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -491,7 +491,7 @@ public class ListOfGeoRadiusResponseBuilder <: ResponseBuilder<ArrayList<GeoRadi
 
 public class GeoCoordinateResponseBuilder <: ResponseBuilder<GeoCoordinate> {
     public func build(message: RedisMessage): GeoCoordinate {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let children = message.getValue()
             if (let Some(children) <- children) {
                 if (children.size != 2) {
@@ -504,9 +504,9 @@ public class GeoCoordinateResponseBuilder <: ResponseBuilder<GeoCoordinate> {
                     children.get(0),
                     RedisMessageType.DOUBLES
                 )
-                if (let Some(keyMesage) <- keyMessage as DoubleRedisMessage) {
+                if (let Some(keyMesage) <- (keyMessage as DoubleRedisMessage)) {
                     key = keyMesage.getValue()
-                } else if (let Some(keyMesage) <- keyMessage as BulkStringRedisMessage) {
+                } else if (let Some(keyMesage) <- (keyMessage as BulkStringRedisMessage)) {
                     if (let Some(value) <- keyMesage.getStringValue()) {
                         key = Float64.parse(value)
                     } else {
@@ -522,9 +522,9 @@ public class GeoCoordinateResponseBuilder <: ResponseBuilder<GeoCoordinate> {
                     children.get(1),
                     RedisMessageType.DOUBLES
                 )
-                if (let Some(valueMessage) <- valueDoubleMessage as DoubleRedisMessage) {
+                if (let Some(valueMessage) <- (valueDoubleMessage as DoubleRedisMessage)) {
                     return GeoCoordinate(key, valueMessage.getValue())
-                } else if (let Some(valueMessage) <- valueDoubleMessage as BulkStringRedisMessage) {
+                } else if (let Some(valueMessage) <- (valueDoubleMessage as BulkStringRedisMessage)) {
                     if (let Some(value) <- valueMessage.getStringValue()) {
                         return GeoCoordinate(key, Float64.parse(value))
                     } else {
@@ -538,7 +538,7 @@ public class GeoCoordinateResponseBuilder <: ResponseBuilder<GeoCoordinate> {
             }
 
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -548,22 +548,22 @@ public class GeoCoordinateResponseBuilder <: ResponseBuilder<GeoCoordinate> {
 
 public class ListOfNillableDoubleTupleResponseBuilder <: ResponseBuilder<ArrayList<?GeoCoordinate>> {
     public func build(message: RedisMessage): ArrayList<?GeoCoordinate> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let results = ArrayList<?GeoCoordinate>()
             if (message.isNull() || message.getSize() == 0) {
                 return results
             }
 
             let children = message.getValue()
-            if (let Some(children) <- children as ArraysRedisMessage) {
+            if (let Some(children) <- (children as ArraysRedisMessage)) {
                 results.append(GeoCoordinateResponseBuilder().build(children))
-            } else if (let Some(message) <- children as NullRedisMessage) {
+            } else if (let Some(message) <- (children as NullRedisMessage)) {
                 results.append(None)
-            } else if (let Some(message) <- children as BulkStringRedisMessage) {
+            } else if (let Some(message) <- (children as BulkStringRedisMessage)) {
                 results.append(None)
             }
             return results
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 

@@ -1239,7 +1239,7 @@ public class KeyCommandsTest {
     @TestCase
     public func testSortByPatternAndStore(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- client.getClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (client.getClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -1306,7 +1306,7 @@ public class KeyCommandsTest {
     @TestCase
     public func testSortByGETAndStore(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- client.getClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (client.getClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -1417,7 +1417,7 @@ public class KeyCommandsTest {
     @TestCase
     public func testSortReadOnlyByPattern(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- client.getClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (client.getClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -1467,7 +1467,7 @@ public class KeyCommandsTest {
     @TestCase
     public func testSortReadOnlyByGET(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- client.getClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (client.getClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }

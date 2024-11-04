@@ -202,7 +202,7 @@ public class LibraryInfoEntryListResponseBuilder <: ResponseBuilder<ArrayList<Li
     public static let INSTANCE = LibraryInfoEntryListResponseBuilder()
 
     public func build(message: RedisMessage): ArrayList<LibraryInfo> {
-        if (let Some(message) <- message as ArraysRedisMessage) {
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
             let children = message.getValue()
             let response = ArrayList<LibraryInfo>()
             if (let Some(children) <- children) {
@@ -212,7 +212,7 @@ public class LibraryInfoEntryListResponseBuilder <: ResponseBuilder<ArrayList<Li
                 return response
             }
             throw RedisException("Incompatible type, nil arrays is not the expect type")
-        } else if (let Some(message) <- message as ErrorRedisMessage) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -234,7 +234,7 @@ public class LibraryInfoEntryResponseBuilder <: ResponseBuilder<LibraryInfo> {
             match (key) {
                 case "library_name" => libName = ResponseBuilderFactory.stringBuilder.build(kv.getValue())
                 case "engine" => engineName = ResponseBuilderFactory.stringBuilder.build(kv.getValue())
-                case "functions" => if (let Some(v) <- kv.getValue() as ArraysRedisMessage) {
+                case "functions" => if (let Some(v) <- (kv.getValue() as ArraysRedisMessage)) {
                     if (let Some(v) <- v.getValue()) {
                         for (vv in v) {
                             functions.append(ResponseBuilderFactory.mapOfNillableAnyBuilder.build(vv))
@@ -277,9 +277,9 @@ public class FunctionStatsEntryResponseBuilder <: ResponseBuilder<FunctionStats>
 public class MapResponseBuilder <: ResponseBuilder<HashMap<String, Any>> {
     public static let INSTANCE = MapResponseBuilder()
     public func build(message: RedisMessage): HashMap<String, Any> {
-        if (let Some(message) <- message as NullRedisMessage) {
+        if (let Some(message) <- (message as NullRedisMessage)) {
             return HashMap<String, Any>()
-        } else if (let Some(message) <- message as BulkStringRedisMessage) {
+        } else if (let Some(message) <- (message as BulkStringRedisMessage)) {
             if (let None <- message.getStringValue()) {
                 return HashMap<String, Any>()
             }

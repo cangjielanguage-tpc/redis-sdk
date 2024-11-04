@@ -161,14 +161,14 @@ public class CommandDocumentMapBuidler <: ResponseBuilder<HashMap<String, Comman
                 commandDocAttr.put(title, commandComplexity)
             case "history" =>
                 let historyList = ArrayList<String>()
-                if (let Some(arraysMessage) <- contentMessage as ArraysRedisMessage) {
+                if (let Some(arraysMessage) <- (contentMessage as ArraysRedisMessage)) {
                     if (let Some(children) <- arraysMessage.getValue()) {
                         for (child in children) {
                             let (version, change) = ResponseBuilderFactory.stringTupleBuilder.build(child)
                             historyList.append(version + ":" + change)
                         }
                     }
-                } else if (let Some(setMessage) <- contentMessage as SetRedisMessage) {
+                } else if (let Some(setMessage) <- (contentMessage as SetRedisMessage)) {
                     for (child in setMessage.getValue()) {
                         let (version, change) = ResponseBuilderFactory.stringTupleBuilder.build(child)
                         historyList.append(version + ":" + change)
@@ -189,7 +189,7 @@ public class CommandDocumentMapBuidler <: ResponseBuilder<HashMap<String, Comman
 public class KeyAndFlasgResponseBuidler <: ResponseBuilder<ArrayList<(String, ArrayList<String>)>> {
     public func build(redisMessage: RedisMessage): ArrayList<(String, ArrayList<String>)> {
         let keyAndFlags = ArrayList<(String, ArrayList<String>)>()
-        if (let Some(arraysMessage) <- redisMessage as ArraysRedisMessage) {
+        if (let Some(arraysMessage) <- (redisMessage as ArraysRedisMessage)) {
             if (let Some(children) <- arraysMessage.getValue()) {
                 for (child in children) {
                     let keyValues = ResponseBuilderFactory.listOfKeyValueBuilder.build(child)
@@ -213,7 +213,7 @@ public class KeyAndFlasgResponseBuidler <: ResponseBuilder<ArrayList<(String, Ar
  */
 public class CommandInfoMapResponseBuilder <: ResponseBuilder<HashMap<String, CommandInfo>> {
     public func build(redisMessage: RedisMessage): HashMap<String, CommandInfo> {
-        if (let Some(message) <- redisMessage as ArraysRedisMessage) {
+        if (let Some(message) <- (redisMessage as ArraysRedisMessage)) {
             let commandInfos = HashMap<String, CommandInfo>()
             if (message.isNull() || message.getSize() == 0) {
                 return commandInfos
@@ -222,7 +222,7 @@ public class CommandInfoMapResponseBuilder <: ResponseBuilder<HashMap<String, Co
             let children = message.getValue()
             if (let Some(children) <- children) {
                 for (child in children) {
-                    if (let Some(commandInfoMessage) <- child as ArraysRedisMessage) {
+                    if (let Some(commandInfoMessage) <- (child as ArraysRedisMessage)) {
                         if (let Some(infos) <- commandInfoMessage.getValue()) {
                             let commandName = ResponseBuilderFactory.stringBuilder.build(infos[0])
                             let arity = ResponseBuilderFactory.integerBuilder.build(infos[1])
@@ -261,7 +261,7 @@ public class CommandInfoMapResponseBuilder <: ResponseBuilder<HashMap<String, Co
             }
 
             return commandInfos
-        } else if (let Some(errorMessage) <- redisMessage as ErrorRedisMessage) {
+        } else if (let Some(errorMessage) <- (redisMessage as ErrorRedisMessage)) {
             throw RedisException(errorMessage.getValue())
         }
 

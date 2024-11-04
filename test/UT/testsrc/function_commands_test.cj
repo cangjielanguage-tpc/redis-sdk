@@ -119,7 +119,7 @@ public class FunctionCommandsTest {
             // check function info
             var map: HashMap<String, ?Any> = libraryInfo.getFunctions()[0]
             if (let Some(v) <- map.get("name").getOrThrow()) {
-                if (let Some(vv) <- v as String) {
+                if (let Some(vv) <- (v as String)) {
                     @Assert(vv,"myfunc")
                 }
             }
@@ -127,7 +127,7 @@ public class FunctionCommandsTest {
                 @Assert(true)
             }
             if (let Some(v) <- map.get("flags").getOrThrow()) {
-                if (let Some(vv) <- v as ArrayList<Any>) {
+                if (let Some(vv) <- (v as ArrayList<Any>)) {
                     @Assert(vv.size,0)
                 }
             }
@@ -136,7 +136,7 @@ public class FunctionCommandsTest {
             var libraryInfo2 = client.functionListWithCode()[0]
             var map2: HashMap<String, ?Any> = libraryInfo2.getFunctions()[0]
             if (let Some(v) <- map2.get("name").getOrThrow()) {
-                if (let Some(vv) <- v as String) {
+                if (let Some(vv) <- (v as String)) {
                     @Assert(vv,"myfunc")
                 }
             }
@@ -290,8 +290,8 @@ public class FunctionCommandsTest {
             client.functionLoad(functionCode)
             var args = ArrayList<String>("hello")
             var result = client.fcall("myfunc", ArrayList<String>(), args).getOrThrow()
-            if (let Some(result) <- result as ArrayList<?Any>) {
-                if (let Some(v) <- result[0].getOrThrow() as String) {
+            if (let Some(result) <- (result as ArrayList<?Any>)) {
+                if (let Some(v) <- (result[0].getOrThrow() as String)) {
                     @Assert(v,"hello")
                 }
             }
@@ -320,7 +320,7 @@ public class FunctionCommandsTest {
             client.functionFlush()
             client.functionLoad(functionCode)
             var result = client.fcallReadonly("noop", ArrayList<String>(), ArrayList<String>()).getOrThrow()
-            if (let Some(result) <- result as Int64) {
+            if (let Some(result) <- (result as Int64)) {
                 @Assert(result,1)
             }
         } catch (ex: RedisBroadcastException) {

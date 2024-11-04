@@ -36,7 +36,7 @@ public class TransactionCommandsTest {
     @TestCase
     public func testMulti(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -54,7 +54,7 @@ public class TransactionCommandsTest {
         expected.append(2)
 
         for (i in 0..response.size) {
-            if (let Some(item) <- response[i].get() as Int64) {
+            if (let Some(item) <- (response[i].get() as Int64)) {
                 @Assert(item,expected[i])
             }
         }
@@ -63,7 +63,7 @@ public class TransactionCommandsTest {
     @TestCase
     public func testTransactionResponse(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -80,23 +80,23 @@ public class TransactionCommandsTest {
         transaction.appendCommand(RedisCommandBuilder.zrange("zset", 0, -1))
         transaction.appendCommand(RedisCommandBuilder.spop("set"))
         let response: ArrayList<TransactionResponse> = transaction.exec()
-        if (let Some(str) <- response[0].get() as String) {
+        if (let Some(str) <- (response[0].get() as String)) {
             @Assert("foo",str)
         }
 
-        if (let Some(str) <- response[1].get() as String) {
+        if (let Some(str) <- (response[1].get() as String)) {
             @Assert("foo",str)
         }
 
-        if (let Some(str) <- response[2].get() as String) {
+        if (let Some(str) <- (response[2].get() as String)) {
             @Assert("bar",str)
         }
 
-        if (let Some(list) <- response[3].get() as ArrayList<String>) {
+        if (let Some(list) <- (response[3].get() as ArrayList<String>)) {
             @Assert("foo", list[0])
         }
 
-        if (let Some(str) <- response[4].get() as String) {
+        if (let Some(str) <- (response[4].get() as String)) {
              @Assert("foo",str)
         }
     }
@@ -104,7 +104,7 @@ public class TransactionCommandsTest {
     @TestCase
     public func testWatch(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -124,7 +124,7 @@ public class TransactionCommandsTest {
     @TestCase
     public func testUnwatch(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }

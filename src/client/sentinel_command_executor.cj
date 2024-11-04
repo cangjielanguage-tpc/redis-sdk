@@ -86,7 +86,7 @@ public open class SentinelCommandExectuor <: CommandExecutor {
                     return responseMessage
                 } catch (ex: Exception) {
                     if (attemptsLeft <= 0) {
-                        if (let Some(redisEx) <- ex as RedisException) {
+                        if (let Some(redisEx) <- (ex as RedisException)) {
                             throw redisEx
                         } else {
                             throw RedisException(ex.message, ex)
@@ -124,7 +124,7 @@ public open class SentinelCommandExectuor <: CommandExecutor {
     ): Unit {
         if (!RecoverUtils.isTransportException(ex)) {
             // 非通信异常，直接抛出异常，不再重试
-            if (let Some(redisEx) <- ex as RedisException) {
+            if (let Some(redisEx) <- (ex as RedisException)) {
                 throw redisEx
             } else {
                 throw RedisException(ex.message, ex)

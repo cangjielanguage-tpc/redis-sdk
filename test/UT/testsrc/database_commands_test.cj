@@ -36,7 +36,7 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testSelect(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- ((TestUtils.getRedisClientConfig() as ClusterRedisClientConfig))) {
             @Assert(true)
             return
         }
@@ -68,7 +68,7 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testDbSize(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -131,7 +131,7 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testFlushDB(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -208,7 +208,7 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testFlushAll(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -275,7 +275,7 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testFlushAllSync(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -342,7 +342,7 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testFlushAllASync(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -409,7 +409,7 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testSwapDB(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -476,7 +476,7 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testCopy(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -572,7 +572,7 @@ public class DatabaseCommandsTest {
     @TestCase
     public func testMove(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
