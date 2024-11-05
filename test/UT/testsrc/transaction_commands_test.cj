@@ -150,7 +150,7 @@ public class TransactionCommandsTest {
     @TestCase
     public func testDiscard(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
@@ -162,7 +162,7 @@ public class TransactionCommandsTest {
     @TestCase
     public func testCloseable(): Unit {
         let client = redisClient.getOrThrow()
-        if (let Some(config) <- TestUtils.getRedisClientConfig() as ClusterRedisClientConfig) {
+        if (let Some(config) <- (TestUtils.getRedisClientConfig() as ClusterRedisClientConfig)) {
             @Assert(true)
             return
         }
