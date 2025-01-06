@@ -74,6 +74,8 @@ public class RedisCommandBuilder {
 
     private static let transactionCommandsBuilder = TransactionCommandsBuilderImpl()
 
+    private static let jsonCommandsBuilderImpl = JsonCommandsBuilderImpl()
+
     private init() {
     }
 
@@ -929,6 +931,142 @@ public class RedisCommandBuilder {
 
     public static func pfmerge(destkey: String, sourcekeys: Array<String>): ParameterizedRedisCommand<String> {
         return hyperLogLogCommandsBuilderImpl.pfmerge(destkey, sourcekeys)
+    }
+
+    public static func jsonset(key: String, path: String, value: String): ParameterizedRedisCommand<String> {
+        return jsonCommandsBuilderImpl.jsonset(key, path, value)
+    }
+
+    public static func jsonset(key: String, path: String, value: String, params: JsonSetParams): ParameterizedRedisCommand<?String> {
+        return jsonCommandsBuilderImpl.jsonset(key, path, value, params)
+    }
+
+    public static func jsonmset(keyspathsvalues: Array<(String, String, String)>): ParameterizedRedisCommand<String> {
+        return jsonCommandsBuilderImpl.jsonmset(keyspathsvalues)
+    }
+
+    public static func jsonget(key: String): ParameterizedRedisCommand<?String> {
+        return jsonCommandsBuilderImpl.jsonget(key)
+    }
+
+    public static func jsonget(key: String, path: String): ParameterizedRedisCommand<?String> {
+        return jsonCommandsBuilderImpl.jsonget(key, path)
+    }
+
+    public static func jsonget(key: String, path: String, params: JsonGetParams): ParameterizedRedisCommand<?String> {
+        return jsonCommandsBuilderImpl.jsonget(key, path, params)
+    }
+
+    public static func jsonmget(keys: Array<String>, path: String): ParameterizedRedisCommand<ArrayList<?String>> {
+        return jsonCommandsBuilderImpl.jsonmget(keys, path)
+    }
+
+    public static func jsonArrAppend(key: String, path: String, values: Array<String>): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonArrAppend(key, path, values)
+    }
+
+    public static func jsonArrIndex(key: String, path: String, value: String): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonArrIndex(key, path, value)
+    }
+
+    public static func jsonArrIndex(key: String, path: String, value: String, start: Int64): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonArrIndex(key, path, value, start)
+    }
+
+    public static func jsonArrIndex(key: String, path: String, value: String, start: Int64, end: Int64): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonArrIndex(key, path, value, start, end)
+    }
+
+    public static func jsonArrInsert(key: String, path: String, index: Int64, values: Array<String>): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonArrInsert(key, path, index, values)
+    }
+
+    public static func jsonArrLen(key: String, path: String): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonArrLen(key, path)
+    }
+
+    public static func jsonArrPop(key: String, path: String): ParameterizedRedisCommand<ArrayList<?String>> {
+        return jsonCommandsBuilderImpl.jsonArrPop(key, path)
+    }
+
+    public static func jsonArrPop(key: String, path: String, index: Int64): ParameterizedRedisCommand<ArrayList<?String>> {
+        return jsonCommandsBuilderImpl.jsonArrPop(key, path, index)
+    }
+
+    public static func jsonArrTrim(key: String, path: String, start: Int64, stop: Int64): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonArrTrim(key, path, start, stop)
+    }
+
+    public static func jsonClear(key: String, path: String): ParameterizedRedisCommand<Int64> {
+        return jsonCommandsBuilderImpl.jsonClear(key, path)
+    }
+
+    public static func jsonDebug(key: String, path: String, params: JsonDebugParams): ParameterizedRedisCommand<ArrayList<Int64>> {
+        return jsonCommandsBuilderImpl.jsonDebug(key, path, params)
+    }
+
+    public static func jsonDel(key: String, path: String): ParameterizedRedisCommand<Int64> {
+        return jsonCommandsBuilderImpl.jsonDel(key, path)
+    }
+
+    public static func jsonMerge(key: String, path: String, value: String): ParameterizedRedisCommand<String> {
+        return jsonCommandsBuilderImpl.jsonMerge(key, path, value)
+    }
+
+    public static func jsonNumIncrBy(key: String, path: String, value: Int64): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonNumIncrBy(key, path, value)
+    }
+
+    public static func jsonNumIncrBy(key: String, path: String, value: Float64): ParameterizedRedisCommand<ArrayList<?Float64>> {
+        return jsonCommandsBuilderImpl.jsonNumIncrBy(key, path, value)
+    }
+
+    public static func jsonNumMultBy(key: String, path: String, value: Int64): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonNumMultBy(key, path, value)
+    }
+
+    public static func jsonNumMultBy(key: String, path: String, value: Float64): ParameterizedRedisCommand<ArrayList<?Float64>> {
+        return jsonCommandsBuilderImpl.jsonNumMultBy(key, path, value)
+    }
+
+    public static func jsonObjKeys(key: String): ParameterizedRedisCommand<ArrayList<String>> {
+        return jsonCommandsBuilderImpl.jsonObjKeys(key)
+    }
+
+    public static func jsonObjKeys(key: String, path: String): ParameterizedRedisCommand<ArrayList<?ArrayList<String>>> {
+        return jsonCommandsBuilderImpl.jsonObjKeys(key, path)
+    }
+
+    public static func jsonObjLen(key: String): ParameterizedRedisCommand<?Int64> {
+        return jsonCommandsBuilderImpl.jsonObjLen(key)
+    }
+
+    public static func jsonObjLen(key: String, path: String): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonObjLen(key, path)
+    }
+
+    public static func jsonStrAppend(key: String, path: String, value: String): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonStrAppend(key, path, value)
+    }
+
+    public static func jsonStrLen(key: String, path: String): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonStrLen(key, path)
+    }
+
+    public static func jsonToggle(key: String, path: String): ParameterizedRedisCommand<ArrayList<?Int64>> {
+        return jsonCommandsBuilderImpl.jsonToggle(key, path)
+    }
+
+    public static func jsonType(key: String, path: String): ParameterizedRedisCommand<ArrayList<?ArrayList<String>>> {
+        return jsonCommandsBuilderImpl.jsonType(key, path)
+    }
+
+    public static func jsonResp(key: String, path: String): ParameterizedRedisCommand<String> {
+        return jsonCommandsBuilderImpl.jsonResp(key, path)
+    }
+
+    public static func jsonResp(key: String): ParameterizedRedisCommand<String> {
+        return jsonCommandsBuilderImpl.jsonResp(key)
     }
 
     public static func exists(key: String): ParameterizedRedisCommand<Bool> {
