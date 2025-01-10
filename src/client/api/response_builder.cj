@@ -136,13 +136,13 @@ public class ResponseBuilderHelper {
                 return value
             }
         } else if (let Some(arrayMessage) <- (redisMessage as ArraysRedisMessage)) {
-            if (let Some(v) <- ArrayList<String>(0) as T) {
+            if (let Some(v) <- (ArrayList<String>(0) as T)) {
                 return ResponseBuilderFactory.listOfStringBuilder.build(arrayMessage) as T
             }
-            if (let Some(v) <- ArrayList<Float64>(0) as T) {
+            if (let Some(v) <- (ArrayList<Float64>(0) as T)) {
                 return ResponseBuilderFactory.listOfDoubleBuilder.build(arrayMessage) as T
             }
-            if (let Some(v) <- ArrayList<Int64>(0) as T) {
+            if (let Some(v) <- (ArrayList<Int64>(0) as T)) {
                 return ResponseBuilderFactory.listOfIntegerBuilder.build(arrayMessage) as T
             }
         } else if (let Some(bulkStringMesage) <- (redisMessage as BulkStringRedisMessage)) {
