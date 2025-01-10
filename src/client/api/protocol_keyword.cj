@@ -308,6 +308,31 @@ public enum CommandType <: ProtocolKeyword {
     | XREADGROUP
     | XTRIM
 
+    // JSON
+    | JSONSET
+    | JSONMSET
+    | JSONGET
+    | JSONMGET
+    | JSONARRAPPEND
+    | JSONARRINDEX
+    | JSONARRINSERT
+    | JSONARRLEN
+    | JSONARRPOP
+    | JSONARRTRIM
+    | JSONCLEAR
+    | JSONDEBUG
+    | JSONDEL
+    | JSONMERGE
+    | JSONNUMINCRBY
+    | JSONNUMMULTBY
+    | JSONOBJKEYS
+    | JSONOBJLEN
+    | JSONSTRAPPEND
+    | JSONSTRLEN
+    | JSONTOGGLE
+    | JSONTYPE
+    | JSONRESP
+
     // Others
     | TIME
     | WAIT
@@ -611,6 +636,31 @@ public enum CommandType <: ProtocolKeyword {
             case XREADGROUP => return "XREADGROUP"
             case XTRIM => return "XTRIM"
 
+            // JSON
+            case JSONSET => "JSON.SET"
+            case JSONMSET => "JSON.MSET"
+            case JSONGET => "JSON.GET"
+            case JSONMGET => "JSON.MGET"
+            case JSONARRAPPEND => "JSON.ARRAPPEND"
+            case JSONARRINDEX => "JSON.ARRINDEX"
+            case JSONARRINSERT => "JSON.ARRINSERT"
+            case JSONARRLEN => "JSON.ARRLEN"
+            case JSONARRPOP => "JSON.ARRPOP"
+            case JSONARRTRIM => "JSON.ARRTRIM"
+            case JSONCLEAR => "JSON.CLEAR"
+            case JSONDEBUG => "JSON.DEBUG"
+            case JSONDEL => "JSON.DEL"
+            case JSONMERGE => "JSON.MERGE"
+            case JSONNUMINCRBY => "JSON.NUMINCRBY"
+            case JSONNUMMULTBY => "JSON.NUMMULTBY"
+            case JSONOBJKEYS => "JSON.OBJKEYS"
+            case JSONOBJLEN => "JSON.OBJLEN"
+            case JSONSTRAPPEND => "JSON.STRAPPEND"
+            case JSONSTRLEN => "JSON.STRLEN"
+            case JSONTOGGLE => "JSON.TOGGLE"
+            case JSONTYPE => "JSON.TYPE"
+            case JSONRESP => "JSON.RESP"
+
             // Others
             case TIME => return "TIME"
             case WAIT => return "WAIT"
@@ -908,6 +958,30 @@ public enum CommandType <: ProtocolKeyword {
             case "XREADGROUP" => return XREADGROUP
             case "XTRIM" => return XTRIM
 
+            // JSON
+            case "JSON.SET" => return JSONSET
+            case "JSON.GET" => return JSONGET
+            case "JSON.MGET" => return JSONMGET
+            case "JSON.MSET" => return JSONMSET
+            case "JSON.ARRAPPEND" => return JSONARRAPPEND
+            case "JSON.ARRINDEX" => JSONARRINDEX
+            case "JSON.ARRINSERT" => return JSONARRINSERT
+            case "JSON.ARRLEN" => return JSONARRLEN
+            case "JSON.ARRPOP" => return JSONARRPOP
+            case "JSON.ARRTRIM" => return JSONARRTRIM
+            case "JSON.CLEAR" => return JSONCLEAR
+            case "JSON.DEBUG" => return JSONDEBUG
+            case "JSON.DEL" => return JSONDEL
+            case "JSON.MERGE" => return JSONMERGE
+            case "JSON.NUMINCRBY" => return JSONNUMINCRBY
+            case "JSON.NUMMULTBY" => return JSONNUMMULTBY
+            case "JSON.OBJKEYS" => return JSONOBJKEYS
+            case "JSON.OBJLEN" => return JSONOBJLEN
+            case "JSON.STRAPPEND" => return JSONSTRAPPEND
+            case "JSON.STRLEN" => return JSONSTRLEN
+            case "JSON.TOGGLE" => return JSONTOGGLE
+            case "JSON.RESP" => return JSONRESP
+
             // Others
             case "TIME" => return TIME
             case "WAIT" => return WAIT
@@ -1084,6 +1158,10 @@ public enum CommandKeyword <: ProtocolKeyword & Hashable & Equatable<CommandKeyw
     | NO_TOUCH
     | ON
     | OFF
+    | INDENT
+    | NEWLINE
+    | SPACE
+    | MEMORY
 
     /**
      *
@@ -1251,6 +1329,10 @@ public enum CommandKeyword <: ProtocolKeyword & Hashable & Equatable<CommandKeyw
             case NO_EVICT => "NO-EVICT"
             case ON => "ON"
             case OFF => "OFF"
+            case INDENT => "INDENT"
+            case NEWLINE => "NEWLINE"
+            case SPACE => "SPACE"
+            case MEMORY => "MEMORY"
         }
     }
 

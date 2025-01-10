@@ -135,6 +135,16 @@ public class ResponseBuilderHelper {
             if (let Some(value) <- (stringMessage.getValue() as T)) {
                 return value
             }
+        } else if (let Some(arrayMessage) <- (redisMessage as ArraysRedisMessage)) {
+            if (let Some(v) <- (ArrayList<String>(0) as T)) {
+                return ResponseBuilderFactory.listOfStringBuilder.build(arrayMessage) as T
+            }
+            if (let Some(v) <- (ArrayList<Float64>(0) as T)) {
+                return ResponseBuilderFactory.listOfDoubleBuilder.build(arrayMessage) as T
+            }
+            if (let Some(v) <- (ArrayList<Int64>(0) as T)) {
+                return ResponseBuilderFactory.listOfIntegerBuilder.build(arrayMessage) as T
+            }
         } else if (let Some(bulkStringMesage) <- (redisMessage as BulkStringRedisMessage)) {
             let bulkStringMesageVal = bulkStringMesage.getStringValue()
             if (let Some(bulkStringMesageVal) <- bulkStringMesageVal) {
@@ -147,6 +157,14 @@ public class ResponseBuilderHelper {
                 if (let Some(test) <- ("abc" as T)) {
                     return None<T>
                 } else if (let Some(v) <- (1.1f64 as T)) {
+                    return None<T>
+                } else if (let Some(test) <- (1 as T)) {
+                    return None<T>
+                } else if (let Some(test) <- (ArrayList<Int64>(0) as T)) {
+                    return None<T>
+                } else if (let Some(test) <- (ArrayList<Float64>(0) as T)) {
+                    return None<T>
+                } else if (let Some(test) <- (ArrayList<String>(0) as T)) {
                     return None<T>
                 } else {
                     throw RedisException("Incompatible type, ${redisMessage.getType()} is not the expect type")
@@ -265,7 +283,7 @@ public class ByteArrayResponseBuilder <: ResponseBuilder<Array<Byte>> {
                 return messgeByte
             }
             throw RedisException("Incompatible type, nil/null BulkString is not the expect type")
-        } else if (let Some(message) <-(message as ErrorRedisMessage)) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
         throw RedisException("Unsupported message type: ${message.getType()}")
@@ -497,8 +515,7 @@ public class SetOfResponseBuilder<T> <: ResponseBuilder<HashSet<T>> where T <: H
             if (message.isEmpty()) {
                 return results
             }
-        } 
-        else if (let Some(message) <- (message as ErrorRedisMessage)) {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -546,6 +563,12 @@ public class NillableListResponseBuilder<T> <: ResponseBuilder<?ArrayList<T>> {
     public func build(message: RedisMessage): ?ArrayList<T> {
         if (let Some(message) <- (message as NullRedisMessage)) {
             return None
+        }
+
+        if (let Some(message) <- (message as BulkStringRedisMessage)) {
+            if (message.isNull()) {
+                return None
+            }
         }
 
         if (let Some(message) <- (message as ArraysRedisMessage)) {
@@ -603,9 +626,8 @@ public class ListResponseBuilder<T> <: ResponseBuilder<ArrayList<T>> {
             let results = ArrayList<T>()
             if (message.isEmpty()) {
                 return results
-            }            
-        } 
-        else if (let Some(message) <- (message as ErrorRedisMessage)) {
+            }
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -1102,7 +1124,7 @@ public class NillableStringDoubleTupleResponseBuilder <: ResponseBuilder<?(Strin
             }
 
             throw RedisException("Incompatible type, null arrays is not the expect type")
-        } else if (let Some(message) <- (message as ErrorRedisMessage))  {
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
             throw RedisException(message.getValue())
         }
 
@@ -1402,11 +1424,14 @@ public class ResponseBuilderFactory {
     public static let setOfStringBuilder = SetOfResponseBuilder<String>()
     public static let listOfStringBuilder = ListResponseBuilder<String>()
     public static let listOfIntegerBuilder = ListResponseBuilder<Int64>()
+    public static let listOfDoubleBuilder = ListResponseBuilder<Float64>()
     public static let listOfBoolBuilder = ListOfBoolBuilder()
     public static let nillableListOfIntegerBuilder = NillableListResponseBuilder<Int64>()
     public static let nillableListOfStringBuilder = NillableListResponseBuilder<String>()
     public static let listOfNillableStringBuilder = ListOfNillableResponseBuilder<String>()
+    public static let listOfNillableIntegerBuilder = ListOfNillableResponseBuilder<Int64>()
     public static let listOfNillableDoubleBuilder = ListOfNillableResponseBuilder<Float64>()
+    public static let listOfNillableListOfStringBuilder = ListOfNillableResponseBuilder<ArrayList<String>>()
     public static let tupleOfStringAndListResponseBuilder = TupleOfStringAndListResponseBuilder<String>()
     public static let tupleOfStringAndTupleListResponseBuilder = TupleOfStringAndTupleListResponseBuilder()
     public static let nillableTupleOfStringAndListResponseBuilder = NillableTupleOfStringAndListResponseBuilder<String>(
@@ -1430,4 +1455,5 @@ public class ResponseBuilderFactory {
     public static let listOfAnyBuilder = ListOfAnyResponseBuilder()
     public static let mapOfAnyBuilder = MapOfAnyResponseBuilder()
     public static let mapOfNillableAnyBuilder = MapOfNillableAnyResponseBuilder()
+    public static let jsonRespBuilder = JsonRespBuilder()
 }

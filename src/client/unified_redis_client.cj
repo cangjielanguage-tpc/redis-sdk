@@ -55,6 +55,8 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
 
     private let stringCommands: StringCommandsImpl
 
+    private let jsonCommands: JsonCommandsImpl
+
     public init(clientConfig: RedisClientConfigBase, commandExecutor: CommandExecutor) {
         this.clientConfig = clientConfig
         this.commandExecutor = commandExecutor
@@ -70,6 +72,7 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
         this.sortedSetCommands = SortedSetCommandsImpl(commandExecutor)
         this.streamCommands = StreamCommandsImpl(commandExecutor)
         this.stringCommands = StringCommandsImpl(commandExecutor)
+        this.jsonCommands = JsonCommandsImpl(commandExecutor)
     }
 
     public func getCommandExecutor(): CommandExecutor {
@@ -519,6 +522,176 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
         return hyperLogLogCommands.pfmerge(destkey, sourcekeys)
     }
 
+    public func jsonset(key: String, path: String, value: String): String {
+        checkIsInMulti()
+        return jsonCommands.jsonset(key, path, value)
+    }
+
+    public func jsonset(key: String, path: String, value: String, params: JsonSetParams): ?String {
+        checkIsInMulti()
+        return jsonCommands.jsonset(key, path, value, params)
+    }
+
+    public func jsonmset(keyspathsvalues: Array<(String, String, String)>): String {
+        checkIsInMulti()
+        return jsonCommands.jsonmset(keyspathsvalues)
+    }
+
+    public func jsonget(key: String): ?String {
+        checkIsInMulti()
+        return jsonCommands.jsonget(key)
+    }
+
+    public func jsonget(key: String, path: String): ?String {
+        checkIsInMulti()
+        return jsonCommands.jsonget(key, path)
+    }
+
+    public func jsonget(key: String, path: String, params: JsonGetParams): ?String {
+        checkIsInMulti()
+        return jsonCommands.jsonget(key, path, params)
+    }
+
+    public func jsonmget(keys: Array<String>, path: String): ArrayList<?String> {
+        checkIsInMulti()
+        return jsonCommands.jsonmget(keys, path)
+    }
+
+    public func jsonArrAppend(key: String, path: String, values: Array<String>): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonArrAppend(key, path, values)
+    }
+
+    public func jsonArrIndex(key: String, path: String, value: String): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonArrIndex(key, path, value)
+    }
+
+    public func jsonArrIndex(key: String, path: String, value: String, start: Int64): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonArrIndex(key, path, value, start)
+    }
+
+    public func jsonArrIndex(key: String, path: String, value: String, start: Int64, end: Int64): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonArrIndex(key, path, value, start, end)
+    }
+
+    public func jsonArrInsert(key: String, path: String, index: Int64, values: Array<String>): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonArrInsert(key, path, index, values)
+    }
+
+    public func jsonArrLen(key: String, path: String): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonArrLen(key, path)
+    }
+
+    public func jsonArrPop(key: String, path: String): ArrayList<?String> {
+        checkIsInMulti()
+        return jsonCommands.jsonArrPop(key, path)
+    }
+
+    public func jsonArrPop(key: String, path: String, index: Int64): ArrayList<?String> {
+        checkIsInMulti()
+        return jsonCommands.jsonArrPop(key, path, index)
+    }
+
+    public func jsonArrTrim(key: String, path: String, start: Int64, stop: Int64): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonArrTrim(key, path, start, stop)
+    }
+
+    public func jsonClear(key: String, path: String): Int64 {
+        checkIsInMulti()
+        return jsonCommands.jsonClear(key, path)
+    }
+
+    public func jsonDebug(key: String, path: String, params: JsonDebugParams): ArrayList<Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonDebug(key, path, params)
+    }
+
+    public func jsonDel(key: String, path: String): Int64 {
+        checkIsInMulti()
+        return jsonCommands.jsonDel(key, path)
+    }
+
+    public func jsonMerge(key: String, path: String, value: String): String {
+        checkIsInMulti()
+        return jsonCommands.jsonMerge(key, path, value)
+    }
+
+    public func jsonNumIncrBy(key: String, path: String, value: Int64): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonNumIncrBy(key, path, value)
+    }
+
+    public func jsonNumIncrBy(key: String, path: String, value: Float64): ArrayList<?Float64> {
+        checkIsInMulti()
+        return jsonCommands.jsonNumIncrBy(key, path, value)
+    }
+
+    public func jsonNumMultBy(key: String, path: String, value: Int64): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonNumMultBy(key, path, value)
+    }
+
+    public func jsonNumMultBy(key: String, path: String, value: Float64): ArrayList<?Float64> {
+        checkIsInMulti()
+        return jsonCommands.jsonNumMultBy(key, path, value)
+    }
+
+    public func jsonObjKeys(key: String): ArrayList<String> {
+        checkIsInMulti()
+        return jsonCommands.jsonObjKeys(key)
+    }
+
+    public func jsonObjKeys(key: String, path: String): ArrayList<?ArrayList<String>> {
+        checkIsInMulti()
+        return jsonCommands.jsonObjKeys(key, path)
+    }
+
+    public func jsonObjLen(key: String): ?Int64 {
+        checkIsInMulti()
+        return jsonCommands.jsonObjLen(key)
+    }
+
+    public func jsonObjLen(key: String, path: String): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonObjLen(key, path)
+    }
+
+    public func jsonStrAppend(key: String, path: String, value: String): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonStrAppend(key, path, value)
+    }
+
+    public func jsonStrLen(key: String, path: String): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonStrLen(key, path)
+    }
+
+    public func jsonToggle(key: String, path: String): ArrayList<?Int64> {
+        checkIsInMulti()
+        return jsonCommands.jsonToggle(key, path)
+    }
+
+    public func jsonType(key: String, path: String): ArrayList<?ArrayList<String>> {
+        checkIsInMulti()
+        return jsonCommands.jsonType(key, path)
+    }
+    
+    public func jsonResp(key: String, path: String): String {
+        checkIsInMulti()
+        return jsonCommands.jsonResp(key, path)
+    }
+
+    public func jsonResp(key: String): String {
+        checkIsInMulti()
+        return jsonCommands.jsonResp(key)
+    }
+
     public func exists(key: String): Bool {
         checkIsInMulti()
         return keyCommands.exists(key)
@@ -762,7 +935,7 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
 
     public func blmpop(timeout: Float64, direction: ListDirection, count: Int64, keys: Array<String>): ?(String, 
         ArrayList<String>) {
-        checkIsInMulti()            
+        checkIsInMulti()
         return listCommands.blmpop(timeout, direction, count, keys)
     }
 
@@ -1183,7 +1356,7 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
 
     public func bzmpop(timeout: Int64, args: SortedSetOption, count: Int64, keys: Array<String>): ?(String, ArrayList<(String, 
         Float64)>) {
-        checkIsInMulti()            
+        checkIsInMulti()
         return sortedSetCommands.bzmpop(timeout, args, count, keys)
     }
 
@@ -1409,7 +1582,7 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
 
     public func zrangeByScoreWithScores(key: String, min: String, max: String, offset: Int64, count: Int64): ArrayList<(String, 
         Float64)> {
-        checkIsInMulti()            
+        checkIsInMulti()
         return sortedSetCommands.zrangeByScoreWithScores(key, min, max, offset, count)
     }
 
@@ -1420,7 +1593,7 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
 
     public func zrangeByScoreWithScores(key: String, min: Float64, max: Float64, offset: Int64, count: Int64): ArrayList<(String, 
         Float64)> {
-        checkIsInMulti()            
+        checkIsInMulti()
         return sortedSetCommands.zrangeByScoreWithScores(key, min, max, offset, count)
     }
 
