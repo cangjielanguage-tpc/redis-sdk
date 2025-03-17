@@ -1,6 +1,14 @@
 # Redis仓颉语言客户端
 
-仓颉原生Redis客户端。已适配仓颉0.53.4 Beta版本 <br>
+<p align="center">
+<img alt="" src="./docs/images/build-pass-brightgreen.svg" style="display: inline-block;" />
+<img alt="" src="./docs/images/cjcov-NA-brightgreen.svg" style="display: inline-block;" />
+<img alt="" src="./docs/images/project-open-brightgreen.svg" style="display: inline-block;" />
+</p>
+
+## <img alt="" src="./docs/images/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 1 介绍
+
+仓颉原生Redis客户端。已适配仓颉0.53.18 Beta版本 <br>
 依赖库为[Hyperion TCP框架](https://gitcode.com/Cangjie-TPC/hyperion.git)，由[北京宝兰德软件股份有限公司](https://www.bessystem.com)实现。<br>
 API设计参考如下项目： <br>
 https://github.com/redis/jedis <br>
@@ -99,110 +107,8 @@ BGREWRITEAOF, BGSAVE, INFO, LASTSAVE, LATENCYDOCTOR, LOLWUT, REPLICAOF, SAVE, SH
 ### 其他
 MEMORY DOCTOR, MEMORY PURGE, MEMORY STATS, ROLE, WAIT, WAITAOF
 
-## 1. 在工程中使用Redis仓颉语言客户端
+## <img alt="" src="./docs/images/readme-icon-framework.png" style="display: inline-block;" width=3%/> 2 架构
 
-### 1.1 通过源码方式引入Redis客户端依赖
-仓颉0.53.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
-
-```
-[dependencies]
-  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "2.0.0"}
-```
-
-仓颉0.45.2和0.51.4版本，请参考[Branch_cj0.51.4](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.51.4)分支中的说明。
-
-更新依赖，运行cjpm update会自动下载依赖redis_sdk项目到~/.cjpm目录下<br>
-`$> cjpm update`
-
-### 1.2 编译Redis仓颉语言客户端并导入静态库依赖
-
-编译Redis仓颉语言客户端请参考：[用户手册](./docs/Redis_SDK_User_Guide.md)
-
-引入编译好的静态库依赖和通过源码方式引入依赖，任意选取一种方式即可。 参考"1.1 通过源码方式引入Redis客户端依赖"。
-
-仓颉0.53.4以上版本，需要先确定平台对应的target-name：<br>
-
-例如Windows X64平台执行`cjc -v`命令返回如下：
-
-```
-$cjc -v
-Cangjie Compiler: 0.53.4 (cjnative)
-Target: x86_64-w64-mingw32
-```
-
-例如Linux X64平台执行`cjc -v`命令返回如下：
-
-```
-$cjc -v
-Cangjie Compiler: 0.53.4 (cjnative)
-Target: x86_64-unknown-linux-gnu
-```
-
-仓颉0.53.4版本，在工程的cjpm.toml中添加平台对应的二进制依赖，以Linux X64为例：
-
-```
-[target.x86_64-unknown-linux-gnu.bin-dependencies.package-option]
-  "hyperion.buffer" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.buffer.cjo"
-  "hyperion.logadapter" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.logadapter.cjo"
-  "hyperion.objectpool" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.objectpool.cjo"
-  "hyperion.threadpool" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.threadpool.cjo"
-  "hyperion.transport" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.transport.cjo"
-  "redis_sdk.client.api" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.api.cjo"
-  "redis_sdk.client.commands" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.commands.cjo"
-  "redis_sdk.client.commands.impl" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.commands.impl.cjo"
-  "redis_sdk.client" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.cjo"
-```
-
-仓颉0.45.2和0.51.4版本，请参考[Branch_cj0.51.4](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.51.4)分支中的说明。
-
-
-### 1.3 创建RedisClient用于执行Redis命令
-```cangjie
-import redis_sdk.client.api.*
-import redis_sdk.client.commands.*
-import redis_sdk.client.*
-
-public func getRedisClient(): RedisClient {
-    let redisClient = RedisClientBuilder.builder()
-        .host("127.0.0.1")
-        .port(6379)
-        .readTimeout(Duration.second * 60)
-        .writeTimeout(Duration.second * 30)
-        .receiveBufferSize(32768)
-        .sendBufferSize(32768)
-        .build()
-    return redisClient
-}
-```
-
-### 1.4 使用RedisClient执行Redis命令操作
-```cangjie
-import redis_sdk.client.api.*
-import redis_sdk.client.commands.*
-import redis_sdk.client.*
-
-main() {
-    // 获取Redis客户端
-    let client = getRedisClient()
-    // 执行 SET testKey1 testValue1 XX命令
-    let result = client.set("testKey1", "testValue1", SetParams().xx())
-    if (let Some(result) <- result) {
-        println(result)
-    } else {
-        println("nil")
-    }
-
-    // 执行 GET testKey1命令
-    var getResult = client.get("testKey1")
-    if (let Some(getResult) <- getResult) {
-        println(getResult)
-    } else {
-        println("nil")
-    }
-}
-```
-
-## 2. 扩展Redis仓颉语言客户端
 ### 2.1 Redis命令处理模块的架构
 Redis命令处理的架构图如下：
 ![Local Image](./docs/images/command_arch.png)
@@ -359,7 +265,112 @@ String类型，支持超时参数的SET命令的实现如下：
        SetParams().exAt(DateTime.now().addSeconds(500).toUnixTimeStamp().toSeconds())
 ```
 
-## 3. 技术支持和建议
+## <img alt="" src="./docs/images/readme-icon-compile.png" style="display: inline-block;" width=3%/> 3 使用说明
 
-redis-sdk项目由[北京宝兰德软件股份有限公司](https://www.bessystem.com)中间件团队实现并维护。 欢迎大家试用，并提供宝贵的意见和建议。<br>
-技术支持和意见反馈请提[Issue](https://gitcode.com/Cangjie-TPC/redis-sdk/issues)。<br>
+### 3.1 通过源码方式引入Redis客户端依赖
+仓颉0.53.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+
+```
+[dependencies]
+  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "2.0.0"}
+```
+
+仓颉0.45.2和0.51.4版本，请参考[Branch_cj0.51.4](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.51.4)分支中的说明。
+
+更新依赖，运行cjpm update会自动下载依赖redis_sdk项目到~/.cjpm目录下<br>
+`$> cjpm update`
+
+### 3.2 编译Redis仓颉语言客户端并导入静态库依赖
+
+编译Redis仓颉语言客户端请参考：[用户手册](./docs/Redis_SDK_User_Guide.md)
+
+引入编译好的静态库依赖和通过源码方式引入依赖，任意选取一种方式即可。 参考"1.1 通过源码方式引入Redis客户端依赖"。
+
+仓颉0.53.4以上版本，需要先确定平台对应的target-name：<br>
+
+例如Windows X64平台执行`cjc -v`命令返回如下：
+
+```
+$cjc -v
+Cangjie Compiler: 0.53.4 (cjnative)
+Target: x86_64-w64-mingw32
+```
+
+例如Linux X64平台执行`cjc -v`命令返回如下：
+
+```
+$cjc -v
+Cangjie Compiler: 0.53.4 (cjnative)
+Target: x86_64-unknown-linux-gnu
+```
+
+仓颉0.53.4版本，在工程的cjpm.toml中添加平台对应的二进制依赖，以Linux X64为例：
+
+```
+[target.x86_64-unknown-linux-gnu.bin-dependencies.package-option]
+  "hyperion.buffer" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.buffer.cjo"
+  "hyperion.logadapter" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.logadapter.cjo"
+  "hyperion.objectpool" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.objectpool.cjo"
+  "hyperion.threadpool" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.threadpool.cjo"
+  "hyperion.transport" = "${path_to_redis_sdk}/build/release/hyperion/hyperion.transport.cjo"
+  "redis_sdk.client.api" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.api.cjo"
+  "redis_sdk.client.commands" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.commands.cjo"
+  "redis_sdk.client.commands.impl" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.commands.impl.cjo"
+  "redis_sdk.client" = "${path_to_redis_sdk}/build/release/redis_sdk/redis_sdk.client.cjo"
+```
+
+仓颉0.45.2和0.51.4版本，请参考[Branch_cj0.51.4](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.51.4)分支中的说明。
+
+
+### 3.3 创建RedisClient用于执行Redis命令
+```cangjie
+import redis_sdk.client.api.*
+import redis_sdk.client.commands.*
+import redis_sdk.client.*
+
+public func getRedisClient(): RedisClient {
+    let redisClient = RedisClientBuilder.builder()
+        .host("127.0.0.1")
+        .port(6379)
+        .readTimeout(Duration.second * 60)
+        .writeTimeout(Duration.second * 30)
+        .receiveBufferSize(32768)
+        .sendBufferSize(32768)
+        .build()
+    return redisClient
+}
+```
+
+### 3.4 使用RedisClient执行Redis命令操作
+```cangjie
+import redis_sdk.client.api.*
+import redis_sdk.client.commands.*
+import redis_sdk.client.*
+
+main() {
+    // 获取Redis客户端
+    let client = getRedisClient()
+    // 执行 SET testKey1 testValue1 XX命令
+    let result = client.set("testKey1", "testValue1", SetParams().xx())
+    if (let Some(result) <- result) {
+        println(result)
+    } else {
+        println("nil")
+    }
+
+    // 执行 GET testKey1命令
+    var getResult = client.get("testKey1")
+    if (let Some(getResult) <- getResult) {
+        println(getResult)
+    } else {
+        println("nil")
+    }
+}
+```
+
+## <img alt="" src="./docs/images/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 4 参与贡献
+
+redis-sdk项目由[北京宝兰德软件股份有限公司](https://www.bessystem.com)中间件团队实现并维护。 技术支持和意见反馈请提[Issue](https://gitcode.com/Cangjie-TPC/redis-sdk/issues)。<br>
+本项目基于 [Apache License 2.0](./LICENSE)，欢迎给我们提交PR，欢迎参与任何形式的贡献。<br>
+本项目commiter：[@hapinwater](https://gitcode.com/hapinwater)
+
