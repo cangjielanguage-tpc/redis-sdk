@@ -29,6 +29,7 @@ import std.unittest.testmacro.*
 public class ScriptCommandsTest {
     private var redisClient: ?UnifiedRedisClient = None<UnifiedRedisClient>
 
+    @BeforeAll
     protected func beforeAll(): Unit {
         redisClient = TestUtils.getUnifiedRedisClient()
     }
@@ -44,11 +45,11 @@ public class ScriptCommandsTest {
 
         try {
             println("eval ${script}")
-            keys.append(key1)
-            keys.append(key2)
-            args.append("first")
-            args.append("second")
-            args.append("third")
+            keys.add(key1)
+            keys.add(key2)
+            args.add("first")
+            args.add("second")
+            args.add("third")
             var result = client.eval(script, keys, args).getOrThrow()
             if (let Some(result) <- (result as ArrayList<?Any>)) {
                 @Assert(result.size,5)
@@ -80,8 +81,8 @@ public class ScriptCommandsTest {
         let script = "return KEYS[1]"
         let keys = ArrayList<String>()
         let args = ArrayList<String>()
-        keys.append("key1")
-        args.append("first")
+        keys.add("key1")
+        args.add("first")
         try {
             println("eval ${script}")
             var result = client.eval(script, keys, args).getOrThrow()
@@ -101,7 +102,7 @@ public class ScriptCommandsTest {
         let client = redisClient.getOrThrow()
         let script = "return 2"
         let keys = ArrayList<String>()
-        keys.append("key1")
+        keys.add("key1")
         try {
             println("eval ${script}")
             var result = client.eval(script, keys, ArrayList<String>()).getOrThrow()
@@ -148,7 +149,7 @@ public class ScriptCommandsTest {
 
         let script = "return KEYS[1]"
         let keys = ArrayList<String>()
-        keys.append("key1")
+        keys.add("key1")
         try {
             println("eval ${script}")
             var result = client.eval(script, keys, ArrayList<String>()).getOrThrow()
@@ -170,8 +171,8 @@ public class ScriptCommandsTest {
         let script = "return KEYS[1]"
         let keys = ArrayList<String>()
         let args = ArrayList<String>()
-        keys.append("key1")
-        args.append("first")
+        keys.add("key1")
+        args.add("first")
         try {
             println("evalReadonly ${script}")
             client.scriptLoad(script)

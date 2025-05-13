@@ -54,9 +54,9 @@ public class GeospatialCommandsTest {
             @Assert(0,res)
 
             let map = HashMap<String, GeoCoordinate>()
-            map.put("a", GeoCoordinate(3.0, 4.0))
-            map.put("b", GeoCoordinate(2.0, 3.0))
-            map.put("c", GeoCoordinate(2.93332, 3.1230))
+            map.add("a", GeoCoordinate(3.0, 4.0))
+            map.add("b", GeoCoordinate(2.0, 3.0))
+            map.add("c", GeoCoordinate(2.93332, 3.1230))
 
             println("GEOADD ${key1} 3 4 a 2 3 b 2.93332 3.1230 c")
             res = client.geoadd(key1, map)
@@ -85,7 +85,7 @@ public class GeospatialCommandsTest {
             @Assert(1,res)
 
             let map = HashMap<String, GeoCoordinate>()
-            map.put("a", GeoCoordinate(3.0, 4.0))
+            map.add("a", GeoCoordinate(3.0, 4.0))
 
             println("GEOADD ${key1} NX 3 4 a ")
             res = client.geoadd(key1, map, GeoAddParams().nx())
@@ -98,7 +98,7 @@ public class GeospatialCommandsTest {
             @Assert(1,res)
 
             map.clear()
-            map.put("b", GeoCoordinate(6.0, 7.0))
+            map.add("b", GeoCoordinate(6.0, 7.0))
 
             println("GEOADD ${key1} XX 6 7 b ")
             res = client.geoadd(key1, map, GeoAddParams().xx())
@@ -215,8 +215,8 @@ public class GeospatialCommandsTest {
             TestUtils.deleteKey(client, key2)
 
             let map = HashMap<String, GeoCoordinate>()
-            map.put("Palermo", GeoCoordinate(13.361389, 38.115556))
-            map.put("Catania", GeoCoordinate(15.087269, 37.502669))
+            map.add("Palermo", GeoCoordinate(13.361389, 38.115556))
+            map.add("Catania", GeoCoordinate(15.087269, 37.502669))
 
             println("GEOADD ${key1} 13.361389 38.115556 Palermo 15.087269 37.502669 Catania")
             var res = client.geoadd(key1, map)
@@ -314,8 +314,8 @@ public class GeospatialCommandsTest {
             TestUtils.deleteKey(client, key2)
 
             let map = HashMap<String, GeoCoordinate>()
-            map.put("Palermo", GeoCoordinate(13.361389, 38.115556))
-            map.put("Catania", GeoCoordinate(15.087269, 37.502669))
+            map.add("Palermo", GeoCoordinate(13.361389, 38.115556))
+            map.add("Catania", GeoCoordinate(15.087269, 37.502669))
 
             println("GEOADD ${key1} 13.361389 38.115556 Palermo 15.087269 37.502669 Catania")
             var res = client.geoadd(key1, map)
@@ -355,8 +355,8 @@ public class GeospatialCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, GeoCoordinate>()
-            map.put("Palermo", GeoCoordinate(13.361389, 38.115556))
-            map.put("Catania", GeoCoordinate(15.087269, 37.502669))
+            map.add("Palermo", GeoCoordinate(13.361389, 38.115556))
+            map.add("Catania", GeoCoordinate(15.087269, 37.502669))
 
             println("GEOADD ${key1} 13.361389 38.115556 Palermo 15.087269 37.502669 Catania")
             var res = client.geoadd(key1, map)
@@ -435,9 +435,9 @@ public class GeospatialCommandsTest {
             TestUtils.deleteKey(client, key2)
 
             let map = HashMap<String, GeoCoordinate>()
-            map.put("Agrigento", GeoCoordinate(13.583333, 37.316667))
-            map.put("Palermo", GeoCoordinate(13.361389, 38.115556))
-            map.put("Catania", GeoCoordinate(15.087269, 37.502669))
+            map.add("Agrigento", GeoCoordinate(13.583333, 37.316667))
+            map.add("Palermo", GeoCoordinate(13.361389, 38.115556))
+            map.add("Catania", GeoCoordinate(15.087269, 37.502669))
 
             println(
                 "GEOADD ${key1} 13.583333 37.316667 Agrigento 13.361389 38.115556 Palermo 15.087269 37.502669 Catania")
@@ -513,9 +513,9 @@ public class GeospatialCommandsTest {
             TestUtils.deleteKey(client, key2)
 
             let map = HashMap<String, GeoCoordinate>()
-            map.put("Agrigento", GeoCoordinate(13.583333, 37.316667))
-            map.put("Palermo", GeoCoordinate(13.361389, 38.115556))
-            map.put("Catania", GeoCoordinate(15.087269, 37.502669))
+            map.add("Agrigento", GeoCoordinate(13.583333, 37.316667))
+            map.add("Palermo", GeoCoordinate(13.361389, 38.115556))
+            map.add("Catania", GeoCoordinate(15.087269, 37.502669))
 
             println(
                 "GEOADD ${key1} 13.583333 37.316667 Agrigento 13.361389 38.115556 Palermo 15.087269 37.502669 Catania")
@@ -556,9 +556,9 @@ public class GeospatialCommandsTest {
             TestUtils.deleteKey(client, key2)
 
             let map = HashMap<String, GeoCoordinate>()
-            map.put("Agrigento", GeoCoordinate(13.583333, 37.316667))
-            map.put("Palermo", GeoCoordinate(13.361389, 38.115556))
-            map.put("Catania", GeoCoordinate(15.087269, 37.502669))
+            map.add("Agrigento", GeoCoordinate(13.583333, 37.316667))
+            map.add("Palermo", GeoCoordinate(13.361389, 38.115556))
+            map.add("Catania", GeoCoordinate(15.087269, 37.502669))
 
             println(
                 "GEOADD ${key1} 13.583333 37.316667 Agrigento 13.361389 38.115556 Palermo 15.087269 37.502669 Catania")
@@ -804,9 +804,9 @@ public class GeospatialCommandsTest {
         let key1 = "foo"
         let client = redisClient.getOrThrow()
         let map = HashMap<String, GeoCoordinate>()
-        map.put("a", GeoCoordinate(3.0, 4.0))
-        map.put("b", GeoCoordinate(2.0, 3.0))
-        map.put("c", GeoCoordinate(3.314, 2.3241))
+        map.add("a", GeoCoordinate(3.0, 4.0))
+        map.add("b", GeoCoordinate(2.0, 3.0))
+        map.add("c", GeoCoordinate(3.314, 2.3241))
 
         println("GEOADD ${key1} 3 4 a 2 3 b 3.314 2.3241 c")
         var res = client.geoadd(key1, map)

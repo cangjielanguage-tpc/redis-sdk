@@ -40,6 +40,21 @@ Redis仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
 `$> cjpm update`
 
 ### 1.5 编译Redis仓颉语言客户端
+
+仓颉0.60.5以上版本，需要配置环境变量CANGJIE_STDX_PATH指定stdx扩展包的路径
+
+ Windows X64平台环境变量设置示例：
+ ```shell
+ SET CANGJIE_STDX_PATH=D:\cangjie-stdx-windows-x64-0.60.5.1\windows_x86_64_llvm\dynamic\stdx
+ SET PATH=%CANGJIE_STDX_PATH%;%PATH%
+ ```
+
+ Linux X64平台环境变量设置示例：
+ ```shell
+ export CANGJIE_STDX_PATH= /opt/cangjie-stdx-linux-x64-0.60.5.1/linux_x86_64_llvm/dynamic/stdx
+ export LD_LIBRARY_PATH=$CANGJIE_STDX_PATH:$LD_LIBRARY_PATH
+ ```
+
 更新依赖，运行cjpm update会自动下载依赖Hyperion TCP框架<br>
 `$> cjpm update`
 

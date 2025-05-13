@@ -89,8 +89,8 @@ public class HashCommandsTest {
         let testHashField2 = "testHashField2"
         let testHashFieldValue2 = "testHashFieldValue2"
         let hash = HashMap<String, String>()
-        hash.put(testHashField1, testHashFieldValue1)
-        hash.put(testHashField2, testHashFieldValue2)
+        hash.add(testHashField1, testHashFieldValue1)
+        hash.add(testHashField2, testHashFieldValue2)
         try {
             client.del(testHashKey1)
 
@@ -187,8 +187,8 @@ public class HashCommandsTest {
         let testHashField2 = "testHashField2"
         let testHashFieldValue2 = "testHashFieldValue2"
         let hash = HashMap<String, String>()
-        hash.put(testHashField1, testHashFieldValue1)
-        hash.put(testHashField2, testHashFieldValue2)
+        hash.add(testHashField1, testHashFieldValue1)
+        hash.add(testHashField2, testHashFieldValue2)
         try {
             client.del(testHashKey1)
 
@@ -232,8 +232,8 @@ public class HashCommandsTest {
         let testHashFieldValue2 = "testHashFieldValue2"
         let testNotExistField1 = "testNotExistField1"
         let hash = HashMap<String, String>()
-        hash.put(testHashField1, testHashFieldValue1)
-        hash.put(testHashField2, testHashFieldValue2)
+        hash.add(testHashField1, testHashFieldValue1)
+        hash.add(testHashField2, testHashFieldValue2)
         try {
             client.del(testHashKey1)
 
@@ -718,18 +718,18 @@ public class HashCommandsTest {
         let testHashFieldValue5 = "testHashFieldValue5"
 
         let fieldValueMap = HashMap<String, String>()
-        fieldValueMap.put(testHashField1, testHashFieldValue1)
-        fieldValueMap.put(testHashField2, testHashFieldValue2)
-        fieldValueMap.put(testHashField3, testHashFieldValue3)
-        fieldValueMap.put(testHashField4, testHashFieldValue4)
-        fieldValueMap.put(testHashField5, testHashFieldValue5)
+        fieldValueMap.add(testHashField1, testHashFieldValue1)
+        fieldValueMap.add(testHashField2, testHashFieldValue2)
+        fieldValueMap.add(testHashField3, testHashFieldValue3)
+        fieldValueMap.add(testHashField4, testHashFieldValue4)
+        fieldValueMap.add(testHashField5, testHashFieldValue5)
 
         let fieldSet = HashSet<String>()
-        fieldSet.put(testHashField1)
-        fieldSet.put(testHashField2)
-        fieldSet.put(testHashField3)
-        fieldSet.put(testHashField4)
-        fieldSet.put(testHashField5)
+        fieldSet.add(testHashField1)
+        fieldSet.add(testHashField2)
+        fieldSet.add(testHashField3)
+        fieldSet.add(testHashField4)
+        fieldSet.add(testHashField5)
         try {
             client.del(testHashKey1)
 
@@ -788,18 +788,18 @@ public class HashCommandsTest {
         let testHashFieldValue5 = "testHashFieldValue5"
 
         let fieldValueMap = HashMap<String, String>()
-        fieldValueMap.put(testHashField1, testHashFieldValue1)
-        fieldValueMap.put(testHashField2, testHashFieldValue2)
-        fieldValueMap.put(testHashField3, testHashFieldValue3)
-        fieldValueMap.put(testHashField4, testHashFieldValue4)
-        fieldValueMap.put(testHashField5, testHashFieldValue5)
+        fieldValueMap.add(testHashField1, testHashFieldValue1)
+        fieldValueMap.add(testHashField2, testHashFieldValue2)
+        fieldValueMap.add(testHashField3, testHashFieldValue3)
+        fieldValueMap.add(testHashField4, testHashFieldValue4)
+        fieldValueMap.add(testHashField5, testHashFieldValue5)
 
         let fieldSet = HashSet<String>()
-        fieldSet.put(testHashField1)
-        fieldSet.put(testHashField2)
-        fieldSet.put(testHashField3)
-        fieldSet.put(testHashField4)
-        fieldSet.put(testHashField5)
+        fieldSet.add(testHashField1)
+        fieldSet.add(testHashField2)
+        fieldSet.add(testHashField3)
+        fieldSet.add(testHashField4)
+        fieldSet.add(testHashField5)
         try {
             client.del(testHashKey1)
 
@@ -859,11 +859,11 @@ public class HashCommandsTest {
         let testHashFieldValue5 = "testHashFieldValue5"
 
         let fieldValueMap = HashMap<String, String>()
-        fieldValueMap.put(testHashField1, testHashFieldValue1)
-        fieldValueMap.put(testHashField2, testHashFieldValue2)
-        fieldValueMap.put(testHashField3, testHashFieldValue3)
-        fieldValueMap.put(testHashField4, testHashFieldValue4)
-        fieldValueMap.put(testHashField5, testHashFieldValue5)
+        fieldValueMap.add(testHashField1, testHashFieldValue1)
+        fieldValueMap.add(testHashField2, testHashFieldValue2)
+        fieldValueMap.add(testHashField3, testHashFieldValue3)
+        fieldValueMap.add(testHashField4, testHashFieldValue4)
+        fieldValueMap.add(testHashField5, testHashFieldValue5)
         try {
             client.del(testHashKey1)
 
@@ -939,11 +939,11 @@ public class HashCommandsTest {
         let testHashFieldValue5 = "testHashFieldValue5"
 
         let fieldValueMap = HashMap<String, String>()
-        fieldValueMap.put(testHashField1, testHashFieldValue1)
-        fieldValueMap.put(testHashField2, testHashFieldValue2)
-        fieldValueMap.put(testHashField3, testHashFieldValue3)
-        fieldValueMap.put(testHashField4, testHashFieldValue4)
-        fieldValueMap.put(testHashField5, testHashFieldValue5)
+        fieldValueMap.add(testHashField1, testHashFieldValue1)
+        fieldValueMap.add(testHashField2, testHashFieldValue2)
+        fieldValueMap.add(testHashField3, testHashFieldValue3)
+        fieldValueMap.add(testHashField4, testHashFieldValue4)
+        fieldValueMap.add(testHashField5, testHashFieldValue5)
         try {
             client.del(testScanHashKey1)
 
@@ -1011,16 +1011,16 @@ public class HashCommandsTest {
         let fieldValue2 = "fieldValue2"
 
         let allFieldValueMap = HashMap<String, String>()
-        allFieldValueMap.put(key1, value1)
-        allFieldValueMap.put(key2, value2)
-        allFieldValueMap.put(key3, value3)
-        allFieldValueMap.put(field1, fieldValue1)
-        allFieldValueMap.put(field2, fieldValue2)
+        allFieldValueMap.add(key1, value1)
+        allFieldValueMap.add(key2, value2)
+        allFieldValueMap.add(key3, value3)
+        allFieldValueMap.add(field1, fieldValue1)
+        allFieldValueMap.add(field2, fieldValue2)
 
         let keyMatchMap = HashMap<String, String>()
-        keyMatchMap.put(key1, value1)
-        keyMatchMap.put(key2, value2)
-        keyMatchMap.put(key3, value3)
+        keyMatchMap.add(key1, value1)
+        keyMatchMap.add(key2, value2)
+        keyMatchMap.add(key3, value3)
 
         try {
             client.del(testScanHashKey1)
@@ -1103,9 +1103,9 @@ public class HashCommandsTest {
         let notExistFiled1 = "notExistFiled1"
 
         let fieldValueMap = HashMap<String, String>()
-        fieldValueMap.put(testHashField1, testHashFieldValue1)
-        fieldValueMap.put(testHashField2, testHashFieldValue2)
-        fieldValueMap.put(testHashField3, testHashFieldValue3)
+        fieldValueMap.add(testHashField1, testHashFieldValue1)
+        fieldValueMap.add(testHashField2, testHashFieldValue2)
+        fieldValueMap.add(testHashField3, testHashFieldValue3)
         try {
             client.del(testHashKey1)
             client.del(testNotExistHashKey1)

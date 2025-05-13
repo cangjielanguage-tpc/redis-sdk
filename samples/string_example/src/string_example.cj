@@ -23,8 +23,6 @@
 
 package string_example
 
-import std.time.Duration
-import std.time.DurationExtension
 import redis_sdk.client.api.*
 import redis_sdk.client.commands.*
 import redis_sdk.client.*

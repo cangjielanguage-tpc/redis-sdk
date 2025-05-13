@@ -48,7 +48,7 @@ public class CachedLogEntriesOutputStream <: OutputStream {
         delegate.write(buffer)
         let message = String.fromUtf8(buffer)
         synchronized(mutex) {
-            logEntries.append(message)
+            logEntries.add(message)
         }
     }
 

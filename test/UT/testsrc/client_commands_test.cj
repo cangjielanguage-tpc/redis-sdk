@@ -236,7 +236,7 @@ public class ClientCommandsTest {
                 let client2 = TestUtils.buildRedisClient()
                 // 使用较小的暂停时间，避免sentinel主从切换
                 sleep(Duration.millisecond * 300)
-                otherClients.append(client2)
+                otherClients.add(client2)
                 client2.clientUnpause()
             }
 
@@ -275,7 +275,7 @@ public class ClientCommandsTest {
                 let client2 = TestUtils.buildRedisClient()
                 // 使用较小的暂停时间，避免sentinel主从切换
                 sleep(Duration.millisecond * 300)
-                otherClients.append(client2)
+                otherClients.add(client2)
                 client2.clientUnblock(clientId)
             }
 
@@ -328,7 +328,7 @@ public class ClientCommandsTest {
                 let client2 = TestUtils.buildRedisClient()
                 // 使用较小的暂停时间，避免sentinel主从切换
                 sleep(Duration.millisecond * 300)
-                otherClients.append(client2)
+                otherClients.add(client2)
                 client2.clientUnblock(clientId, UnblockType.TIMEOUT)
             }
 
@@ -381,7 +381,7 @@ public class ClientCommandsTest {
                 let client2 = TestUtils.buildRedisClient()
                 // 使用较小的暂停时间，避免sentinel主从切换
                 sleep(Duration.millisecond * 300)
-                otherClients.append(client2)
+                otherClients.add(client2)
                 client2.clientUnblock(clientId, UnblockType.ERROR)
             }
 

@@ -99,8 +99,8 @@ public class SortedSetCommandsTest {
             @Assert(1.0,res1)
 
             let scoreMembers = HashMap<String, Float64>()
-            scoreMembers.put("a", 2.0)
-            scoreMembers.put("b", 1.0)
+            scoreMembers.add("a", 2.0)
+            scoreMembers.add("b", 1.0)
 
             println("ZADD ${key1} CH 2 a 1 b")
             res = client.zadd(key1, scoreMembers, ZAddParams().ch())
@@ -1521,9 +1521,9 @@ public class SortedSetCommandsTest {
             @Assert(0,res2.size)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 10.0)
-            map.put("c", 0.1)
+            map.add("a", 1.0)
+            map.add("b", 10.0)
+            map.add("c", 0.1)
 
             println("ZADD ${key1} a 1 b 10 c 0.1")
             var res3 = client.zadd(key1, map)
@@ -1541,7 +1541,7 @@ public class SortedSetCommandsTest {
             println("ZRANDMEMBER ${key1} 2")
             res1 = client.zrandmember(key1, 2)
             println(res1)
-            @Assert(map.containsAll(res1))
+            @Assert(map.contains(all: res1))
 
             println("ZRANDMEMBER ${key1} 2 WITHSCORES")
             res2 = client.zrandmemberWithScores(key1, 2)
@@ -1568,10 +1568,10 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("aa", 1.0)
-            map.put("c", 1.0)
-            map.put("bb", 1.0)
-            map.put("d", 1.0)
+            map.add("aa", 1.0)
+            map.add("c", 1.0)
+            map.add("bb", 1.0)
+            map.add("d", 1.0)
 
             println("ZADD ${key1} aa 1 c 1 bb 1 d 1")
             var res = client.zadd(key1, map)
@@ -1604,10 +1604,10 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 10.0)
-            map.put("c", 0.1)
-            map.put("a", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 10.0)
+            map.add("c", 0.1)
+            map.add("a", 2.0)
 
             println("ZADD ${key1} a 1 b 10 c 0.1 a 2")
             var res = client.zadd(key1, map)
@@ -1650,10 +1650,10 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 10.0)
-            map.put("c", 0.1)
-            map.put("a", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 10.0)
+            map.add("c", 0.1)
+            map.add("a", 2.0)
 
             println("ZADD ${key1} a 1 b 10 c 0.1 a 2")
             var res = client.zadd(key1, map)
@@ -1725,9 +1725,9 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key2)
 
             let map = HashMap<String, Float64>()
-            map.put("aa", 1.0)
-            map.put("c", 2.0)
-            map.put("bb", 3.0)
+            map.add("aa", 1.0)
+            map.add("c", 2.0)
+            map.add("bb", 3.0)
 
             println("ZADD ${key1} aa 1 c 2 bb 3")
             var res = client.zadd(key1, map)
@@ -1761,8 +1761,8 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 2.0)
 
             println("ZADD ${key1} 1 a 2 b")
             var res = client.zadd(key1, map)
@@ -1800,8 +1800,8 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 2.0)
 
             println("ZADD ${key1} 1 a 2 b")
             var res = client.zadd(key1, map)
@@ -1855,8 +1855,8 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 2.0)
 
             println("ZADD ${key1} 1 a 2 b")
             var res = client.zadd(key1, map)
@@ -1894,10 +1894,10 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 1.0)
-            map.put("c", 1.0)
-            map.put("aa", 1.0)
+            map.add("a", 1.0)
+            map.add("b", 1.0)
+            map.add("c", 1.0)
+            map.add("aa", 1.0)
 
             println("ZADD ${key1} 1 a 1 b 1 c 1 aa")
             var res = client.zadd(key1, map)
@@ -1930,10 +1930,10 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 10.0)
-            map.put("c", 0.1)
-            map.put("a", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 10.0)
+            map.add("c", 0.1)
+            map.add("a", 2.0)
 
             println("ZADD ${key1} 1 a 10 b 0.1 c 2 aa")
             var res = client.zadd(key1, map)
@@ -1966,10 +1966,10 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 10.0)
-            map.put("c", 0.1)
-            map.put("a", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 10.0)
+            map.add("c", 0.1)
+            map.add("a", 2.0)
 
             println("ZADD ${key1} 1 a 10 b 0.1 c 2 aa")
             var res = client.zadd(key1, map)
@@ -2002,10 +2002,10 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 10.0)
-            map.put("c", 0.1)
-            map.put("a", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 10.0)
+            map.add("c", 0.1)
+            map.add("a", 2.0)
 
             println("ZADD ${key1} 1 a 10 b 0.1 c 2 aa")
             var res = client.zadd(key1, map)
@@ -2033,10 +2033,10 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 10.0)
-            map.put("c", 0.1)
-            map.put("a", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 10.0)
+            map.add("c", 0.1)
+            map.add("a", 2.0)
 
             println("ZADD ${key1} 1 a 10 b 0.1 c 2 aa")
             var res = client.zadd(key1, map)
@@ -2069,10 +2069,10 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 10.0)
-            map.put("c", 0.1)
-            map.put("a", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 10.0)
+            map.add("c", 0.1)
+            map.add("a", 2.0)
 
             println("ZADD ${key1} 1 a 10 b 0.1 c 2 aa")
             var res = client.zadd(key1, map)
@@ -2126,10 +2126,10 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("aa", 1.0)
-            map.put("c", 1.0)
-            map.put("bb", 1.0)
-            map.put("d", 1.0)
+            map.add("aa", 1.0)
+            map.add("c", 1.0)
+            map.add("bb", 1.0)
+            map.add("d", 1.0)
 
             println("ZADD ${key1} 1 aa 1 c 1 bb 1 dd")
             var res = client.zadd(key1, map)
@@ -2162,11 +2162,11 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("1", 1.0)
-            map.put("b", 2.0)
-            map.put("c", 3.0)
-            map.put("d", 4.0)
-            map.put("e", 5.0)
+            map.add("1", 1.0)
+            map.add("b", 2.0)
+            map.add("c", 3.0)
+            map.add("d", 4.0)
+            map.add("e", 5.0)
 
             println("ZADD ${key1} 1 a 2 b 3 c 4 d 5 e")
             var res = client.zadd(key1, map)
@@ -2219,11 +2219,11 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("1", 1.0)
-            map.put("b", 2.0)
-            map.put("c", 3.0)
-            map.put("d", 4.0)
-            map.put("e", 5.0)
+            map.add("1", 1.0)
+            map.add("b", 2.0)
+            map.add("c", 3.0)
+            map.add("d", 4.0)
+            map.add("e", 5.0)
 
             println("ZADD ${key1} 1 a 2 b 3 c 4 d 5 e")
             var res = client.zadd(key1, map)
@@ -2294,8 +2294,8 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 2.0)
 
             println("ZADD ${key1} 1 a 2 b")
             var res = client.zadd(key1, map)
@@ -2332,8 +2332,8 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("1", 1.0)
-            map.put("b", 2.0)
+            map.add("1", 1.0)
+            map.add("b", 2.0)
 
             println("ZREVRANK ${key1} a WITHSCORE")
             var res1 = client.zrevrankWithScore(key1, "a")
@@ -2383,9 +2383,9 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 2.0)
-            map.put("aa", 3.0)
+            map.add("a", 1.0)
+            map.add("b", 2.0)
+            map.add("aa", 3.0)
 
             println("ZADD ${key1} 1 a 2 b")
             var res = client.zadd(key1, map)
@@ -2418,9 +2418,9 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 2.0)
-            map.put("aa", 3.0)
+            map.add("a", 1.0)
+            map.add("b", 2.0)
+            map.add("aa", 3.0)
 
             println("ZADD ${key1} 1 a 2 b")
             var res = client.zadd(key1, map)
@@ -2453,9 +2453,9 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key1)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 2.0)
-            map.put("aa", 3.0)
+            map.add("a", 1.0)
+            map.add("b", 2.0)
+            map.add("aa", 3.0)
 
             println("ZADD ${key1} 1 a 2 b")
             var res = client.zadd(key1, map)
@@ -2490,15 +2490,15 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key2)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 2.0)
 
             println("ZADD ${key1} 1 a 2 b")
             var res = client.zadd(key1, map)
             println(res)
 
-            map.put("a", 2.0)
-            map.put("b", 2.0)
+            map.add("a", 2.0)
+            map.add("b", 2.0)
             println("ZADD ${key2} 2 a 2 b")
             res = client.zadd(key2, map)
             println(res)
@@ -2549,15 +2549,15 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key3)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 2.0)
 
             println("ZADD ${key1} 1 a 2 b")
             var res = client.zadd(key1, map)
             println(res)
 
-            map.put("a", 2.0)
-            map.put("b", 2.0)
+            map.add("a", 2.0)
+            map.add("b", 2.0)
             println("ZADD ${key2} 2 a 2 b")
             res = client.zadd(key2, map)
             println(res)
@@ -2605,15 +2605,15 @@ public class SortedSetCommandsTest {
             TestUtils.deleteKey(client, key3)
 
             let map = HashMap<String, Float64>()
-            map.put("a", 1.0)
-            map.put("b", 2.0)
+            map.add("a", 1.0)
+            map.add("b", 2.0)
 
             println("ZADD ${key1} 1 a 2 b")
             var res = client.zadd(key1, map)
             println(res)
 
-            map.put("a", 2.0)
-            map.put("b", 2.0)
+            map.add("a", 2.0)
+            map.add("b", 2.0)
             println("ZADD ${key2} 2 a 2 b")
             res = client.zadd(key2, map)
             println(res)

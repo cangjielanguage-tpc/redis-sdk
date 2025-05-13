@@ -29,9 +29,9 @@ internal import std.fs.*
 internal import std.collection.*
 internal import std.convert.*
 internal import std.sync.ReentrantMutex
-internal import std.time.{Duration, DurationExtension}
 internal import std.fs.Path
-internal import std.fs.OpenOption
+internal import std.fs.OpenMode
+internal import std.env.getWorkingDirectory
 internal import redis_sdk.client.api.RedisException
 internal import redis_sdk.client.api.ProtocolVersion
 internal import redis_sdk.client.api.HostAndPort
@@ -223,11 +223,11 @@ public class TestUtils {
     }
 
     private static func getConfigJsonValue(path: Path): JsonObject {
-        let file = File(path, OpenOption.Open(true, false))
+        let file = File(path, OpenMode.Read)
         let size = file.length
 
         try {
-            let buffer = Array<Byte>(size, item: 0)
+            let buffer = Array<Byte>(size, repeat: 0)
 
             var readCount = 0
             var totalReadCount = 0
@@ -262,7 +262,7 @@ public class TestUtils {
     }
 
     private static func buildRedisClientConfig(): RedisClientConfigBase {
-        let path = findEnvironmentConfigFile(Directory("."))
+        let path = findEnvironmentConfigFile(getWorkingDirectory())
         let jsonObj = getConfigJsonValue(path)
         let redisClientConfig = createRedisClientConfig(jsonObj)
 
@@ -441,22 +441,22 @@ public class TestUtils {
         return clusterClientConfig
     }
 
-    private static func findEnvironmentConfigFile(currentDir: Directory): Path {
-        let path = currentDir.info.path
+    private static func findEnvironmentConfigFile(currentDirPath: Path): Path {
+        let path = currentDirPath
         let environmentPath = path.join("environment.json")
         try {
-            if (File.exists(environmentPath)) {
+            if (exists(environmentPath)) {
                 return environmentPath
             }
         } catch (ex: FSException) {
             ex.printStackTrace()
         }
 
-        var checkDirInfo = currentDir.info
+        var checkDirInfo = FileInfo(path)
         while (let Some(parentInfo) <- checkDirInfo.parentDirectory) {
             let environmentPath = parentInfo.path.join("environment.json")
             try {
-                if (File.exists(environmentPath)) {
+                if (exists(environmentPath)) {
                     return environmentPath
                 }
             } catch (ex: FSException) {
@@ -507,7 +507,7 @@ public class TestUtils {
         let result = ArrayList<String>()
         for (item in srcArray) {
             if (let Some(item) <- item) {
-                result.append(item)
+                result.add(item)
             } else {
                 throw Exception("None Value")
             }

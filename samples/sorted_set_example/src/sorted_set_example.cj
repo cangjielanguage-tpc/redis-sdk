@@ -23,8 +23,6 @@
 
 package sorted_set_example
 
-import std.time.Duration
-import std.time.DurationExtension
 import std.collection.HashMap
 import redis_sdk.client.api.*
 import redis_sdk.client.*
@@ -44,8 +42,8 @@ main() {
     println(count)
 
     let map = HashMap<String, Float64>()
-    map.put(value2, 2.0)
-    map.put(value3, 53.64)
+    map.add(value2, 2.0)
+    map.add(value3, 53.64)
 
     println("ZADD ${key1} 2.0 ${value2} 53.64 ${value3}")
     count = redisClient.zadd(key1, map)

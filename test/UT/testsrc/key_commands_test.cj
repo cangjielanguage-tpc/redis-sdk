@@ -1531,8 +1531,8 @@ public class KeyCommandsTest {
         let testDelHashFiled2 = "testDelHashFiled2"
         let testDelHashFiledValue2 = "testDelHashFiledValue2"
         let hash = HashMap<String, String>()
-        hash.put(testDelHashFiled1, testDelHashFiledValue1)
-        hash.put(testDelHashFiled2, testDelHashFiledValue2)
+        hash.add(testDelHashFiled1, testDelHashFiledValue1)
+        hash.add(testDelHashFiled2, testDelHashFiledValue2)
         let testDelNotExistKey = "{testDel}NotExistKey"
         try {
             println("SET ${testDelStringKey1} ${testDelStringValue1}")
@@ -1629,8 +1629,8 @@ public class KeyCommandsTest {
         let testUnlinkHashFiled2 = "testUnlinkHashFiled2"
         let testUnlinkHashFiledValue2 = "testUnlinkHashFiledValue2"
         let hash = HashMap<String, String>()
-        hash.put(testUnlinkHashFiled1, testUnlinkHashFiledValue1)
-        hash.put(testUnlinkHashFiled2, testUnlinkHashFiledValue2)
+        hash.add(testUnlinkHashFiled1, testUnlinkHashFiledValue1)
+        hash.add(testUnlinkHashFiled2, testUnlinkHashFiledValue2)
         let testUnlinkNotExistKey = "{testUnlink}NotExistKey"
         try {
             TestUtils.deleteKey(client, testUnlinkNotExistKey)
@@ -1893,8 +1893,8 @@ public class KeyCommandsTest {
         let testScanHashKeyFiled2 = "testScanHashKeyFiled2"
         let testScanHashKeyFiledValue2 = "testScanHashKeyFiledValue2"
         let hash = HashMap<String, String>()
-        hash.put(testScanHashKeyFiled1, testScanHashKeyFiledValue1)
-        hash.put(testScanHashKeyFiled2, testScanHashKeyFiledValue2)
+        hash.add(testScanHashKeyFiled1, testScanHashKeyFiledValue1)
+        hash.add(testScanHashKeyFiled2, testScanHashKeyFiledValue2)
         try {
             println(
                 "MSET ${testScanStringKey1} ${testScanStringValue1} ${testScanStringKey2} ${testScanStringValue2} ${testScanStringKey3} ${testScanStringValue3} ${testScanStringKey4} ${testScanStringValue4}"
@@ -1971,8 +1971,8 @@ public class KeyCommandsTest {
         let testRandomHashKeyFiled2 = "testRandomHashKeyFiled2"
         let testRandomHashKeyFiledValue2 = "testRandomHashKeyFiledValue2"
         let hash = HashMap<String, String>()
-        hash.put(testRandomHashKeyFiled1, testRandomHashKeyFiledValue1)
-        hash.put(testRandomHashKeyFiled2, testRandomHashKeyFiledValue2)
+        hash.add(testRandomHashKeyFiled1, testRandomHashKeyFiledValue1)
+        hash.add(testRandomHashKeyFiled2, testRandomHashKeyFiledValue2)
         try {
             println("FLUSHDB")
             var status = client.flushDB()

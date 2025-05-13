@@ -24,9 +24,6 @@
 package shard_subscriber_example
 
 import std.collection.LinkedList
-import std.time.Duration
-import std.time.DurationExtension
-import std.sync.sleep
 import hyperion.buffer.ByteBuffer
 import hyperion.logadapter.*
 import hyperion.transport.LengthBasedFrameCodec

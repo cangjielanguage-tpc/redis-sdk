@@ -289,7 +289,8 @@ public class FunctionCommandsTest {
         try {
             client.functionFlush()
             client.functionLoad(functionCode)
-            var args = ArrayList<String>("hello")
+            var args = ArrayList<String>()
+            args.add("hello")
             var result = client.fcall("myfunc", ArrayList<String>(), args).getOrThrow()
             if (let Some(result) <- (result as ArrayList<?Any>)) {
                 if (let Some(v) <- (result[0].getOrThrow() as String)) {

@@ -119,8 +119,8 @@ public class SetCommandsTest {
             println(res)
 
             let expected: HashSet<String> = HashSet<String>()
-            expected.put("x")
-            expected.put("b")
+            expected.add("x")
+            expected.add("b")
 
             println("SDIFF ${key1} ${key2} ${key3}")
             var res1 = client.sdiff(key1, key2, key3)
@@ -164,8 +164,8 @@ public class SetCommandsTest {
             println(res)
 
             let expected: HashSet<String> = HashSet<String>()
-            expected.put("x")
-            expected.put("b")
+            expected.add("x")
+            expected.add("b")
 
             println("SDIFFSTORE ${key4} ${key1} ${key2} ${key3}")
             res = client.sdiffstore(key4, key1, key2, key3)
@@ -206,7 +206,7 @@ public class SetCommandsTest {
             println(res)
 
             let expected: HashSet<String> = HashSet<String>()
-            expected.put("b")
+            expected.add("b")
             println("SINTER ${key1} ${key2}")
             var res1 = client.sinter(key1, key2)
             println(res1)
@@ -279,7 +279,7 @@ public class SetCommandsTest {
             println(res)
 
             let expected: HashSet<String> = HashSet<String>()
-            expected.put("b")
+            expected.add("b")
 
             println("SINTERSTORE ${key3} ${key1} ${key2}")
             res = client.sinterstore(key3, key1, key2)
@@ -344,8 +344,8 @@ public class SetCommandsTest {
             println(res)
 
             let expected: HashSet<String> = HashSet<String>()
-            expected.put("a")
-            expected.put("b")
+            expected.add("a")
+            expected.add("b")
             println("SMEMBERS ${key1}")
             var res1 = client.smembers(key1)
             println(res1)
@@ -408,11 +408,11 @@ public class SetCommandsTest {
             @Assert(res1)
 
             let expectedSrc: HashSet<String> = HashSet<String>()
-            expectedSrc.put("b")
+            expectedSrc.add("b")
 
             let expectedDst: HashSet<String> = HashSet<String>()
-            expectedDst.put("a")
-            expectedDst.put("c")
+            expectedDst.add("a")
+            expectedDst.add("c")
 
             println("SMEMBERS ${key1}")
             var res2 = client.smembers(key1)
@@ -498,16 +498,16 @@ public class SetCommandsTest {
             println(res)
 
             let expected: HashSet<String> = HashSet<String>()
-            expected.put("a")
-            expected.put("b")
-            expected.put("c")
+            expected.add("a")
+            expected.add("b")
+            expected.add("c")
 
             println("SPOP ${key1} 2")
             var result = client.spop(key1, 2)
             println(result)
             @Assert(2,result.size)
             @Assert(result.subsetOf(expected))
-            expected.removeAll(result)
+            expected.remove(all: result)
 
             println("SPOP ${key1} 2")
             result = client.spop(key1, 2)
@@ -595,7 +595,7 @@ public class SetCommandsTest {
             @Assert(1,res)
 
             let expected = HashSet<String>();
-            expected.put("b")
+            expected.add("b")
 
             println("SMEMBERS ${key1}")
             var res1 = client.smembers(key1)
@@ -633,9 +633,9 @@ public class SetCommandsTest {
             println(res)
 
             let expected = HashSet<String>();
-            expected.put("a")
-            expected.put("b")
-            expected.put("c")
+            expected.add("a")
+            expected.add("b")
+            expected.add("c")
 
             println("SUNION ${key1} ${key2}")
             var res1 = client.sunion(key1, key2)
@@ -672,9 +672,9 @@ public class SetCommandsTest {
             println(res)
 
             let expected = HashSet<String>();
-            expected.put("a")
-            expected.put("b")
-            expected.put("c")
+            expected.add("a")
+            expected.add("b")
+            expected.add("c")
 
             println("SUNIONSTORE ${key3} ${key1} ${key2}")
             res = client.sunionstore(key3, key1, key2)

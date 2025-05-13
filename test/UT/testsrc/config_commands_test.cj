@@ -155,8 +155,8 @@ public class ConfigCommandsTest {
 
             println("CONFIG SET [(slowlog-max-len, 256), (loglevel, verbose)]")
             let map = HashMap<String, String>()
-            map.put("slowlog-max-len", "256")
-            map.put("loglevel", "verbose")
+            map.add("slowlog-max-len", "256")
+            map.add("loglevel", "verbose")
             var result = client.configSet(map)
             println(result)
             @Assert(true)

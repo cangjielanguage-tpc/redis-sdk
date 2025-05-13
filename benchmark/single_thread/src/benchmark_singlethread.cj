@@ -28,13 +28,11 @@ import redis_sdk.client.api.*
 import redis_sdk.client.*
 import std.argopt.ArgOpt
 import std.convert.Parsable
-import std.os.getArgs
+import std.process.Process
 import std.runtime.GC
 import std.sync.AtomicInt64
 import std.sync.AtomicBool
 import std.sync.SyncCounter
-import std.sync.sleep
-import std.time.Duration
 import std.time.DateTime
 
 let DEFAULT_HOST = "127.0.0.1"
@@ -46,13 +44,13 @@ let HOST_ARG = "--host"
 let PORT_ARG = "--port"
 let PASSSWORD_ARG = "--password"
 let TOTAL_REQUEST_COUNT = "--totalRequestCount"
-let LONG_ARG_LIST: Array<String> = Array<String>(["host=", "port=", "password=", "totalRequestCount="])
+let LONG_ARG_LIST: Array<String> = ["host=", "port=", "password=", "totalRequestCount="]
 main(): Unit {
     // LoggerFactory.setLevel(LogLevel.TRACE)
     println(
         "Usage: single_thread/build/release/bin/main --host=127.0.0.1 --port=8090 --password=mypassword --totalRequestCount=10000000"
     )
-    let args = getArgs()
+    let args = Process.current.arguments
     if (args.size > 0) {
         println("Command line args: ${args}")
     }

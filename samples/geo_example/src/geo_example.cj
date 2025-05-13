@@ -24,8 +24,6 @@
 package geo_example
 
 import std.collection.HashMap
-import std.time.Duration
-import std.time.DurationExtension
 import redis_sdk.client.api.*
 import redis_sdk.client.commands.*
 import redis_sdk.client.*
@@ -40,8 +38,8 @@ main() {
     let value2 = "nanjing"
 
     let map = HashMap<String, GeoCoordinate>()
-    map.put(value1, GeoCoordinate(116.07, 24.13))
-    map.put(value2, GeoCoordinate(118.46, 32.02))
+    map.add(value1, GeoCoordinate(116.07, 24.13))
+    map.add(value2, GeoCoordinate(118.46, 32.02))
 
     println("GEOADD ${key1} 116.07 24.13 ${value1} 118.46 32.02 ${value2} ")
     var count = redisClient.geoadd(key1, map)

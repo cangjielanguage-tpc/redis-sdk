@@ -47,7 +47,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var res = client.xadd(STREAM_NAME, map)
@@ -58,7 +58,7 @@ public class StreamCommandsTest {
             println(res1)
 
             let streamQeury1 = HashMap<String, StreamEntryID>()
-            streamQeury1.put(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
+            streamQeury1.add(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
 
             println(
                 "XREADGROUP GROUP ${G1} ${MY_CONSUMER} COUNT 1 BLOCK 1 STREAMS ${STREAM_NAME} ${StreamEntryID.UNRECEIVED_ENTRY}"
@@ -126,7 +126,7 @@ public class StreamCommandsTest {
             }
 
             let map1 = HashMap<String, String>()
-            map1.put(F1, V1)
+            map1.add(F1, V1)
 
             println("XADD ${S1} ${F1} ${V1}")
             var id1 = client.xadd(S1, map1)
@@ -137,8 +137,8 @@ public class StreamCommandsTest {
             }
 
             let map2 = HashMap<String, String>()
-            map1.put(F1, V1)
-            map2.put(F2, V2)
+            map1.add(F1, V1)
+            map2.add(F2, V2)
 
             println("XADD ${S1} ${F1} ${V1} ${F2} ${V2}")
             var id2 = client.xadd(S1, map2)
@@ -147,8 +147,8 @@ public class StreamCommandsTest {
             @Assert(id2.getOrThrow() > id1.getOrThrow())
 
             let map3 = HashMap<String, String>()
-            map3.put(F2, V2)
-            map3.put(F3, V3)
+            map3.add(F2, V2)
+            map3.add(F3, V3)
 
             println("XADD ${S2} ${F2} ${V2} ${F3} ${V3}")
             var id3 = client.xadd(S2, map3)
@@ -162,8 +162,8 @@ public class StreamCommandsTest {
             @Assert(id4.getOrThrow()>id3.getOrThrow())
 
             let map5 = HashMap<String, String>()
-            map5.put(F4, V4)
-            map5.put(F5, V5)
+            map5.add(F4, V4)
+            map5.add(F5, V5)
             println("XADD ${S2} ${F4} ${V4} ${F5} ${V5}")
             var id5 = client.xadd(S2, map5)
             println(id5)
@@ -228,7 +228,7 @@ public class StreamCommandsTest {
             }
 
             let map1 = HashMap<String, String>()
-            map1.put(F1, V1)
+            map1.add(F1, V1)
 
             println("XADD ${S1} * ${F1} ${V1}")
             var id1 = client.xadd(S1, map1)
@@ -239,8 +239,8 @@ public class StreamCommandsTest {
             }
 
             let map2 = HashMap<String, String>()
-            map1.put(F1, V1)
-            map2.put(F2, V2)
+            map1.add(F1, V1)
+            map2.add(F2, V2)
 
             println("XADD ${S1} * ${F1} ${V1} ${F2} ${V2}")
             var id2 = client.xadd(S1, XAddParams(), map2)
@@ -249,8 +249,8 @@ public class StreamCommandsTest {
             @Assert(id2.getOrThrow() > id1.getOrThrow())
 
             let map3 = HashMap<String, String>()
-            map3.put(F2, V2)
-            map3.put(F3, V3)
+            map3.add(F2, V2)
+            map3.add(F3, V3)
 
             println("XADD ${S2} * ${F2} ${V2} ${F3} ${V3}")
             var id3 = client.xadd(S2, XAddParams(), map3)
@@ -264,8 +264,8 @@ public class StreamCommandsTest {
             @Assert(id4.getOrThrow()>id3.getOrThrow())
 
             let map5 = HashMap<String, String>()
-            map5.put(F4, V4)
-            map5.put(F5, V5)
+            map5.add(F4, V4)
+            map5.add(F5, V5)
             println("XADD ${S2} ${F4} ${V4} ${F5} ${V5}")
             var id5 = client.xadd(S2, XAddParams(), map5)
             println(id5)
@@ -344,7 +344,7 @@ public class StreamCommandsTest {
         try {
             client.del(S1)
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${S1} 0-1 ${F1} ${V1}")
             var id = client.xadd(S1, XAddParams().id(0, 1), map)
@@ -422,13 +422,13 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map1 = HashMap<String, String>()
-            map1.put(F1, V1)
+            map1.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id1 = client.xadd(STREAM_NAME, map1)
             println(id1)
 
-            map1.put(F1, V2)
+            map1.add(F1, V2)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V2}")
             var id2 = client.xadd(STREAM_NAME, map1)
@@ -453,7 +453,7 @@ public class StreamCommandsTest {
             println(res)
 
             let streamQeury11 = HashMap<String, StreamEntryID>()
-            streamQeury11.put(STREAM_NAME, StreamEntryID("0-0"))
+            streamQeury11.add(STREAM_NAME, StreamEntryID("0-0"))
 
             println("XREADGROUP GROUP ${G1} ${MY_CONSUMER} COUNT 1 STREAMS ${STREAM_NAME} 0-0")
             var res1 = client.xreadGroup(G1, MY_CONSUMER, XReadGroupParams().count(1), streamQeury11)
@@ -608,7 +608,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * STREAMS ${F1} ${V1}")
             var id1 = client.xadd(STREAM_NAME, map)
@@ -619,7 +619,7 @@ public class StreamCommandsTest {
             println(res)
 
             let streamQeury1 = HashMap<String, StreamEntryID>()
-            streamQeury1.put(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
+            streamQeury1.add(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
 
             println(
                 "XREADGROUP GROUP ${G1} ${MY_CONSUMER} COUNT 1 STREAMS ${STREAM_NAME} ${StreamEntryID.UNRECEIVED_ENTRY}"
@@ -680,7 +680,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id = client.xadd(STREAM_NAME, map)
@@ -692,7 +692,7 @@ public class StreamCommandsTest {
             @Assert("OK",res)
 
             let map1 = HashMap<String, StreamEntryID>()
-            map1.put(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
+            map1.add(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
 
             println(
                 "XREADGROUP GROUP ${G1} ${MY_CONSUMER} COUNT 1 BLOCK 1 STREAMS ${STREAM_NAME} ${StreamEntryID.UNRECEIVED_ENTRY}"
@@ -755,7 +755,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id = client.xadd(STREAM_NAME, map)
@@ -767,7 +767,7 @@ public class StreamCommandsTest {
             @Assert("OK",res)
 
             let map1 = HashMap<String, StreamEntryID>()
-            map1.put(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
+            map1.add(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
 
             println(
                 "XREADGROUP GROUP ${G1} ${MY_CONSUMER} COUNT 1 BLOCK 1 STREAMS ${STREAM_NAME} ${StreamEntryID.UNRECEIVED_ENTRY}"
@@ -829,7 +829,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id = client.xadd(STREAM_NAME, map)
@@ -841,7 +841,7 @@ public class StreamCommandsTest {
             @Assert("OK",res)
 
             let map1 = HashMap<String, StreamEntryID>()
-            map1.put(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
+            map1.add(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
 
             println(
                 "XREADGROUP GROUP ${G1} ${MY_CONSUMER} COUNT 1 BLOCK 1 STREAMS ${STREAM_NAME} ${StreamEntryID.UNRECEIVED_ENTRY}"
@@ -903,7 +903,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id = client.xadd(STREAM_NAME, map)
@@ -915,7 +915,7 @@ public class StreamCommandsTest {
             @Assert("OK",res)
 
             let map1 = HashMap<String, StreamEntryID>()
-            map1.put(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
+            map1.add(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
 
             println(
                 "XREADGROUP GROUP ${G1} ${MY_CONSUMER} COUNT 1 BLOCK 1 STREAMS ${STREAM_NAME} ${StreamEntryID.UNRECEIVED_ENTRY}"
@@ -975,7 +975,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id = client.xadd(STREAM_NAME, map)
@@ -1035,7 +1035,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id = client.xadd(STREAM_NAME, map)
@@ -1103,7 +1103,7 @@ public class StreamCommandsTest {
             @Assert(0,len)
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id = client.xadd(STREAM_NAME, map)
@@ -1148,7 +1148,7 @@ public class StreamCommandsTest {
         try {
             client.del(STREAM_NAME)
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var m1 = client.xadd(STREAM_NAME, map)
@@ -1163,7 +1163,7 @@ public class StreamCommandsTest {
             println(res)
 
             let streamQeury = HashMap<String, StreamEntryID>()
-            streamQeury.put(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
+            streamQeury.add(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
 
             println("XREADGROUP GROUP ${G1} ${C1} COUNT 1 STREAMS ${STREAM_NAME} ${StreamEntryID.UNRECEIVED_ENTRY}")
             var res1 = client.xreadGroup(G1, C1, XReadGroupParams().count(1), streamQeury)
@@ -1224,7 +1224,7 @@ public class StreamCommandsTest {
         try {
             client.del(STREAM_NAME)
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id1 = client.xadd(STREAM_NAME, map)
@@ -1236,7 +1236,7 @@ public class StreamCommandsTest {
             @Assert("OK",res)
 
             let streamQeury = HashMap<String, StreamEntryID>()
-            streamQeury.put(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
+            streamQeury.add(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
 
             println(
                 "XREADGROUP GROUP ${G1} ${C1} COUNT 1 BLOCK 1 STREAMS ${STREAM_NAME} ${StreamEntryID.UNRECEIVED_ENTRY}")
@@ -1306,7 +1306,7 @@ public class StreamCommandsTest {
             @Assert(0,range.size)
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id1 = client.xadd(STREAM_NAME, map)
@@ -1382,7 +1382,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id1 = client.xadd(STREAM_NAME, map)
@@ -1428,7 +1428,7 @@ public class StreamCommandsTest {
             let fut = spawn {
                 let client = TestUtils.buildUnifiedRedisClient()
                 let map = HashMap<String, StreamEntryID>()
-                map.put(STREAM_NAME, StreamEntryID())
+                map.add(STREAM_NAME, StreamEntryID())
                 let startTime = DateTime.now()
 
                 println("XREAD BLOCK 0 STREAMS ${STREAM_NAME} 0-0")
@@ -1449,7 +1449,7 @@ public class StreamCommandsTest {
             }
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             syncCounter.waitUntilZero()
             sleep(1 * Duration.second)
@@ -1489,7 +1489,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME2)
 
             let map = HashMap<String, String>()
-            map.put(F1, V1)
+            map.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id1 = client.xadd(STREAM_NAME, map)
@@ -1500,7 +1500,7 @@ public class StreamCommandsTest {
             println(res)
 
             let streamQeury1 = HashMap<String, StreamEntryID>()
-            streamQeury1.put(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
+            streamQeury1.add(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
 
             println(
                 "XREADGROUP GROUP ${G1} ${C1} COUNT 1 NOACK STREAMS ${STREAM_NAME} ${StreamEntryID.UNRECEIVED_ENTRY}")
@@ -1547,8 +1547,8 @@ public class StreamCommandsTest {
             }
 
             let streamQuery23 = HashMap<String, StreamEntryID>()
-            streamQuery23.put(STREAM_NAME, StreamEntryID())
-            streamQuery23.put(STREAM_NAME2, StreamEntryID())
+            streamQuery23.add(STREAM_NAME, StreamEntryID())
+            streamQuery23.add(STREAM_NAME2, StreamEntryID())
 
             println("XREADGROUP GROUP ${G1} ${C1} COUNT 1 NOACK STREAMS ${STREAM_NAME} 0-0 ${STREAM_NAME2} 0-0 ")
             range = client.xreadGroup(G1, C1, XReadGroupParams().count(1).block(1).noack(), streamQuery23)
@@ -1617,10 +1617,10 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map1 = HashMap<String, String>()
-            map1.put(F1, V1)
+            map1.add(F1, V1)
 
             let map2 = HashMap<String, String>()
-            map2.put(F2, V2)
+            map2.add(F2, V2)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id1 = client.xadd(STREAM_NAME, map1)
@@ -1635,7 +1635,7 @@ public class StreamCommandsTest {
             println(res)
 
             let streamQeury1 = HashMap<String, StreamEntryID>()
-            streamQeury1.put(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
+            streamQeury1.add(STREAM_NAME, StreamEntryID.UNRECEIVED_ENTRY)
 
             println("XREADGROUP GROUP ${G1} ${C1} COUNT 1 STREAMS ${STREAM_NAME} ${StreamEntryID.UNRECEIVED_ENTRY}")
             var range = client.xreadGroup(G1, C1, XReadGroupParams().count(1), streamQeury1)
@@ -1657,14 +1657,14 @@ public class StreamCommandsTest {
             }
 
             let map3 = HashMap<String, String>()
-            map3.put(F3, V3)
+            map3.add(F3, V3)
 
             println("XADD ${STREAM_NAME} * ${F3} ${V3}")
             id2 = client.xadd(STREAM_NAME, map3)
             println(id2)
 
             let streamQueryPending = HashMap<String, StreamEntryID>()
-            streamQueryPending.put(STREAM_NAME, StreamEntryID())
+            streamQueryPending.add(STREAM_NAME, StreamEntryID())
 
             println("XREADGROUP GROUP ${G1} ${C1} COUNT 1 STREAMS ${STREAM_NAME} 0-0")
             range = client.xreadGroup(G1, C1, XReadGroupParams().count(1).noack(), streamQueryPending)
@@ -1716,7 +1716,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME2)
 
             let streamQeury1 = HashMap<String, StreamEntryID>()
-            streamQeury1.put(STREAM_NAME, StreamEntryID())
+            streamQeury1.add(STREAM_NAME, StreamEntryID())
 
             println("XREAD COUNT 1 ${STREAM_NAME} 0-0")
             var res = client.xread(XReadParams().count(1), streamQeury1)
@@ -1744,7 +1744,7 @@ public class StreamCommandsTest {
             }
 
             let map1 = HashMap<String, String>()
-            map1.put(F1, V1)
+            map1.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id1 = client.xadd(STREAM_NAME, map1)
@@ -1774,7 +1774,7 @@ public class StreamCommandsTest {
             }
 
             let streamQeury2 = HashMap<String, StreamEntryID>()
-            streamQeury2.put(STREAM_NAME, id1.getOrThrow())
+            streamQeury2.add(STREAM_NAME, id1.getOrThrow())
 
             println("XREAD  BLOCK 1 ${STREAM_NAME} ${id1}")
             streams1 = client.xread(XReadParams().block(1), streamQeury2)
@@ -1803,8 +1803,8 @@ public class StreamCommandsTest {
             }
 
             let streamQeury23 = HashMap<String, StreamEntryID>()
-            streamQeury23.put(STREAM_NAME, StreamEntryID())
-            streamQeury23.put(STREAM_NAME2, StreamEntryID())
+            streamQeury23.add(STREAM_NAME, StreamEntryID())
+            streamQeury23.add(STREAM_NAME2, StreamEntryID())
 
             println("XREAD COUNT 2 BLOCK 1 STREAMS ${STREAM_NAME} ${STREAM_NAME2} 0-0 0-0 ")
             streams1 = client.xread(XReadParams().count(2).block(1), streamQeury23)
@@ -1855,7 +1855,7 @@ public class StreamCommandsTest {
             @Assert(0,range.size)
 
             let map1 = HashMap<String, String>()
-            map1.put(F1, V1)
+            map1.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id1 = client.xadd(STREAM_NAME, map1)
@@ -1938,7 +1938,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map1 = HashMap<String, String>()
-            map1.put(F1, V1)
+            map1.add(F1, V1)
 
             println("XADD ${STREAM_NAME} * ${F1} ${V1}")
             var id1 = client.xadd(STREAM_NAME, map1)
@@ -1980,7 +1980,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map1 = HashMap<String, String>()
-            map1.put(F1, V1)
+            map1.add(F1, V1)
 
             for (i in 0..5) {
                 println("XADD ${STREAM_NAME} * ${F1} ${V1}")
@@ -2024,7 +2024,7 @@ public class StreamCommandsTest {
             client.del(STREAM_NAME)
 
             let map1 = HashMap<String, String>()
-            map1.put(F1, V1)
+            map1.add(F1, V1)
 
             for (i in 1..=5) {
                 println("XADD ${STREAM_NAME} * ${F1} ${V1}")

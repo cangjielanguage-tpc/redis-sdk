@@ -112,7 +112,7 @@ public class SentinelCommandsTest {
             println(myid)
 
             if (let Some(config) <- (client.getClientConfig() as RedisClientConfig)) {
-                idToPort.put(myid, config.port.getOrThrow().toString())
+                idToPort.add(myid, config.port.getOrThrow().toString())
             }
 
             println("SENTINEL SENTINELS ${sentinelConfig.getOrThrow().masterName}")
@@ -159,9 +159,9 @@ public class SentinelCommandsTest {
 
         try {
             let parameterMap = HashMap<String, String>()
-            parameterMap.put("down-after-milliseconds", "1234")
-            parameterMap.put("parallel-syncs", "3")
-            parameterMap.put("quorum", "2")
+            parameterMap.add("down-after-milliseconds", "1234")
+            parameterMap.add("parallel-syncs", "3")
+            parameterMap.add("quorum", "2")
 
             let client = sentinelInstanceClient.getOrThrow()
             println("SENTINEL SET ${sentinelConfig.getOrThrow().masterName} ${parameterMap}")

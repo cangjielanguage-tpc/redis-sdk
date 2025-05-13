@@ -26,14 +26,11 @@ package multi_thread
 internal import std.argopt.ArgOpt
 internal import std.collection.ArrayList
 internal import std.convert.{Parsable,Formattable}
-internal import std.os.getArgs
+internal import std.process.Process
 internal import std.runtime.GC
-internal import std.sync.sleep
 internal import std.sync.AtomicInt64
 internal import std.sync.Barrier
 internal import std.time.DateTime
-internal import std.time.Duration
-internal import std.time.DurationExtension
 internal import hyperion.logadapter.*
 internal import redis_sdk.client.api.*
 internal import redis_sdk.client.*
@@ -49,15 +46,15 @@ let PASSSWORD_ARG = "--password"
 let MAX_CONNECTSION_ARG = "--maxConnections"
 let THREAD_COUNT_ARG = "--threadCount"
 let TOTAL_REQUEST_COUNT = "--totalRequestCount"
-let LONG_ARG_LIST: Array<String> = Array<String>(
-    ["host=", "port=", "password=", "maxConnections=", "threadCount=", "totalRequestCount="])
+let LONG_ARG_LIST: Array<String> = 
+    ["host=", "port=", "password=", "maxConnections=", "threadCount=", "totalRequestCount="]
 
 main() {
     // LoggerFactory.setLevel(LogLevel.TRACE)
     println(
         "Usage: multi_thread/build/release/bin/main --host=127.0.0.1 --port=6379 --password=******** --maxConnections=3 --threadCount=100 --totalRequestCount=10000000"
     )
-    let args = getArgs()
+    let args = Process.current.arguments
     if (args.size > 0) {
         println("Command line args: ${args}")
     }
@@ -211,7 +208,7 @@ func getRedisClients(clientConfig: RedisClientConfig, count: Int64): Array<Redis
         let redisClientBuilder = RedisClientBuilder.builder(clientConfig)
         let redisClient = redisClientBuilder.build()
         println("Created ${i + 1} client")
-        clients.append(redisClient)
+        clients.add(redisClient)
     }
     return clients.toArray()
 }

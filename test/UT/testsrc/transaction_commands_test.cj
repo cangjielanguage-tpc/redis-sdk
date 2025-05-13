@@ -50,9 +50,9 @@ public class TransactionCommandsTest {
         @Assert(response.size,3)
 
         let expected: ArrayList<Int64> = ArrayList<Int64>()
-        expected.append(1)
-        expected.append(1)
-        expected.append(2)
+        expected.add(1)
+        expected.add(1)
+        expected.add(2)
 
         for (i in 0..response.size) {
             if (let Some(item) <- (response[i].get() as Int64)) {

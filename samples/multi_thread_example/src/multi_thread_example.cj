@@ -23,8 +23,6 @@
 
  package multi_thread_example
 
-import std.time.Duration
-import std.time.DurationExtension
 import std.sync.Barrier
 import redis_sdk.client.api.*
 import redis_sdk.client.*

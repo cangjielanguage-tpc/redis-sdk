@@ -41,7 +41,7 @@ public class ClusterCommandsTest {
 
             var hostandports = ArrayList<HostAndPort>()
             for (hostandport in config.getClusterHostAndPorts()) {
-                hostandports.append(hostandport)
+                hostandports.add(hostandport)
             }
             var otherClients = ArrayList<RedisClient>()
             for (item in hostandports) {
@@ -58,11 +58,11 @@ public class ClusterCommandsTest {
                             this.redisClient = client
                             forgetOperateNodeId = client.clusterMyId()
                         } else {
-                            otherClients.append(client)
+                            otherClients.add(client)
                         }
                     }
                 } else {
-                    otherClients.append(client)
+                    otherClients.add(client)
                 }
             }
             this.redisClient.getOrThrow().clusterReset(ClusterResetType.HARD)
@@ -82,7 +82,7 @@ public class ClusterCommandsTest {
         let clusterConfig = clusterConfig.getOrThrow()
         var hostandports = ArrayList<HostAndPort>()
         for (hostandport in clusterConfig.getClusterHostAndPorts()) {
-            hostandports.append(hostandport)
+            hostandports.add(hostandport)
         }
 
         let operateHostAndPort = operateHostAndPort.getOrThrow()
@@ -202,10 +202,10 @@ public class ClusterCommandsTest {
             let regex1 = Regex("^BUMPED [0-9]+$")
             let regex2 = Regex("^STILL [0-9]+$")
             match (regex1.matches(res)) {
-                case Some(v) => @Assert(true)
-                case None => match (regex2.matches(res)) {
-                    case Some(v) => @Assert(true)
-                    case None => @Assert(false)
+                case true => @Assert(true)
+                case false => match (regex2.matches(res)) {
+                    case true => @Assert(true)
+                    case false => @Assert(false)
                 }
             }
         } catch (ex: Exception) {

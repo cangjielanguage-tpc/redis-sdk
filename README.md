@@ -268,6 +268,21 @@ String类型，支持超时参数的SET命令的实现如下：
 ## <img alt="" src="./docs/images/readme-icon-compile.png" style="display: inline-block;" width=3%/> 3 使用说明
 
 ### 3.1 通过源码方式引入Redis客户端依赖
+
+仓颉0.60.5以上版本引入Redis客户端依赖时，需要配置环境变量CANGJIE_STDX_PATH来指定stdx扩展包的路径。
+
+ Windows X64平台环境变量设置示例：
+ ```shell
+ SET CANGJIE_STDX_PATH=D:\cangjie-stdx-windows-x64-0.60.5.1\windows_x86_64_llvm\dynamic\stdx
+ SET PATH=%CANGJIE_STDX_PATH%;%PATH%
+ ```
+
+ Linux X64平台环境变量设置示例：
+ ```shell
+ export CANGJIE_STDX_PATH= /opt/cangjie-stdx-linux-x64-0.60.5.1/linux_x86_64_llvm/dynamic/stdx
+ export LD_LIBRARY_PATH=$CANGJIE_STDX_PATH:$LD_LIBRARY_PATH
+ ```
+
 仓颉0.53.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
 
 ```
