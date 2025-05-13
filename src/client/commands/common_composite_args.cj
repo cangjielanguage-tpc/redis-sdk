@@ -231,51 +231,51 @@ public class SortingParams <: CompositeArg {
     }
 
     public func by(pattern: Array<Byte>): SortingParams {
-        params.append(BytesArg(CommandKeyword.BY))
-        params.append(BytesArg(pattern))
+        params.add(BytesArg(CommandKeyword.BY))
+        params.add(BytesArg(pattern))
         return this;
     }
 
     public func nosort(): SortingParams {
-        params.append(BytesArg(CommandKeyword.BY))
-        params.append(BytesArg(CommandKeyword.NOSORT))
+        params.add(BytesArg(CommandKeyword.BY))
+        params.add(BytesArg(CommandKeyword.NOSORT))
         return this;
     }
 
     public func desc(): SortingParams {
-        params.append(BytesArg(CommandKeyword.DESC))
+        params.add(BytesArg(CommandKeyword.DESC))
         return this
     }
 
     public func asc(): SortingParams {
-        params.append(BytesArg(CommandKeyword.ASC))
+        params.add(BytesArg(CommandKeyword.ASC))
         return this
     }
 
     public func limit(start: Int64, count: Int64): SortingParams {
-        params.append(BytesArg(CommandKeyword.LIMIT))
-        params.append(IntegerArg(start))
-        params.append(IntegerArg(count))
+        params.add(BytesArg(CommandKeyword.LIMIT))
+        params.add(IntegerArg(start))
+        params.add(IntegerArg(count))
         return this;
     }
 
     public func alpha(): SortingParams {
-        params.append(BytesArg(CommandKeyword.ALPHA))
+        params.add(BytesArg(CommandKeyword.ALPHA))
         return this;
     }
 
     public func get(patterns: Array<String>): SortingParams {
         for (pattern in patterns) {
-            params.append(BytesArg(CommandKeyword.GET))
-            params.append(StringArg(pattern))
+            params.add(BytesArg(CommandKeyword.GET))
+            params.add(StringArg(pattern))
         }
         return this;
     }
 
     public func get(patterns: Array<Array<Byte>>): SortingParams {
         for (pattern in patterns) {
-            params.append(BytesArg(CommandKeyword.GET));
-            params.append(BytesArg(pattern))
+            params.add(BytesArg(CommandKeyword.GET));
+            params.add(BytesArg(pattern))
         }
         return this;
     }

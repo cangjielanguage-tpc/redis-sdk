@@ -66,7 +66,10 @@ public class RecoverUtils {
             return 0
         }
 
-        let millisLeft = deadline.toUnixTimeStamp().toMilliseconds() - DateTime.now().toUnixTimeStamp().toMilliseconds()
+        let millisLeft = deadline.toUnixTimeStamp().toMilliseconds() - DateTime
+            .now()
+            .toUnixTimeStamp()
+            .toMilliseconds()
         if (millisLeft < 0) {
             throw RedisException("Retry deadline exceeded.")
         }

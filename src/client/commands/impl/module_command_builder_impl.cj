@@ -115,23 +115,23 @@ public class ModuleListResponseBuilder <: ResponseBuilder<ArrayList<Module>> {
             buildContents(title, contentMessage, attr)
         }
         let module = Module(attr)
-        results.append(module)
+        results.add(module)
     }
 
     private func buildContents(title: String, contentMessage: RedisMessage, moduleAttr: HashMap<String, Any>): Unit {
         match (title) {
             case "name" =>
                 let name = ResponseBuilderFactory.stringBuilder.build(contentMessage)
-                moduleAttr.put(title, name)
+                moduleAttr.add(title, name)
             case "ver" =>
                 let version = ResponseBuilderFactory.integerBuilder.build(contentMessage)
-                moduleAttr.put(title, version)
+                moduleAttr.add(title, version)
             case "path" =>
                 let path = ResponseBuilderFactory.stringBuilder.build(contentMessage)
-                moduleAttr.put(title, path)
+                moduleAttr.add(title, path)
             case "args" =>
                 let args = ResponseBuilderFactory.listOfStringBuilder.build(contentMessage)
-                moduleAttr.put(title, args)
+                moduleAttr.add(title, args)
             case _ => { => } // ignore
         }
     }

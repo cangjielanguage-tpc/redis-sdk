@@ -140,7 +140,7 @@ public class ListOfMapResponseBuilder <: ResponseBuilder<ArrayList<HashMap<Strin
 
             if (let Some(children) <- children) {
                 for (child in children) {
-                    results.append(ResponseBuilderFactory.stringToStringMapBuilder.build(child))
+                    results.add(ResponseBuilderFactory.stringToStringMapBuilder.build(child))
                 }
             }
             return results

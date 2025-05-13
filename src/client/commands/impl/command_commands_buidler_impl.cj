@@ -125,7 +125,7 @@ public class CommandDocumentMapBuidler <: ResponseBuilder<HashMap<String, Comman
             let docMessage = keyValue.getValue()
             let key = ResponseBuilderFactory.stringBuilder.build(keyMessage)
             let doc = buildCommandDoc(docMessage)
-            commandDocs.put(key, doc)
+            commandDocs.add(key, doc)
         }
 
         return commandDocs
@@ -149,35 +149,35 @@ public class CommandDocumentMapBuidler <: ResponseBuilder<HashMap<String, Comman
         match (title) {
             case "summary" =>
                 let summaryContent = ResponseBuilderFactory.stringBuilder.build(contentMessage)
-                commandDocAttr.put(title, summaryContent)
+                commandDocAttr.add(title, summaryContent)
             case "since" =>
                 let sinceVersion = ResponseBuilderFactory.stringBuilder.build(contentMessage)
-                commandDocAttr.put(title, sinceVersion)
+                commandDocAttr.add(title, sinceVersion)
             case "group" =>
                 let commandGroup = ResponseBuilderFactory.stringBuilder.build(contentMessage)
-                commandDocAttr.put(title, commandGroup)
+                commandDocAttr.add(title, commandGroup)
             case "complexity" =>
                 let commandComplexity = ResponseBuilderFactory.stringBuilder.build(contentMessage)
-                commandDocAttr.put(title, commandComplexity)
+                commandDocAttr.add(title, commandComplexity)
             case "history" =>
                 let historyList = ArrayList<String>()
                 if (let Some(arraysMessage) <- (contentMessage as ArraysRedisMessage)) {
                     if (let Some(children) <- arraysMessage.getValue()) {
                         for (child in children) {
                             let (version, change) = ResponseBuilderFactory.stringTupleBuilder.build(child)
-                            historyList.append(version + ":" + change)
+                            historyList.add(version + ":" + change)
                         }
                     }
                 } else if (let Some(setMessage) <- (contentMessage as SetRedisMessage)) {
                     for (child in setMessage.getValue()) {
                         let (version, change) = ResponseBuilderFactory.stringTupleBuilder.build(child)
-                        historyList.append(version + ":" + change)
+                        historyList.add(version + ":" + change)
                     }
                 } else {
                     throw RedisException("Incompatible type, ${contentMessage.getType()} is not the expect type")
                 }
 
-                commandDocAttr.put(title, historyList)
+                commandDocAttr.add(title, historyList)
             case _ => { => } // ignore
         }
     }
@@ -196,7 +196,7 @@ public class KeyAndFlasgResponseBuidler <: ResponseBuilder<ArrayList<(String, Ar
                     for (keyValue in keyValues) {
                         let key = ResponseBuilderFactory.stringBuilder.build(keyValue.getKey())
                         let flags = ResponseBuilderFactory.listOfStringBuilder.build(keyValue.getValue())
-                        keyAndFlags.append((key, flags))
+                        keyAndFlags.add((key, flags))
                     }
                 }
             }
@@ -236,11 +236,11 @@ public class CommandInfoMapResponseBuilder <: ResponseBuilder<HashMap<String, Co
                             let subcommands = ArrayList<String>()
 
                             if (let Some(tipsInfo) <- infos.get(7)) {
-                                tips.appendAll(ResponseBuilderFactory.listOfStringBuilder.build(tipsInfo))
+                                tips.add(all: ResponseBuilderFactory.listOfStringBuilder.build(tipsInfo))
                             }
 
                             if (let Some(subcommandsInfo) <- infos.get(9)) {
-                                subcommands.appendAll(ResponseBuilderFactory.listOfStringBuilder.build(subcommandsInfo))
+                                subcommands.add(all: ResponseBuilderFactory.listOfStringBuilder.build(subcommandsInfo))
                             }
 
                             let commandInfo = CommandInfo(
@@ -254,7 +254,7 @@ public class CommandInfoMapResponseBuilder <: ResponseBuilder<HashMap<String, Co
                                 subcommands
                             )
 
-                            commandInfos.put(commandName, commandInfo)
+                            commandInfos.add(commandName, commandInfo)
                         }
                     }
                 }

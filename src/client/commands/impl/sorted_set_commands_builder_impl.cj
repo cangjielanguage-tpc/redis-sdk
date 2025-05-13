@@ -525,8 +525,14 @@ public class SortedSetCommandsBuilderImpl <: SortedSetCommandsBuilder {
 
     public func zrangeByScoreWithScores(key: String, min: String, max: String, offset: Int64, count: Int64): ParameterizedRedisCommand<ArrayList<(String, 
         Float64)>> {
-        let commandArgs = CommandArgs().key(key).add(min).add(max).add(CommandKeyword.WITHSCORES).add(
-            CommandKeyword.LIMIT).add(offset).add(count)
+        let commandArgs = CommandArgs()
+            .key(key)
+            .add(min)
+            .add(max)
+            .add(CommandKeyword.WITHSCORES)
+            .add(CommandKeyword.LIMIT)
+            .add(offset)
+            .add(count)
 
         return ParameterizedRedisCommand<ArrayList<(String, Float64)>>(
             CommandType.ZRANGEBYSCORE,
@@ -548,8 +554,14 @@ public class SortedSetCommandsBuilderImpl <: SortedSetCommandsBuilder {
 
     public func zrangeByScoreWithScores(key: String, min: Float64, max: Float64, offset: Int64, count: Int64): ParameterizedRedisCommand<ArrayList<(String, 
         Float64)>> {
-        let commandArgs = CommandArgs().key(key).add(min).add(max).add(CommandKeyword.WITHSCORES).add(
-            CommandKeyword.LIMIT).add(offset).add(count)
+        let commandArgs = CommandArgs()
+            .key(key)
+            .add(min)
+            .add(max)
+            .add(CommandKeyword.WITHSCORES)
+            .add(CommandKeyword.LIMIT)
+            .add(offset)
+            .add(count)
 
         return ParameterizedRedisCommand<ArrayList<(String, Float64)>>(
             CommandType.ZRANGEBYSCORE,
@@ -736,8 +748,14 @@ public class SortedSetCommandsBuilderImpl <: SortedSetCommandsBuilder {
 
     public func zrevrangeByScoreWithScores(key: String, min: String, max: String, offset: Int64, count: Int64): ParameterizedRedisCommand<ArrayList<(String, 
         Float64)>> {
-        let commandArgs = CommandArgs().key(key).add(min).add(max).add(CommandKeyword.LIMIT).add(offset).add(count).add(
-            CommandKeyword.WITHSCORES)
+        let commandArgs = CommandArgs()
+            .key(key)
+            .add(min)
+            .add(max)
+            .add(CommandKeyword.LIMIT)
+            .add(offset)
+            .add(count)
+            .add(CommandKeyword.WITHSCORES)
 
         return ParameterizedRedisCommand<ArrayList<(String, Float64)>>(
             CommandType.ZREVRANGEBYSCORE,
@@ -759,8 +777,14 @@ public class SortedSetCommandsBuilderImpl <: SortedSetCommandsBuilder {
 
     public func zrevrangeByScoreWithScores(key: String, min: Float64, max: Float64, offset: Int64, count: Int64): ParameterizedRedisCommand<ArrayList<(String, 
         Float64)>> {
-        let commandArgs = CommandArgs().key(key).add(min).add(max).add(CommandKeyword.LIMIT).add(offset).add(count).add(
-            CommandKeyword.WITHSCORES)
+        let commandArgs = CommandArgs()
+            .key(key)
+            .add(min)
+            .add(max)
+            .add(CommandKeyword.LIMIT)
+            .add(offset)
+            .add(count)
+            .add(CommandKeyword.WITHSCORES)
 
         return ParameterizedRedisCommand<ArrayList<(String, Float64)>>(
             CommandType.ZREVRANGEBYSCORE,

@@ -56,7 +56,7 @@ public class ListOfAnyResponseBuilder <: ResponseBuilder<ArrayList<Any>> {
     public func processChildren(children: ArrayList<RedisMessage>, results: ArrayList<Any>) {
         for (child in children) {
             let anyResult = buildToAny(child)
-            results.append(anyResult)
+            results.add(anyResult)
         }
     }
 
@@ -134,7 +134,7 @@ public class ListOfNillableAnyResponseBuilder <: ResponseBuilder<ArrayList<?Any>
     public func processChildren(children: ArrayList<RedisMessage>, results: ArrayList<?Any>) {
         for (child in children) {
             let anyResult = buildToNillableAny(child)
-            results.append(anyResult)
+            results.add(anyResult)
         }
     }
 
@@ -186,7 +186,7 @@ public class MapOfAnyResponseBuilder <: ResponseBuilder<HashMap<String, Any>> {
         for (keyValue in keyValues) {
             let key = ResponseBuilderFactory.stringBuilder.build(keyValue.getKey())
             let anyResult = ListOfAnyResponseBuilder.buildToAny(keyValue.getValue())
-            results.put(key, anyResult)
+            results.add(key, anyResult)
         }
 
         return results
@@ -200,7 +200,7 @@ public class MapOfNillableAnyResponseBuilder <: ResponseBuilder<HashMap<String, 
         for (keyValue in keyValues) {
             let key = ResponseBuilderFactory.stringBuilder.build(keyValue.getKey())
             let anyResult = ListOfNillableAnyResponseBuilder.buildToNillableAny(keyValue.getValue())
-            results.put(key, anyResult)
+            results.add(key, anyResult)
         }
 
         return results

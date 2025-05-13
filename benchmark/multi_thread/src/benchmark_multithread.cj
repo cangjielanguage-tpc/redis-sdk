@@ -25,8 +25,7 @@ package multi_thread
 
 internal import std.argopt.ArgOpt
 internal import std.collection.ArrayList
-internal import std.convert.Parsable
-internal import std.format.Formatter
+internal import std.convert.{Parsable,Formattable}
 internal import std.os.getArgs
 internal import std.runtime.GC
 internal import std.sync.sleep

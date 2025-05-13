@@ -252,8 +252,8 @@ public class ListOfBoolBuilder <: ResponseBuilder<ArrayList<Bool>> {
         let result = ArrayList<Bool>()
         for (item in response) {
             match (item) {
-                case 1 => result.append(true)
-                case _ => result.append(false)
+                case 1 => result.add(true)
+                case _ => result.add(false)
             }
         }
         return result

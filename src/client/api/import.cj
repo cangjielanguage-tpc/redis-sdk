@@ -34,7 +34,6 @@ internal import std.math.MathExtension
 internal import std.sync.AtomicBool
 internal import std.sync.Monitor
 internal import std.time.DateTime
-internal import std.time.{Duration, DurationExtension}
 internal import std.random.Random
 internal import hyperion.buffer.ByteBuffer
 internal import hyperion.logadapter.CauseEmbedded

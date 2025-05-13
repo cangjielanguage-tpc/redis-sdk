@@ -49,9 +49,9 @@ public open class ClusterInfoCache {
 
     private let w = rwl.writeMutex
 
-    private let slots = Array<?ClientTcpEndpoint>(CLUSTER_HASHSLOTS, item: None)
+    private let slots = Array<?ClientTcpEndpoint>(CLUSTER_HASHSLOTS, repeat: None)
 
-    private let slotNodes = Array<?HostAndPort>(CLUSTER_HASHSLOTS, item: None)
+    private let slotNodes = Array<?HostAndPort>(CLUSTER_HASHSLOTS, repeat: None)
 
     private let nodes = HashMap<String, ClientTcpEndpoint>()
 
@@ -106,7 +106,7 @@ public open class ClusterInfoCache {
 
             let clusterInfoCache = ClusterInfoCache(clusterConfig, subscribeMode: subscribeMode)
             clusterInfoCache.initialize()
-            clusterInfoCaches.put(clusterInfoCacheKey, clusterInfoCache)
+            clusterInfoCaches.add(clusterInfoCacheKey, clusterInfoCache)
 
             // 新创建ClusterInfoCache的也需要调用retain，确保引用计数正确
             clusterInfoCache.retain()
@@ -144,7 +144,7 @@ public open class ClusterInfoCache {
 
         synchronized(refCacheMutex) {
             if (!this.clusterConnectionProviders.contains(clusterConnectionProvider)) {
-                this.clusterConnectionProviders.append(clusterConnectionProvider)
+                this.clusterConnectionProviders.add(clusterConnectionProvider)
             }
         }
 
@@ -233,7 +233,7 @@ public open class ClusterInfoCache {
                     topologyRefreshPeriod,
                     topologyRefreshPeriod,
                     {
-                         =>
+                        =>
                         if (logger.isDebugEnabled()) {
                             logger.debug("Cluster topology refresh run, old nodes:  ${getNodesKeySet()}")
                         }
@@ -242,7 +242,6 @@ public open class ClusterInfoCache {
                             logger.debug("Cluster topology refresh run, new nodes:  ${getNodesKeySet()}")
                         }
                     }
-                    
                 )
             }
         }
@@ -410,7 +409,7 @@ public open class ClusterInfoCache {
                             discoverClusterSlots(endPoint)
                             return
                         } catch (ex: Exception) {
-                            // try next nodes
+                        // try next nodes
                         } finally {
                             if (let Some(v) <- tcpEndPoint) {
                                 v.stop()
@@ -473,7 +472,7 @@ public open class ClusterInfoCache {
                             }
 
                             let targetNode: HostAndPort = generateHostAndPort(items)
-                            hostAndPortKeys.put(getNodeKey(targetNode))
+                            hostAndPortKeys.add(getNodeKey(targetNode))
                             setupNodeIfNotExist(targetNode)
                             if (i == MASTER_NODE_INDEX) {
                                 assignSlotsToNode(slotNums, targetNode)
@@ -624,7 +623,7 @@ public open class ClusterInfoCache {
             }
 
             let nodePool = this.buildClusterEndPoint(node, subscribeMode)
-            nodes.put(nodeKey, nodePool)
+            nodes.add(nodeKey, nodePool)
             return nodePool
         } finally {
             w.unlock()
@@ -635,7 +634,7 @@ public open class ClusterInfoCache {
         let keys = ArrayList<String>()
         var entryIt = nodes.iterator()
         while (let Some((key, pool)) <- entryIt.next()) {
-            keys.append(key)
+            keys.add(key)
         }
         return keys
     }
@@ -669,7 +668,7 @@ public open class ClusterInfoCache {
         let end = getInt64FromAny(slotInfo[1])
         var slot = start
         while (slot <= end) {
-            slotNums.append(slot)
+            slotNums.add(slot)
             slot++
         }
         return slotNums
@@ -813,10 +812,12 @@ class CloseClusterInfoCacheTask <: Runnable {
             }
             clusterInfoCache.close()
         } catch (ex: Exception) {
-            SentinelManager.logger.warn(
-                "Failure to close ClusterInfoCache ${clusterInfoCache.getClusterInfoCacheStatus()}",
-                ex
-            )
+            SentinelManager
+                .logger
+                .warn(
+                    "Failure to close ClusterInfoCache ${clusterInfoCache.getClusterInfoCacheStatus()}",
+                    ex
+                )
         }
     }
 }

@@ -56,8 +56,8 @@ public abstract class Transaction <: BaseCommand & TransactionCommands {
                 ResponseBuilderFactory.stringBuilder)
             sendCommand(redisCommand)
             let response = ParameterizedTransactionResponse<T>(command.getBuilder())
-            multiCommands.append(command)
-            multiResponses.append(response)
+            multiCommands.add(command)
+            multiResponses.add(response)
         }
     }
 }
@@ -123,7 +123,7 @@ public class ParameterizedTransactionResponse<T> <: TransactionResponse {
     }
 
     public func get(): Any {
-       return this.getResponse()
+        return this.getResponse()
     }
 
     public func getResponse(): T {

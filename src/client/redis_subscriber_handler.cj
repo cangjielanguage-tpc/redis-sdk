@@ -278,7 +278,7 @@ class RomoveResponseQueueLister <: ConnectionLister {
 
     public func onClose(): Unit {
         spawn {
-             =>
+            =>
             // 延迟一会儿再清理
             sleep(Duration.millisecond * 500)
             redisPubsubHandler.removeResponseQueue(conn)

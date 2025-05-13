@@ -93,8 +93,8 @@ public open class RedisCommand {
     public func getEncodeSize() {
         let count = commandArgs.getArgsSize() + 1
         let countBytes = count.toString().toArray()
-        return 1 + countBytes.size + RedisConstants.CRLF.size // 参数个数
-            + commandTypeArg.getEncodeSize() + // 命令名称
+        return 1 + countBytes.size + RedisConstants.CRLF.size + // 参数个数
+            commandTypeArg.getEncodeSize() + // 命令名称
             commandArgs.getEncodeSize() // 命令参数
     }
 

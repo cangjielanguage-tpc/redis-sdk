@@ -251,12 +251,13 @@ public class AggressiveObjectObjectBuilder <: ResponseBuilder<?Any> {
                     return HashMap<String, String>()
                 }
                 if (let Some(item) <- ((arraysMessage.get(0) as MapRedisMessage))) {
-                    let list: ArrayList<KeyValueMessagePair> = ResponseBuilderFactory.listOfKeyValueBuilder.build(
-                        message)
+                    let list: ArrayList<KeyValueMessagePair> = ResponseBuilderFactory
+                        .listOfKeyValueBuilder
+                        .build(message)
                     var runningScriptMap: HashMap<String, Any> = HashMap<String, Any>()
                     var resultMap = HashMap<String, ?Any>()
                     for (kv in list) {
-                        resultMap.put(
+                        resultMap.add(
                             ResponseBuilderFactory.stringBuilder.build(kv.getKey()),
                             this.build(kv.getValue())
                         )
@@ -265,7 +266,7 @@ public class AggressiveObjectObjectBuilder <: ResponseBuilder<?Any> {
                 } else {
                     var resultArrays = ArrayList<?Any>()
                     for (obj in arraysMessage) {
-                        resultArrays.append(this.build(obj))
+                        resultArrays.add(this.build(obj))
                     }
                     return resultArrays
                 }
@@ -296,8 +297,8 @@ public class ListOfBoolBuilder <: ResponseBuilder<ArrayList<Bool>> {
         let result = ArrayList<Bool>()
         for (item in response) {
             match (item) {
-                case 1 => result.append(true)
-                case _ => result.append(false)
+                case 1 => result.add(true)
+                case _ => result.add(false)
             }
         }
         return result
@@ -451,7 +452,7 @@ public class ArrayResponseBuilder<T> <: ResponseBuilder<Array<T>> {
     protected static func processChildren(children: ArrayList<RedisMessage>, results: ArrayList<T>) {
         for (child in children) {
             let unwrapedValue = ResponseBuilderHelper.unwrapToSimpleType<T>(child)
-            results.append(unwrapedValue)
+            results.add(unwrapedValue)
         }
     }
 }
@@ -484,7 +485,7 @@ public class NillableArrayOfResponseBuilder<T> <: ResponseBuilder<?Array<T>> {
     protected static func processChildren(children: ArrayList<RedisMessage>, results: ArrayList<T>) {
         for (child in children) {
             let unwrapedValue = ResponseBuilderHelper.unwrapToSimpleType<T>(child)
-            results.append(unwrapedValue)
+            results.add(unwrapedValue)
         }
     }
 }
@@ -525,7 +526,7 @@ public class SetOfResponseBuilder<T> <: ResponseBuilder<HashSet<T>> where T <: H
     protected static func processChildren(children: ArrayList<RedisMessage>, results: HashSet<T>) {
         for (child in children) {
             let unwrapedValue = ResponseBuilderHelper.unwrapToSimpleType<T>(child)
-            results.put(unwrapedValue)
+            results.add(unwrapedValue)
         }
     }
 }
@@ -554,7 +555,7 @@ public class ArrayOfNillableResponseBuilder<T> <: ResponseBuilder<Array<?T>> {
     protected static func processChildren(children: ArrayList<RedisMessage>, results: ArrayList<?T>) {
         for (child in children) {
             let unwrapedValue = ResponseBuilderHelper.unwrapToNillableSimpleType<T>(child)
-            results.append(unwrapedValue)
+            results.add(unwrapedValue)
         }
     }
 }
@@ -593,7 +594,7 @@ public class NillableListResponseBuilder<T> <: ResponseBuilder<?ArrayList<T>> {
     protected static func processChildren(children: ArrayList<RedisMessage>, results: ArrayList<T>) {
         for (child in children) {
             let unwrapedValue = ResponseBuilderHelper.unwrapToSimpleType<T>(child)
-            results.append(unwrapedValue)
+            results.add(unwrapedValue)
         }
     }
 }
@@ -1277,7 +1278,7 @@ public class ListOfStringTupleResponseBuilder <: ResponseBuilder<ArrayList<(Stri
                     // RESP 3
                     for (child in children) {
                         let (x, y) = ResponseBuilderFactory.stringTupleBuilder.build(child)
-                        results.append((x, y))
+                        results.add((x, y))
                     }
                 } else {
                     // RESP 2
@@ -1288,7 +1289,7 @@ public class ListOfStringTupleResponseBuilder <: ResponseBuilder<ArrayList<(Stri
                         let key = ResponseBuilderHelper.unwrapToSimpleType<String>(keyMessage)
                         let value = ResponseBuilderHelper.unwrapToSimpleType<String>(valueMessage)
 
-                        results.append((key, value))
+                        results.add((key, value))
                         index = index + 2
                     }
                 }
@@ -1317,7 +1318,7 @@ public class ListOfStringDoubleTupleResponseBuilder <: ResponseBuilder<ArrayList
                     // RESP 3
                     for (child in children) {
                         let (x, y) = ResponseBuilderFactory.stringDoubleTupleBuilder.build(child)
-                        results.append((x, y))
+                        results.add((x, y))
                     }
                 } else {
                     // RESP 2
@@ -1329,7 +1330,7 @@ public class ListOfStringDoubleTupleResponseBuilder <: ResponseBuilder<ArrayList
                         let key = ResponseBuilderHelper.unwrapToSimpleType<String>(keyMessage)
                         let value = ResponseBuilderHelper.unwrapToSimpleType<Float64>(valueMessage)
 
-                        results.append((key, value))
+                        results.add((key, value))
                         index = index + 2
                     }
                 }
@@ -1359,7 +1360,7 @@ public class PrimitiveMapResponseBuilder<V> <: ResponseBuilder<HashMap<String, V
             let key = ResponseBuilderFactory.stringBuilder.build(keyMessage)
             let value = unwrapValue(valueMessage)
 
-            results.put(key, value)
+            results.add(key, value)
         }
     }
 
@@ -1393,7 +1394,7 @@ public class ListOfKeyValueResponseBuilder <: ResponseBuilder<ArrayList<KeyValue
                     let keyMessage = children[index]
                     let valueMessage = children[index + 1]
                     let keyValueMessage = KeyValueMessagePair(keyMessage, valueMessage)
-                    keyValueMessages.append(keyValueMessage)
+                    keyValueMessages.add(keyValueMessage)
                     index = index + 2
                 }
             }
@@ -1438,7 +1439,7 @@ public class ResponseBuilderFactory {
     )
     public static let tupleOfStringAndStringPairListBuilder = TupleOfStringAndStringPairListResponseBuilder()
     public static let nillableTupleOfStringAndStringDoubleListBuilder = NillableTupleOfStringAndStringDoubleListResponseBuilder(
-        )
+    )
     public static let nillableTupleOfStringAndStringDoubleBuilder = NillableTupleOfStringAndStringDoubleResponseBuilder(
     )
     public static let stringTupleBuilder = StringTupleResponseBuilder()

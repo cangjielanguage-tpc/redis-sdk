@@ -23,8 +23,6 @@
 
 package redis_sdk.client
 
-import std.time.Duration
-
 /**
  * Cluster集群的配置
  */
@@ -45,7 +43,7 @@ public class ClusterRedisClientConfig <: RedisClientConfigBase & Hashable & Equa
 
     public func addClusterHostAndPort(hostAndPort: HostAndPort) {
         if (!clusterHostAndPorts.contains(hostAndPort)) {
-            clusterHostAndPorts.put(hostAndPort)
+            clusterHostAndPorts.add(hostAndPort)
         }
         return this
     }
@@ -127,7 +125,7 @@ public class ClusterRedisClientConfig <: RedisClientConfigBase & Hashable & Equa
 
         // 先排序再计算HashCode
         let sortedHostAndPorts = ArrayList<HostAndPort>()
-        sortedHostAndPorts.appendAll(clusterHostAndPorts)
+        sortedHostAndPorts.add(all: clusterHostAndPorts)
         sortedHostAndPorts.sort()
         for (hostAndPort in sortedHostAndPorts) {
             hashCode = hashCode + prime * hostAndPort.hashCode()
@@ -193,7 +191,7 @@ public class ClusterRedisClientConfig <: RedisClientConfigBase & Hashable & Equa
     public func getStartNodes(): String {
         let builder = StringBuilder()
         let startNodes = ArrayList<HostAndPort>()
-        startNodes.appendAll(this.clusterHostAndPorts)
+        startNodes.add(all: this.clusterHostAndPorts)
         for (i in 0..startNodes.size) {
             builder.append(startNodes[i])
             if (i < startNodes.size - 1) {
@@ -213,11 +211,11 @@ public class ClusterRedisClientConfig <: RedisClientConfigBase & Hashable & Equa
         }
 
         let sortedHostAndPorts = ArrayList<HostAndPort>()
-        sortedHostAndPorts.appendAll(hostAndPorts)
+        sortedHostAndPorts.add(all: hostAndPorts)
         sortedHostAndPorts.sort()
 
         let otherSortedHostAndPorts = ArrayList<HostAndPort>()
-        otherSortedHostAndPorts.appendAll(otherHostAndPorts)
+        otherSortedHostAndPorts.add(all: otherHostAndPorts)
         otherSortedHostAndPorts.sort()
 
         return sortedHostAndPorts == otherSortedHostAndPorts
@@ -226,7 +224,7 @@ public class ClusterRedisClientConfig <: RedisClientConfigBase & Hashable & Equa
     public func clone(): ClusterRedisClientConfig {
         let clientConfig = ClusterRedisClientConfig()
         this.cloneTo(clientConfig)
-        clientConfig.clusterHostAndPorts.putAll(this.clusterHostAndPorts.clone())
+        clientConfig.clusterHostAndPorts.add(all: this.clusterHostAndPorts.clone())
         clientConfig.maxAttempts = this.maxAttempts
         clientConfig.maxTotalRetriesDuration = this.maxTotalRetriesDuration
         clientConfig.topologyRefreshPeriod = this.topologyRefreshPeriod

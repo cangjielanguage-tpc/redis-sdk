@@ -24,7 +24,6 @@
 package redis_sdk.client
 
 import std.collection.ArrayList
-import std.time.{Duration, DurationExtension}
 
 /**
  * Sentinel高可用集群的配置
@@ -60,7 +59,7 @@ public class SentinelRedisClientConfig <: RedisClientConfigBase & Hashable & Equ
 
     public func addSentinelHostAndPort(hostAndPort: HostAndPort) {
         if (!sentinelHostAndPorts.contains(hostAndPort)) {
-            sentinelHostAndPorts.append(hostAndPort)
+            sentinelHostAndPorts.add(hostAndPort)
         }
 
         return this
@@ -160,7 +159,7 @@ public class SentinelRedisClientConfig <: RedisClientConfigBase & Hashable & Equ
 
         // 先排序再计算HashCode
         let sortedHostAndPorts = ArrayList<HostAndPort>()
-        sortedHostAndPorts.appendAll(sentinelHostAndPorts)
+        sortedHostAndPorts.add(all: sentinelHostAndPorts)
         sortedHostAndPorts.sort()
         for (hostAndPort in sortedHostAndPorts) {
             hashCode = hashCode + prime * hostAndPort.hashCode()
@@ -282,11 +281,11 @@ public class SentinelRedisClientConfig <: RedisClientConfigBase & Hashable & Equ
         }
 
         let sortedHostAndPorts = ArrayList<HostAndPort>()
-        sortedHostAndPorts.appendAll(hostAndPorts)
+        sortedHostAndPorts.add(all: hostAndPorts)
         sortedHostAndPorts.sort()
 
         let otherSortedHostAndPorts = ArrayList<HostAndPort>()
-        otherSortedHostAndPorts.appendAll(otherHostAndPorts)
+        otherSortedHostAndPorts.add(all: otherHostAndPorts)
         otherSortedHostAndPorts.sort()
 
         return sortedHostAndPorts == otherSortedHostAndPorts
@@ -295,7 +294,7 @@ public class SentinelRedisClientConfig <: RedisClientConfigBase & Hashable & Equ
     public func clone(): SentinelRedisClientConfig {
         let clientConfig = SentinelRedisClientConfig(this.masterName)
         this.cloneTo(clientConfig)
-        clientConfig.sentinelHostAndPorts.appendAll(this.sentinelHostAndPorts.clone())
+        clientConfig.sentinelHostAndPorts.add(all: this.sentinelHostAndPorts.clone())
         clientConfig.sentinelUser = this.sentinelUser
         clientConfig.sentinelPassword = this.sentinelPassword
         clientConfig.subscribeMasterRetryWaitTime = this.subscribeMasterRetryWaitTime

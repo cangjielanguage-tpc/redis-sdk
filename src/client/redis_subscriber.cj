@@ -90,7 +90,7 @@ public open class RedisSubscriber <: Subscriber & Resource {
     public func getSubscribedChannels() {
         let result = ArrayList<String>()
         synchronized(subscribedChannelsMutex) {
-            result.appendAll(subscribedChannels)
+            result.add(all: subscribedChannels)
         }
         return result
     }
@@ -98,7 +98,7 @@ public open class RedisSubscriber <: Subscriber & Resource {
     public func getPsubscribedChannels() {
         let result = ArrayList<String>()
         synchronized(subscribedChannelsMutex) {
-            result.appendAll(psubscribedChannels)
+            result.add(all: psubscribedChannels)
         }
         return result
     }
@@ -299,7 +299,7 @@ public open class RedisSubscriber <: Subscriber & Resource {
         synchronized(subscribedChannelsMutex) {
             for (channel in channels) {
                 if (!subscribedChannels.contains(channel)) {
-                    subscribedChannels.put(channel)
+                    subscribedChannels.add(channel)
                 }
             }
         }
@@ -366,7 +366,7 @@ public open class RedisSubscriber <: Subscriber & Resource {
         synchronized(subscribedChannelsMutex) {
             for (pattern in patterns) {
                 if (!psubscribedChannels.contains(pattern)) {
-                    psubscribedChannels.put(pattern)
+                    psubscribedChannels.add(pattern)
                 }
             }
         }
@@ -426,7 +426,7 @@ public open class RedisSubscriber <: Subscriber & Resource {
         sendSubscriberCommand(unsubScribeCommand)
 
         synchronized(subscribedChannelsMutex) {
-            subscribedChannels.removeAll(channels)
+            subscribedChannels.remove(all: channels)
         }
     }
 
@@ -456,7 +456,7 @@ public open class RedisSubscriber <: Subscriber & Resource {
         sendSubscriberCommand(unsubScribeCommand)
 
         synchronized(subscribedChannelsMutex) {
-            psubscribedChannels.removeAll(patterns)
+            psubscribedChannels.remove(all: patterns)
         }
     }
 

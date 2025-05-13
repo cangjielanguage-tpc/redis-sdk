@@ -24,8 +24,8 @@
 package redis_sdk.client
 
 /**
-  * Shard订阅实现
-  */
+ * Shard订阅实现
+ */
 public class ShardRedisSubscriber <: ShardSubscriber & Resource {
     static let logger: Logger = LoggerFactory.getLogger("redis-sdk")
 
@@ -105,7 +105,7 @@ public class ShardRedisSubscriber <: ShardSubscriber & Resource {
     public func getSubscribedChannels() {
         let result = ArrayList<String>()
         synchronized(ssubscribedChannelsMutex) {
-            result.appendAll(ssubscribedChannels)
+            result.add(all: ssubscribedChannels)
         }
         return result
     }
@@ -278,7 +278,7 @@ public class ShardRedisSubscriber <: ShardSubscriber & Resource {
         synchronized(ssubscribedChannelsMutex) {
             for (channel in channels) {
                 if (!ssubscribedChannels.contains(channel)) {
-                    ssubscribedChannels.put(channel)
+                    ssubscribedChannels.add(channel)
                 }
             }
         }
@@ -324,7 +324,7 @@ public class ShardRedisSubscriber <: ShardSubscriber & Resource {
         sendShardSubscriberCommand(unsubScribeCommand)
 
         synchronized(ssubscribedChannelsMutex) {
-            ssubscribedChannels.removeAll(channels)
+            ssubscribedChannels.remove(all: channels)
         }
     }
 

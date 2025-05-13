@@ -681,7 +681,7 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
         checkIsInMulti()
         return jsonCommands.jsonType(key, path)
     }
-    
+
     public func jsonResp(key: String, path: String): String {
         checkIsInMulti()
         return jsonCommands.jsonResp(key, path)

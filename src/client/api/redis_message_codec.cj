@@ -29,7 +29,6 @@ public class ByteToRedisMessageDecoder <: TypedUnmarsahllerDecoder<ByteBuffer> &
             logger.log(LogLevel.TRACE, "Decoding message: ${inMessage}")
         }
 
-
         if (inMessage.remaining() > 1) {
             let redisMessage = decodeRedisMessage(inMessage)
             context.offerMessage(redisMessage)
@@ -40,7 +39,6 @@ public class ByteToRedisMessageDecoder <: TypedUnmarsahllerDecoder<ByteBuffer> &
         } else {
             throw ProtocolCodecException("Failure to decode RedisMessage, not enough data available")
         }
-
     }
 
     private func decodeRedisMessage(inMessage: ByteBuffer): RedisMessage {
@@ -180,8 +178,8 @@ public class ByteToRedisMessageDecoder <: TypedUnmarsahllerDecoder<ByteBuffer> &
                 let result = BulkStringRedisMessage(0, "".toArray())
                 return result
             } else if (len > 0) {
-                if (inMessage.remaining() < len + 2 || inMessage.getUInt16(inMessage.position() + len) != RedisConstants.
-                    CRLF_UINT16_VALUE) {
+                if (inMessage.remaining() < len + 2 || inMessage.getUInt16(inMessage.position() + len) != RedisConstants
+                    .CRLF_UINT16_VALUE) {
                     throw ProtocolCodecException("Failure to parse ${messageType}, could not find ending CRLF")
                 }
 
@@ -347,8 +345,8 @@ public class ByteToRedisMessageDecoder <: TypedUnmarsahllerDecoder<ByteBuffer> &
             }
 
             if (len > 0) {
-                if (inMessage.remaining() < len + 2 || inMessage.getUInt16(inMessage.position() + len) != RedisConstants.
-                    CRLF_UINT16_VALUE) {
+                if (inMessage.remaining() < len + 2 || inMessage.getUInt16(inMessage.position() + len) != RedisConstants
+                    .CRLF_UINT16_VALUE) {
                     throw ProtocolCodecException("Failure to parse ${messageType}, could not find ending CRLF")
                 }
 
@@ -382,8 +380,8 @@ public class ByteToRedisMessageDecoder <: TypedUnmarsahllerDecoder<ByteBuffer> &
             }
 
             if (len > 0) {
-                if (inMessage.remaining() < len + 2 || inMessage.getUInt16(inMessage.position() + len) != RedisConstants.
-                    CRLF_UINT16_VALUE) {
+                if (inMessage.remaining() < len + 2 || inMessage.getUInt16(inMessage.position() + len) != RedisConstants
+                    .CRLF_UINT16_VALUE) {
                     throw ProtocolCodecException("Failure to parse ${messageType}, could not find ending CRLF")
                 }
 
@@ -756,7 +754,6 @@ public class ByteToRedisMessageDecoder <: TypedUnmarsahllerDecoder<ByteBuffer> &
 
 public class RedisCommandToByteEncoder <: TypedMarshallerEncoder<RedisCommand> {
     public func doEncode(context: IoFilterContext, session: Session, outMessage: RedisCommand): Unit {
-
         let encodeSize = outMessage.getEncodeSize()
         let buffer = ByteBuffer.allocate(encodeSize, expandSupport: false)
         outMessage.encode(buffer)

@@ -76,7 +76,7 @@ public class RedisCommandHandler <: SingularMessageIoFilter {
      * 获取执行DequeueCommandTask后，出队的RedisCommand
      */
     private func getDequeuedCommand(context: IoFilterContext): RedisCommand {
-        let exception = { => return TransportException("Could not dequeue RedisCommand")}
+        let exception = {=> return TransportException("Could not dequeue RedisCommand")}
         let readCompletion = context.getReadCompletion().getOrThrow(exception)
         let command = readCompletion.getAttribute(DequeueCommandTask.DEQUEUE_COMMAND_KEY).getOrThrow(exception)
         let redisCommand = (command as RedisCommand).getOrThrow(exception)
@@ -85,7 +85,7 @@ public class RedisCommandHandler <: SingularMessageIoFilter {
 
     private func parseTargetHostAndSlot(clusterRedirectResponse: String): Array<String> {
         let messageInfo = clusterRedirectResponse.split(" ")
-        let response = Array<String>(2, item: "")
+        let response = Array<String>(2, repeat: "")
         response[0] = messageInfo[1]
         response[1] = messageInfo[2]
         return response
@@ -264,7 +264,7 @@ class RomoveCommandQueueLister <: ConnectionLister {
 
     public func onClose(): Unit {
         spawn {
-             =>
+            =>
             // 延迟一会儿再清理
             sleep(Duration.millisecond * 500)
             redisCommandHandler.removeCommandsQueue(conn)

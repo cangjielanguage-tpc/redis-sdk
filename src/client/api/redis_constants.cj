@@ -24,7 +24,7 @@
 package redis_sdk.client.api
 
 public class RedisConstants {
-    public static let CRLF: Array<UInt8> = Array<UInt8>([b'\r', b'\n'])
+    public static let CRLF: Array<UInt8> = [b'\r', b'\n']
 
     public static let CRLF_UINT16_VALUE = getCrlfValue()
 

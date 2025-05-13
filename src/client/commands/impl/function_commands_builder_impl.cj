@@ -117,7 +117,10 @@ public class FunctionCommandsBuilderImpl <: FunctionCommandsBuilder {
     }
 
     public func functionList(libraryNamePattern: String): ParameterizedRedisCommand<ArrayList<LibraryInfo>> {
-        let commandArgs = CommandArgs().add(CommandKeyword.LIST).add(CommandKeyword.LIBRARYNAME).add(libraryNamePattern)
+        let commandArgs = CommandArgs()
+            .add(CommandKeyword.LIST)
+            .add(CommandKeyword.LIBRARYNAME)
+            .add(libraryNamePattern)
         let command = ParameterizedRedisCommand<ArrayList<LibraryInfo>>(
             CommandType.FUNCTION,
             commandArgs,
@@ -137,8 +140,11 @@ public class FunctionCommandsBuilderImpl <: FunctionCommandsBuilder {
     }
 
     public func functionListWithCode(libraryNamePattern: String): ParameterizedRedisCommand<ArrayList<LibraryInfo>> {
-        let commandArgs = CommandArgs().add(CommandKeyword.LIST).add(CommandKeyword.LIBRARYNAME).add(libraryNamePattern).
-            add(CommandKeyword.WITHCODE)
+        let commandArgs = CommandArgs()
+            .add(CommandKeyword.LIST)
+            .add(CommandKeyword.LIBRARYNAME)
+            .add(libraryNamePattern)
+            .add(CommandKeyword.WITHCODE)
         let command = ParameterizedRedisCommand<ArrayList<LibraryInfo>>(
             CommandType.FUNCTION,
             commandArgs,
@@ -207,7 +213,7 @@ public class LibraryInfoEntryListResponseBuilder <: ResponseBuilder<ArrayList<Li
             let response = ArrayList<LibraryInfo>()
             if (let Some(children) <- children) {
                 for (child in children) {
-                    response.append(LibraryInfoEntryResponseBuilder.INSTANCE.build(child))
+                    response.add(LibraryInfoEntryResponseBuilder.INSTANCE.build(child))
                 }
                 return response
             }
@@ -234,15 +240,16 @@ public class LibraryInfoEntryResponseBuilder <: ResponseBuilder<LibraryInfo> {
             match (key) {
                 case "library_name" => libName = ResponseBuilderFactory.stringBuilder.build(kv.getValue())
                 case "engine" => engineName = ResponseBuilderFactory.stringBuilder.build(kv.getValue())
-                case "functions" => if (let Some(v) <- (kv.getValue() as ArraysRedisMessage)) {
-                    if (let Some(v) <- v.getValue()) {
-                        for (vv in v) {
-                            functions.append(ResponseBuilderFactory.mapOfNillableAnyBuilder.build(vv))
+                case "functions" =>
+                    if (let Some(v) <- (kv.getValue() as ArraysRedisMessage)) {
+                        if (let Some(v) <- v.getValue()) {
+                            for (vv in v) {
+                                functions.add(ResponseBuilderFactory.mapOfNillableAnyBuilder.build(vv))
+                            }
                         }
                     }
-                }
                 case "library_code" => libraryCode = ResponseBuilderFactory.stringBuilder.build(kv.getValue())
-                case _ => { => }
+                case _ => {=>}
             }
         }
         return LibraryInfo(libName, engineName, functions, libraryCode)
@@ -265,9 +272,9 @@ public class FunctionStatsEntryResponseBuilder <: ResponseBuilder<FunctionStats>
                     for (kv in keyValues) {
                         let key = ResponseBuilderFactory.stringBuilder.build(kv.getKey())
                         let value = MapResponseBuilder.INSTANCE.build(kv.getValue())
-                        enginesMap.put(key, value)
+                        enginesMap.add(key, value)
                     }
-                case _ => { => }
+                case _ => {=>}
             }
         }
         return FunctionStats(runningScriptMap, enginesMap)
@@ -289,7 +296,7 @@ public class MapResponseBuilder <: ResponseBuilder<HashMap<String, Any>> {
         for (keyValue in keyValues) {
             let key = ResponseBuilderFactory.stringBuilder.build(keyValue.getKey())
             let anyResult = ListOfAnyResponseBuilder.buildToAny(keyValue.getValue())
-            results.put(key, anyResult)
+            results.add(key, anyResult)
         }
         return results
     }
