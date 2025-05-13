@@ -63,8 +63,11 @@ public class ClusterRedisSubscriberBuilder <: RedisClientBuilderBase {
 
     public static func buildClusterRedisSubscriber(user: String, password: String, hostAndPorts: Array<HostAndPort>): RedisSubscriber {
         let clientBuilder = builder()
-        return clientBuilder.addClusterHostAndPorts(ArrayList<HostAndPort>(hostAndPorts)).user(user).password(password).
-            build()
+        return clientBuilder
+            .addClusterHostAndPorts(ArrayList<HostAndPort>(hostAndPorts))
+            .user(user)
+            .password(password)
+            .build()
     }
 
     private let clusterConfig: ClusterRedisClientConfig

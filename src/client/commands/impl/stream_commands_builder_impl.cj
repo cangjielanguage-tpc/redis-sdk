@@ -231,8 +231,12 @@ public class StreamCommandsBuilderImpl <: StreamCommandsBuilder {
     }
 
     public func xinfoStreamFull(key: String, count: Int64): ParameterizedRedisCommand<StreamFullInfo> {
-        let commandArgs = CommandArgs().add(CommandKeyword.STREAM).key(key).add(CommandKeyword.FULL).add(
-            CommandKeyword.COUNT).add(count)
+        let commandArgs = CommandArgs()
+            .add(CommandKeyword.STREAM)
+            .key(key)
+            .add(CommandKeyword.FULL)
+            .add(CommandKeyword.COUNT)
+            .add(count)
         return ParameterizedRedisCommand<StreamFullInfo>(
             CommandType.XINFO,
             commandArgs,

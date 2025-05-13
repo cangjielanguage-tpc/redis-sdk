@@ -61,10 +61,9 @@ public class StreamXreadResponseBuilder <: ResponseBuilder<?ArrayList<(String, A
         keyValues: ArrayList<KeyValueMessagePair>
     ) {
         for (keyValue in keyValues) {
-            response.append(
+            response.add(
                 (ResponseBuilderFactory.stringBuilder.build(keyValue.getKey()),
-                    StreamEntryListResponseBuilder.INSTANCE.build(keyValue.getValue()))
-            )
+                    StreamEntryListResponseBuilder.INSTANCE.build(keyValue.getValue())))
         }
     }
 }
@@ -78,7 +77,7 @@ public class StreamPendingEntryListResponseBuilder <: ResponseBuilder<ArrayList<
             if (let Some(children) <- children) {
                 let response = ArrayList<StreamPendingEntry>()
                 for (child in children) {
-                    response.append(StreamPendingEntryResponseBuilder.INSTANCE.build(child))
+                    response.add(StreamPendingEntryResponseBuilder.INSTANCE.build(child))
                 }
                 return response
             }
@@ -222,10 +221,9 @@ public class StreamXreadGroupResponseBuilder <: ResponseBuilder<?ArrayList<(Stri
         keyValues: ArrayList<KeyValueMessagePair>
     ) {
         for (keyValue in keyValues) {
-            response.append(
+            response.add(
                 (ResponseBuilderFactory.stringBuilder.build(keyValue.getKey()),
-                    StreamEntryListResponseBuilder.INSTANCE.build(keyValue.getValue()))
-            )
+                    StreamEntryListResponseBuilder.INSTANCE.build(keyValue.getValue())))
         }
     }
 }
@@ -239,14 +237,14 @@ public class StreamFullInfoResponseBuilder <: ResponseBuilder<StreamFullInfo> {
         for (keyValue in keyValues) {
             let key = ResponseBuilderFactory.stringBuilder.build(keyValue.getKey())
             if (key == StreamFullInfo.LAST_GENERATED_ID) {
-                map.put(key, StreamEntryIDResponseBuilder.INSTANCE.build(keyValue.getValue()))
+                map.add(key, StreamEntryIDResponseBuilder.INSTANCE.build(keyValue.getValue()))
             } else if (key == StreamFullInfo.ENTRIES) {
-                map.put(key, StreamEntryListResponseBuilder.INSTANCE.build(keyValue.getValue()))
+                map.add(key, StreamEntryListResponseBuilder.INSTANCE.build(keyValue.getValue()))
             } else if (key == StreamFullInfo.GROUPS) {
-                map.put(key, StreamGroupFullInfoListResponseBuilder.INSTANCE.build(keyValue.getValue()))
+                map.add(key, StreamGroupFullInfoListResponseBuilder.INSTANCE.build(keyValue.getValue()))
             } else if (key == StreamFullInfo.LENGTH || key == StreamFullInfo.RADIX_TREE_KEYS || key == StreamFullInfo.
                 RADIX_TREE_NODES) {
-                map.put(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
+                map.add(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
             }
         }
         return StreamFullInfo(map)
@@ -266,7 +264,7 @@ public class StreamGroupFullInfoListResponseBuilder <: ResponseBuilder<ArrayList
             let children = message.getValue()
             if (let Some(children) <- children) {
                 for (child in children) {
-                    response.append(StreamGroupFullInfoResponseBuilder.INSTANCE.build(child))
+                    response.add(StreamGroupFullInfoResponseBuilder.INSTANCE.build(child))
                 }
                 return response
             }
@@ -287,13 +285,13 @@ public class StreamGroupFullInfoResponseBuilder <: ResponseBuilder<StreamGroupFu
         for (keyValue in keyValues) {
             let key = ResponseBuilderFactory.stringBuilder.build(keyValue.getKey())
             if (key == StreamGroupFullInfo.NAME) {
-                map.put(key, ResponseBuilderFactory.stringBuilder.build(keyValue.getValue()))
+                map.add(key, ResponseBuilderFactory.stringBuilder.build(keyValue.getValue()))
             } else if (key == StreamGroupFullInfo.LAST_DELIVERED) {
-                map.put(key, StreamEntryIDResponseBuilder.INSTANCE.build(keyValue.getValue()))
+                map.add(key, StreamEntryIDResponseBuilder.INSTANCE.build(keyValue.getValue()))
             } else if (key == StreamGroupFullInfo.CONSUMERS) {
-                map.put(key, StreamConsumerFullInfoListResponseBuilder.INSTANCE.build(keyValue.getValue()))
+                map.add(key, StreamConsumerFullInfoListResponseBuilder.INSTANCE.build(keyValue.getValue()))
             } else if (key == StreamGroupFullInfo.PEL_COUNT) {
-                map.put(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
+                map.add(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
             } else if (key == StreamConsumerFullInfo.PENDING) {
                 let value = keyValue.getValue()
 
@@ -304,11 +302,11 @@ public class StreamGroupFullInfoResponseBuilder <: ResponseBuilder<StreamGroupFu
 
                         if (let Some(children) <- children) {
                             for (child in children) {
-                                results.append(ResponseBuilderFactory.listOfAnyBuilder.build(child))
+                                results.add(ResponseBuilderFactory.listOfAnyBuilder.build(child))
                             }
                         }
                     }
-                    map.put(key, results)
+                    map.add(key, results)
                 }
             }
         }
@@ -329,7 +327,7 @@ public class StreamConsumerFullInfoListResponseBuilder <: ResponseBuilder<ArrayL
             let children = message.getValue()
             if (let Some(children) <- children) {
                 for (child in children) {
-                    response.append(StreamConsumerFullInfoResponseBuilder.INSTANCE.build(child))
+                    response.add(StreamConsumerFullInfoResponseBuilder.INSTANCE.build(child))
                 }
                 return response
             }
@@ -350,10 +348,10 @@ public class StreamConsumerFullInfoResponseBuilder <: ResponseBuilder<StreamCons
         for (keyValue in keyValues) {
             let key = ResponseBuilderFactory.stringBuilder.build(keyValue.getKey())
             if (key == StreamConsumerFullInfo.NAME) {
-                map.put(key, ResponseBuilderFactory.stringBuilder.build(keyValue.getValue()))
+                map.add(key, ResponseBuilderFactory.stringBuilder.build(keyValue.getValue()))
             } else if (key == StreamConsumerFullInfo.PEL_COUNT || key == StreamConsumerFullInfo.ACTIVE_TIME || key ==
                 StreamConsumerFullInfo.SEEN_TIME) {
-                map.put(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
+                map.add(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
             } else if (key == StreamConsumerFullInfo.PENDING) {
                 let value = keyValue.getValue()
 
@@ -364,11 +362,11 @@ public class StreamConsumerFullInfoResponseBuilder <: ResponseBuilder<StreamCons
 
                         if (let Some(children) <- children) {
                             for (child in children) {
-                                results.append(ResponseBuilderFactory.listOfAnyBuilder.build(child))
+                                results.add(ResponseBuilderFactory.listOfAnyBuilder.build(child))
                             }
                         }
                     }
-                    map.put(key, results)
+                    map.add(key, results)
                 }
             }
         }
@@ -385,12 +383,12 @@ public class StreamInfoResponseBuilder <: ResponseBuilder<StreamInfo> {
         for (keyValue in keyValues) {
             let key = ResponseBuilderFactory.stringBuilder.build(keyValue.getKey())
             if (key == StreamInfo.LAST_GENERATED_ID) {
-                map.put(key, StreamEntryIDResponseBuilder.INSTANCE.build(keyValue.getValue()))
+                map.add(key, StreamEntryIDResponseBuilder.INSTANCE.build(keyValue.getValue()))
             } else if (key == StreamInfo.FIRST_ENTRY || key == StreamInfo.LAST_ENTRY) {
-                map.put(key, StreamEntryResponseBuilder.INSTANCE.build(keyValue.getValue()))
+                map.add(key, StreamEntryResponseBuilder.INSTANCE.build(keyValue.getValue()))
             } else if (key == StreamInfo.LENGTH || key == StreamInfo.RADIX_TREE_KEYS || key == StreamInfo.
                 RADIX_TREE_NODES || key == StreamInfo.GROUPS) {
-                map.put(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
+                map.add(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
             }
         }
         return StreamInfo(map)
@@ -406,7 +404,7 @@ public class StreamGroupInfoListResponseBuilder <: ResponseBuilder<ArrayList<Str
             let response = ArrayList<StreamGroupInfo>()
             if (let Some(children) <- children) {
                 for (child in children) {
-                    response.append(StreamGroupInfoResponseBuilder.INSTANCE.build(child))
+                    response.add(StreamGroupInfoResponseBuilder.INSTANCE.build(child))
                 }
                 return response
             }
@@ -428,11 +426,11 @@ public class StreamGroupInfoResponseBuilder <: ResponseBuilder<StreamGroupInfo> 
         for (keyValue in keyValues) {
             let key = ResponseBuilderFactory.stringBuilder.build(keyValue.getKey())
             if (key == StreamGroupInfo.NAME) {
-                map.put(key, ResponseBuilderFactory.stringBuilder.build(keyValue.getValue()))
+                map.add(key, ResponseBuilderFactory.stringBuilder.build(keyValue.getValue()))
             } else if (key == StreamGroupInfo.LAST_DELIVERED) {
-                map.put(key, StreamEntryIDResponseBuilder.INSTANCE.build(keyValue.getValue()))
+                map.add(key, StreamEntryIDResponseBuilder.INSTANCE.build(keyValue.getValue()))
             } else if (key == StreamGroupInfo.CONSUMERS || key == StreamGroupInfo.PENDING) {
-                map.put(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
+                map.add(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
             }
         }
         return StreamGroupInfo(map)
@@ -448,7 +446,7 @@ public class StreamConsumerInfoListResponseBuilder <: ResponseBuilder<ArrayList<
             let response = ArrayList<StreamConsumerInfo>()
             if (let Some(children) <- children) {
                 for (child in children) {
-                    response.append(StreamConsumerInfoResponseBuilder.INSTANCE.build(child))
+                    response.add(StreamConsumerInfoResponseBuilder.INSTANCE.build(child))
                 }
                 return response
             }
@@ -470,9 +468,9 @@ public class StreamConsumerInfoResponseBuilder <: ResponseBuilder<StreamConsumer
         for (keyValue in keyValues) {
             let key = ResponseBuilderFactory.stringBuilder.build(keyValue.getKey())
             if (key == StreamConsumerInfo.NAME) {
-                map.put(key, ResponseBuilderFactory.stringBuilder.build(keyValue.getValue()))
+                map.add(key, ResponseBuilderFactory.stringBuilder.build(keyValue.getValue()))
             } else {
-                map.put(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
+                map.add(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
             }
         }
         return StreamConsumerInfo(map)
@@ -562,7 +560,7 @@ public class StreamEntryListResponseBuilder <: ResponseBuilder<ArrayList<StreamE
             let children = message.getValue()
             if (let Some(children) <- children) {
                 for (child in children) {
-                    response.append(StreamEntryResponseBuilder.INSTANCE.build(child))
+                    response.add(StreamEntryResponseBuilder.INSTANCE.build(child))
                 }
                 return response
             }
@@ -587,7 +585,7 @@ public class StreamEntryIDListResponseBuilder <: ResponseBuilder<ArrayList<Strea
             let children = message.getValue()
             if (let Some(children) <- children) {
                 for (child in children) {
-                    response.append(StreamEntryIDResponseBuilder.INSTANCE.build(child))
+                    response.add(StreamEntryIDResponseBuilder.INSTANCE.build(child))
                 }
                 return response
             }

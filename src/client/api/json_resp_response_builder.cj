@@ -23,9 +23,9 @@
 
 package redis_sdk.client.api
 
-import encoding.json.*
-import std.format.Formatter
+import stdx.encoding.json.*
 import std.ast.*
+import std.convert.Formattable
 
 public class JsonRespBuilder <: ResponseBuilder<String> {
     public func build(message: RedisMessage): String {
@@ -90,7 +90,7 @@ public class JsonRespBuilder <: ResponseBuilder<String> {
                             idexlen = idexlen + 1
                             i = i / 10
                         } while (i > 0)
-                        var t1: Array<Rune> = Array<Rune>(idexlen + 2, item: r' ')
+                        var t1: Array<Rune> = Array<Rune>(idexlen + 2, repeat: r' ')
                         var _prefixlen = String(t1)
                         var _prefix = "${prefix}${_prefixlen}"
                         var numsep = r')'

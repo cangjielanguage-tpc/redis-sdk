@@ -58,11 +58,11 @@ public class RedisTransaction <: Transaction {
                             //为TransactionResponse和RedisCommand设置exec执行之后返回的结果
                             let redisMessage = execResponses[i]
                             transactionResponse.build(redisMessage)
-                            formatted.append(transactionResponse)
+                            formatted.add(transactionResponse)
                             multiCommands[i].setResponse(redisMessage)
                         } catch (e: RedisException) {
                             transactionResponse.setException(e)
-                            formatted.append(transactionResponse)
+                            formatted.add(transactionResponse)
                             multiCommands[i].setException(e)
                         }
                     }

@@ -23,7 +23,7 @@
 
 package redis_sdk.client.api
 
-public abstract open class CommandExecutor <: Resource {
+public abstract class CommandExecutor <: Resource {
     private let closed = AtomicBool(false)
 
     /**

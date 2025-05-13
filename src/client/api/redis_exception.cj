@@ -118,7 +118,7 @@ public open class RedisBroadcastException <: RedisException {
     }
 
     public func addReply(node: HostAndPort, message: String) {
-        replies.put(node, message)
+        replies.add(node, message)
     }
 
     public func getReplies() {

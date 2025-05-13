@@ -8,4 +8,4 @@ hyperion
 **/module-lock.json
 **/cjpm.lock
 **/unittest
-
+.idea/

@@ -28,7 +28,6 @@ internal import std.convert.Parsable
 internal import std.sync.AtomicBool
 internal import std.sync.AtomicReference
 internal import std.sync.ReentrantMutex
-internal import std.sync.sleep
 internal import hyperion.transport.ClientTcpEndpoint
 internal import redis_sdk.client.api.CommandArgs
 internal import redis_sdk.client.api.ParameterizedRedisCommand
@@ -87,7 +86,7 @@ public open class SentinelManager {
 
             let sentinelManager = SentinelManager(sentinelConfig)
             sentinelManager.initialize()
-            sentinelManagers.put(sentinelConfig, sentinelManager)
+            sentinelManagers.add(sentinelConfig, sentinelManager)
 
             // 新创建SentinelManager的也需要调用retain，确保引用计数正确
             sentinelManager.retain()
@@ -138,7 +137,7 @@ public open class SentinelManager {
 
         synchronized(sentinelManagerMutex) {
             if (!masterProviders.contains(masterProvider)) {
-                this.masterProviders.append(masterProvider)
+                this.masterProviders.add(masterProvider)
             }
         }
 
@@ -219,7 +218,7 @@ public open class SentinelManager {
             let subscriber = getOrBuildSubscriber(sentinel, sentinelSubscribers, sentinelConfig, threadPool)
             let masterName = sentinelConfig.masterName
             let listener = SentinelListener(this, sentinel, subscriber)
-            sentinelListeners.append(listener)
+            sentinelListeners.add(listener)
             spawn {
                 Thread.currentThread.name = "Sentinel-${sentinel}-of-${masterName}"
                 listener.run()
@@ -247,7 +246,7 @@ public open class SentinelManager {
         if (needSwitch) {
             let switchMasterProviders = ArrayList<SentinelMasterProvider>()
             synchronized(sentinelManagerMutex) {
-                switchMasterProviders.appendAll(masterProviders)
+                switchMasterProviders.add(all: masterProviders)
             }
 
             for (masterProvider in switchMasterProviders) {
@@ -340,7 +339,7 @@ public open class SentinelManager {
                 let command = RedisCommandBuilder.sentinelGetMasterAddrByName(masterName)
                 let getMasterResponse = subscriber.executeCommand<(String, String)>(command)
                 sentinelAvailable = true
-                sentinelSubscribers.put(hostAndPort, subscriber)
+                sentinelSubscribers.add(hostAndPort, subscriber)
                 if (let Some((address, port)) <- getMasterResponse) {
                     let master = HostAndPort(address, UInt16.parse(port))
                     return master

@@ -37,7 +37,7 @@ public class ScriptCommandsBuilderImpl <: ScriptCommandsBuilder {
     public func eval(script: String, keyCount: Int64, params: Array<String>): ParameterizedRedisCommand<?Any> {
         let commandArgs = CommandArgs().add(script).add(keyCount)
         if (keyCount > 0) {
-            var keys = Array<String>(keyCount, item: "")
+            var keys = Array<String>(keyCount, repeat: "")
             for (i in 0..keyCount) {
                 keys[i] = params[i]
             }
@@ -104,7 +104,7 @@ public class ScriptCommandsBuilderImpl <: ScriptCommandsBuilder {
         let commandArgs = CommandArgs().add(sha1).add(keyCount)
 
         if (keyCount > 0) {
-            var keys = Array<String>(keyCount, item: "")
+            var keys = Array<String>(keyCount, repeat: "")
             for (i in 0..keyCount) {
                 keys[i] = params[i]
             }

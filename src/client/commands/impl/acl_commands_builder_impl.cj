@@ -255,39 +255,39 @@ public class AclGetUserResponseBuilder <: ResponseBuilder<?HashMap<String, Any>>
         match (key) {
             case "flags" =>
                 let value = ResponseBuilderFactory.listOfStringBuilder.build(valueMessage)
-                userInfo.put(key, value)
+                userInfo.add(key, value)
             case "passwords" =>
                 let value = ResponseBuilderFactory.listOfStringBuilder.build(valueMessage)
-                userInfo.put(key, value)
+                userInfo.add(key, value)
             case "commands" =>
                 let value = ResponseBuilderFactory.stringBuilder.build(valueMessage)
-                userInfo.put(key, value)
+                userInfo.add(key, value)
             case "keys" => if (let Some(arrayMessage) <- (valueMessage as ArraysRedisMessage)) {
                 let value = ResponseBuilderFactory.listOfStringBuilder.build(arrayMessage)
-                userInfo.put(key, value)
+                userInfo.add(key, value)
             } else if (let Some(stringMessage) <- (valueMessage as BulkStringRedisMessage)) {
                 // Redis 7.0.0 
                 let value = ResponseBuilderFactory.stringBuilder.build(stringMessage)
                 let array = value.split(" ")
                 if (array.size > 0) {
-                    userInfo.put(key, ArrayList<String>(array))
+                    userInfo.add(key, ArrayList<String>(array))
                 } else {
-                    userInfo.put(key, value)
+                    userInfo.add(key, value)
                 }
             } else {
                 throw RedisException("Incompatible type, ${valueMessage.getType()} is not the expect type")
             }
             case "channels" => if (let Some(arrayMessage) <- (valueMessage as ArraysRedisMessage)) {
                 let value = ResponseBuilderFactory.listOfStringBuilder.build(arrayMessage)
-                userInfo.put(key, value)
+                userInfo.add(key, value)
             } else if (let Some(stringMessage) <- (valueMessage as BulkStringRedisMessage)) {
                 // Redis 7.0.0 
                 let value = ResponseBuilderFactory.stringBuilder.build(stringMessage)
                 let array = value.split(" ")
                 if (array.size > 0) {
-                    userInfo.put(key, ArrayList<String>(array))
+                    userInfo.add(key, ArrayList<String>(array))
                 } else {
-                    userInfo.put(key, value)
+                    userInfo.add(key, value)
                 }
             } else {
                 throw RedisException("Incompatible type, ${valueMessage.getType()} is not the expect type")
@@ -298,11 +298,11 @@ public class AclGetUserResponseBuilder <: ResponseBuilder<?HashMap<String, Any>>
                 if (let Some(children) <- arrayMessage.getValue()) {
                     for (child in children) {
                         let selectorEntry = ResponseBuilderFactory.stringToStringMapBuilder.build(child)
-                        selectors.append(selectorEntry)
+                        selectors.add(selectorEntry)
                     }
                 }
 
-                userInfo.put(key, selectors)
+                userInfo.add(key, selectors)
             }
             case _ => { => } // 未来版本扩展的Key
         }
@@ -320,7 +320,7 @@ public class AclLogEntriesResponseBuilder <: ResponseBuilder<ArrayList<HashMap<S
             if (let Some(children) <- arrayMessage.getValue()) {
                 for (child in children) {
                     let logEntries = ResponseBuilderFactory.stringToAnyMapBuilder.build(child)
-                    allLogEntries.append(logEntries)
+                    allLogEntries.add(logEntries)
                 }
             }
 

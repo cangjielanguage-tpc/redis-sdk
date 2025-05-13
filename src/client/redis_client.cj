@@ -26,7 +26,7 @@ package redis_sdk.client
 /**
  * RedisClient, 支持执行所有命令，包括哨兵模式和集群模式的管理命令。
  */
-public class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommands & ControlCommands & DataBaseCommands & ModuleCommands & PubSubCommands & ServerCommands & SentinelCommands & ClusterCommands & ShardPubSubCommands {
+public open class RedisClient <: UnifiedRedisClient & CommandCommands & ConfigCommands & ControlCommands & DataBaseCommands & ModuleCommands & PubSubCommands & ServerCommands & SentinelCommands & ClusterCommands & ShardPubSubCommands {
     private let clusterCommands: ClusterCommandsImpl
 
     private let commandCommands: CommandCommandsImpl

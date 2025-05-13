@@ -23,7 +23,7 @@
 
 package redis_sdk.client.api
 
-public abstract open class CommandArg {
+public abstract class CommandArg {
     public func getBytes(): Array<Byte>
 
     public func getEncodeSize(): Int64
@@ -57,7 +57,7 @@ public class CommandArgs {
     }
 
     public init(appendArg: CommandArg) {
-        args.append(appendArg)
+        args.addLast(appendArg)
         encodeSize += appendArg.getEncodeSize()
     }
 
@@ -71,8 +71,8 @@ public class CommandArgs {
 
     public func key(key: String) {
         let stringArg = StringArg(key)
-        keyArgs.append(key)
-        args.append(stringArg)
+        keyArgs.addLast(key)
+        args.addLast(stringArg)
         encodeSize += stringArg.getEncodeSize()
         return this
     }
@@ -80,8 +80,8 @@ public class CommandArgs {
     public func key(keys: Array<String>) {
         for (key in keys) {
             let stringArg = StringArg(key)
-            keyArgs.append(key)
-            args.append(stringArg)
+            keyArgs.addLast(key)
+            args.addLast(stringArg)
             encodeSize += stringArg.getEncodeSize()
         }
         return this
@@ -105,48 +105,48 @@ public class CommandArgs {
 
     public func add(value: String): CommandArgs {
         let stringArg = StringArg(value)
-        args.append(stringArg)
+        args.addLast(stringArg)
         encodeSize += stringArg.getEncodeSize()
         return this
     }
 
     public func add(value: Float64): CommandArgs {
         let doubleArg = DoubleArg(value)
-        args.append(doubleArg)
+        args.addLast(doubleArg)
         encodeSize += doubleArg.getEncodeSize()
         return this
     }
 
     public func add(value: Int64): CommandArgs {
         let integerArg = IntegerArg(value)
-        args.append(integerArg)
+        args.addLast(integerArg)
         encodeSize += integerArg.getEncodeSize()
         return this
     }
 
     public func add(value: Array<Byte>): CommandArgs {
         let bytesArg = BytesArg(value)
-        args.append(bytesArg)
+        args.addLast(bytesArg)
         encodeSize += bytesArg.getEncodeSize()
         return this
     }
 
     public func add(keyWord: ProtocolKeyword): CommandArgs {
         let bytesArg = BytesArg(keyWord.getBytes())
-        args.append(bytesArg)
+        args.addLast(bytesArg)
         encodeSize += bytesArg.getEncodeSize()
         return this
     }
 
     public func add(appendArg: CommandArg): CommandArgs {
-        args.append(appendArg)
+        args.addLast(appendArg)
         encodeSize += appendArg.getEncodeSize()
         return this
     }
 
     public func addAll(appendArgs: Array<CommandArg>): CommandArgs {
         for (commmandArg in appendArgs) {
-            args.append(commmandArg)
+            args.addLast(commmandArg)
             encodeSize += commmandArg.getEncodeSize()
         }
         return this
@@ -154,7 +154,7 @@ public class CommandArgs {
 
     public func addAll(appendArgs: ArrayList<CommandArg>): CommandArgs {
         for (commmandArg in appendArgs) {
-            args.append(commmandArg)
+            args.addLast(commmandArg)
             encodeSize += commmandArg.getEncodeSize()
         }
         return this
@@ -162,7 +162,7 @@ public class CommandArgs {
 
     public func addAll(appendArgs: CommandArgs): CommandArgs {
         for (commmandArg in appendArgs.args) {
-            args.append(commmandArg)
+            args.addLast(commmandArg)
             encodeSize += commmandArg.getEncodeSize()
         }
         return this

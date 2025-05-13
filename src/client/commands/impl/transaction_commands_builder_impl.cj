@@ -72,12 +72,12 @@ public class TransactionExecResponseBuilder <: ResponseBuilder<ArrayList<RedisMe
                 return val
             } else if (message.isNull()) {
                 let results = ArrayList<RedisMessage>()
-                results.append(NullRedisMessage())
+                results.add(NullRedisMessage())
                 return results
             }
         } else if (let Some(message) <- (message as NullRedisMessage)) {
             let results = ArrayList<RedisMessage>()
-            results.append(message)
+            results.add(message)
             return results
         }
         throw RedisException("Unsupported message type: ${message.getType()}")

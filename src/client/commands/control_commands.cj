@@ -66,7 +66,7 @@ public interface ControlCommandsBuilder {
     func memoryStats(): ParameterizedRedisCommand<MemoryStat>
 }
 
-public abstract open class ReplicationRole <: ToString {
+public abstract class ReplicationRole <: ToString {
     private let roleName: String
 
     public init(roleName: String) {
@@ -312,7 +312,7 @@ public class MemoryStat <: ToString {
     public let memorystat: Map<String, Any> = HashMap<String, Any>()
 
     public func addDbMemoryStat(dbMemoryStat: DBMemoryStat) {
-        dbMemoryStatList.append(dbMemoryStat)
+        dbMemoryStatList.add(dbMemoryStat)
     }
 
     public func toString() {

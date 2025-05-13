@@ -463,16 +463,16 @@ public class ZParams <: CompositeArg {
     }
 
     public func weights(weights: Array<Float64>): ZParams {
-        params.append(BytesArg(CommandKeyword.WEIGHTS))
+        params.add(BytesArg(CommandKeyword.WEIGHTS))
         for (weight in weights) {
-            params.append(DoubleArg(weight))
+            params.add(DoubleArg(weight))
         }
         return this
     }
 
     public func aggregate(aggregate: Aggregate): ZParams {
-        params.append(BytesArg(CommandKeyword.AGGREGATE))
-        params.append(BytesArg(aggregate.getBytes()))
+        params.add(BytesArg(CommandKeyword.AGGREGATE))
+        params.add(BytesArg(aggregate.getBytes()))
         return this
     }
 

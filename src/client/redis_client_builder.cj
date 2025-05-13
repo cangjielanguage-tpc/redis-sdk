@@ -169,7 +169,7 @@ public class RedisClientBuilder <: RedisClientBuilderBase {
      */
     public static func validClientEndPoint(endpoint: ClientTcpEndpoint) {
         try (session = endpoint.createSession()) {
-            // 触发连接创建
+        // 触发连接创建
         } catch (ex: Exception) {
             logger.error(ex.message, ex)
             throw RedisException(ex.message, ex)
@@ -346,33 +346,33 @@ public class HandshakeResponseBuilder <: ResponseBuilder<RedisServerInfo> {
             case "server" =>
                 let value = ResponseBuilderFactory.stringBuilder.build(valueMessage)
                 redisServerInfo.server = value
-                redisServerInfo.serverInfoMap.put(title, value)
+                redisServerInfo.serverInfoMap.add(title, value)
             case "version" =>
                 let value = ResponseBuilderFactory.stringBuilder.build(valueMessage)
                 redisServerInfo.version = value
-                redisServerInfo.serverInfoMap.put(title, value)
+                redisServerInfo.serverInfoMap.add(title, value)
             case "proto" =>
                 let value = ResponseBuilderFactory.integerBuilder.build(valueMessage)
                 redisServerInfo.proto = value
-                redisServerInfo.serverInfoMap.put(title, value)
+                redisServerInfo.serverInfoMap.add(title, value)
             case "id" =>
                 let value = ResponseBuilderFactory.integerBuilder.build(valueMessage)
                 redisServerInfo.id = value
-                redisServerInfo.serverInfoMap.put(title, value)
+                redisServerInfo.serverInfoMap.add(title, value)
             case "mode" =>
                 let value = ResponseBuilderFactory.stringBuilder.build(valueMessage)
                 redisServerInfo.mode = value
-                redisServerInfo.serverInfoMap.put(title, value)
+                redisServerInfo.serverInfoMap.add(title, value)
             case "role" =>
                 let value = ResponseBuilderFactory.stringBuilder.build(valueMessage)
                 redisServerInfo.role = value
-                redisServerInfo.serverInfoMap.put(title, value)
+                redisServerInfo.serverInfoMap.add(title, value)
             case "modules" =>
                 let modules = ModuleListResponseBuilder().build(valueMessage)
                 if (!modules.isEmpty()) {
-                    redisServerInfo.modules.appendAll(modules)
+                    redisServerInfo.modules.add(all: modules)
                 }
-                redisServerInfo.serverInfoMap.put(title, modules)
+                redisServerInfo.serverInfoMap.add(title, modules)
             case _ => { => } // 未来版本扩展的Key
         }
     }

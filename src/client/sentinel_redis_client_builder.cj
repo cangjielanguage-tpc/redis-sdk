@@ -56,8 +56,11 @@ public class SentinelRedisClientBuilder <: RedisClientBuilderBase {
         hostAndPorts: Array<HostAndPort>
     ): RedisClient {
         let clientBuilder = builder(masterName)
-        return clientBuilder.addSentinelHostAndPorts(hostAndPorts).sentinelUser(sentinelUser).sentinelPassword(
-            sentinelPassword).build()
+        return clientBuilder
+            .addSentinelHostAndPorts(hostAndPorts)
+            .sentinelUser(sentinelUser)
+            .sentinelPassword(sentinelPassword)
+            .build()
     }
 
     public static func buildMasterAuthClient(
@@ -76,8 +79,11 @@ public class SentinelRedisClientBuilder <: RedisClientBuilderBase {
         hostAndPorts: Array<HostAndPort>
     ): RedisClient {
         let clientBuilder = builder(masterName)
-        return clientBuilder.addSentinelHostAndPorts(hostAndPorts).masterUser(masterUser).masterPassword(masterPassword).
-            build()
+        return clientBuilder
+            .addSentinelHostAndPorts(hostAndPorts)
+            .masterUser(masterUser)
+            .masterPassword(masterPassword)
+            .build()
     }
 
     public static func buildSentinelAndMasterAuthClient(
@@ -87,8 +93,11 @@ public class SentinelRedisClientBuilder <: RedisClientBuilderBase {
         hostAndPorts: Array<HostAndPort>
     ): RedisClient {
         let clientBuilder = builder(masterName)
-        return clientBuilder.addSentinelHostAndPorts(hostAndPorts).sentinelPassword(sentinelPassword).masterPassword(
-            masterPassword).build()
+        return clientBuilder
+            .addSentinelHostAndPorts(hostAndPorts)
+            .sentinelPassword(sentinelPassword)
+            .masterPassword(masterPassword)
+            .build()
     }
 
     public static func buildSentinelAndMasterAuthClient(
@@ -100,8 +109,13 @@ public class SentinelRedisClientBuilder <: RedisClientBuilderBase {
         hostAndPorts: Array<HostAndPort>
     ): RedisClient {
         let clientBuilder = builder(masterName)
-        return clientBuilder.addSentinelHostAndPorts(hostAndPorts).sentinelUser(sentinelUser).sentinelPassword(
-            sentinelPassword).masterUser(masterUser).masterPassword(masterPassword).build()
+        return clientBuilder
+            .addSentinelHostAndPorts(hostAndPorts)
+            .sentinelUser(sentinelUser)
+            .sentinelPassword(sentinelPassword)
+            .masterUser(masterUser)
+            .masterPassword(masterPassword)
+            .build()
     }
 
     private let sentinelConfig: SentinelRedisClientConfig

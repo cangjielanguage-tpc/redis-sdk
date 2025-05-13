@@ -32,7 +32,7 @@ internal import std.collection.LinkedList
 internal import std.collection.Map
 internal import std.collection.Set
 internal import std.convert.Parsable
-internal import std.socket.SocketException
+internal import std.net.SocketException
 internal import std.sort.SortExtension
 internal import std.sync.AtomicBool
 internal import std.sync.AtomicInt64
@@ -43,7 +43,6 @@ internal import std.sync.Monitor
 internal import std.sync.IllegalSynchronizationStateException
 internal import std.sync.Timer
 internal import std.time.DateTime
-internal import std.time.{Duration, DurationExtension}
 internal import hyperion.logadapter.*
 internal import hyperion.threadpool.*
 internal import hyperion.transport.*

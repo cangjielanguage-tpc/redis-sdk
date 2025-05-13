@@ -178,7 +178,7 @@ public class LolwutParams <: CompositeArg {
     }
 
     public func optionalArguments(args: Array<String>): LolwutParams {
-        this.opargs.appendAll(args)
+        this.opargs.add(all: args)
         return this
     }
 

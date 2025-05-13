@@ -94,12 +94,12 @@ public class ModuleLoadExParams <: CompositeArg {
     private let args = ArrayList<String>()
 
     public func config(name: String, value: String): ModuleLoadExParams {
-        this.configs.append((name, value));
+        this.configs.add((name, value));
         return this
     }
 
     public func arg(arg: String): ModuleLoadExParams {
-        this.args.append(arg);
+        this.args.add(arg);
         return this;
     }
 

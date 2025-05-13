@@ -23,7 +23,7 @@
 
 package redis_sdk.client.api
 
-public abstract open class RedisMessage <: ToString {
+public abstract class RedisMessage <: ToString {
     private let messageType: RedisMessageType
 
     public init(messageType: RedisMessageType) {
@@ -186,7 +186,7 @@ public open class ArraysRedisMessage <: RedisMessage {
         }
 
         if (children.size < size) {
-            children.append(child)
+            children.add(child)
         } else {
             throw RedisException(
                 "Entries size exceeded, only ${size} entries is accepted, message type is: ${getType()}")
@@ -430,7 +430,7 @@ public class MapRedisMessage <: RedisMessage {
     public func addChild(key: RedisMessage, value: RedisMessage) {
         if (entries.size < size) {
             let keyValue = KeyValueMessagePair(key, value)
-            entries.append(keyValue)
+            entries.add(keyValue)
         } else {
             throw RedisException(
                 "Entries size exceeded, only ${size} entries is accepted, message type is: ${getType()}")
@@ -470,7 +470,7 @@ public class SetRedisMessage <: RedisMessage {
 
     public func addChild(child: RedisMessage) {
         if (entries.size < size) {
-            entries.append(child)
+            entries.add(child)
         } else {
             throw RedisException(
                 "Entries size exceeded, only ${size} entries is accepted, message type is: ${getType()}")
@@ -506,7 +506,7 @@ public class PushesRedisMessage <: RedisMessage {
 
     public func addChild(child: RedisMessage) {
         if (entries.size < size) {
-            entries.append(child)
+            entries.add(child)
         } else {
             throw RedisException(
                 "Entries size exceeded, only ${size} entries is accepted, message type is: ${getType()}")

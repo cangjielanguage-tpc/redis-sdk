@@ -269,7 +269,7 @@ public class ListOfClusterShardInfoResponseBuilder <: ResponseBuilder<ArrayList<
             let children = message.getValue()
             if (let Some(children) <- children) {
                 for (child in children) {
-                    res.append(ClusterShardInfoResponseBuilder.INSTANCE.build(child))
+                    res.add(ClusterShardInfoResponseBuilder.INSTANCE.build(child))
                 }
             }
             return res
@@ -291,10 +291,10 @@ public class ClusterShardInfoResponseBuilder <: ResponseBuilder<ClusterShardInfo
             let key = ResponseBuilderFactory.stringBuilder.build(keyValue.getKey())
             if (key == ClusterShardInfo.SLOTS) {
                 let slots = buildSlots(keyValue.getValue())
-                map.put(key, slots)
+                map.add(key, slots)
             } else if (key == ClusterShardInfo.NODES) {
                 let nodes = buildNodes(keyValue.getValue())
-                map.put(key, nodes)
+                map.add(key, nodes)
             }
         }
         return ClusterShardInfo(map)
@@ -313,13 +313,13 @@ public class ClusterShardInfoResponseBuilder <: ResponseBuilder<ClusterShardInfo
                         if (key == ClusterShardNodeInfo.ID || key == ClusterShardNodeInfo.ENDPOINT || key ==
                             ClusterShardNodeInfo.IP || key == ClusterShardNodeInfo.HOSTNAME || key ==
                             ClusterShardNodeInfo.ROLE || key == ClusterShardNodeInfo.HEALTH) {
-                            map.put(key, ResponseBuilderFactory.stringBuilder.build(keyValue.getValue()))
+                            map.add(key, ResponseBuilderFactory.stringBuilder.build(keyValue.getValue()))
                         } else if (key == ClusterShardNodeInfo.PORT || key == ClusterShardNodeInfo.TLS_PORT || key ==
                             ClusterShardNodeInfo.REPLICATION_OFFSET) {
-                            map.put(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
+                            map.add(key, ResponseBuilderFactory.integerBuilder.build(keyValue.getValue()))
                         }
                     }
-                    nodes.append(ClusterShardNodeInfo(map))
+                    nodes.add(ClusterShardNodeInfo(map))
                 }
             }
             return nodes
@@ -341,7 +341,7 @@ public class ClusterShardInfoResponseBuilder <: ResponseBuilder<ClusterShardInfo
                                 IntegerResponseBuilder.INSTANCE.build(end)
                             ]
                         )
-                        slots.append(slot)
+                        slots.add(slot)
                     }
                 }
             }
@@ -365,7 +365,7 @@ public class ClusterLinksResponseBuilder <: ResponseBuilder<ArrayList<HashMap<St
             let children = message.getValue()
             if (let Some(children) <- children) {
                 for (child in children) {
-                    res.append(processChildren(child))
+                    res.add(processChildren(child))
                 }
             }
             return res
@@ -379,7 +379,7 @@ public class ClusterLinksResponseBuilder <: ResponseBuilder<ArrayList<HashMap<St
         let res = HashMap<String, ?Any>()
         let keyValueMessages = ResponseBuilderFactory.listOfKeyValueBuilder.build(message)
         for (keyValue in keyValueMessages) {
-            res.put(
+            res.add(
                 ResponseBuilderFactory.stringBuilder.build(keyValue.getKey()),
                 ResponseBuilderHelper.unwrapToNillableAnySimpleType(keyValue.getValue())
             )

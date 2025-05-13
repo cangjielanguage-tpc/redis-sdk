@@ -91,7 +91,10 @@ public open class ClusterCommandExecutor <: CommandExecutor {
                 }
                 return executeCommand(endPoint.getOrThrow(), command)
             } catch (jnrcne: RedisClusterOperationException) {
-                logger.error("Failure to execute command ${command.getCommandType().name()}, error msg: ${jnrcne.message}", jnrcne)
+                logger.error(
+                    "Failure to execute command ${command.getCommandType().name()}, error msg: ${jnrcne.message}",
+                    jnrcne
+                )
                 throw jnrcne
             } catch (jre: RedisRedirectionException) {
                 if (let Some(ex) <- lastException) {

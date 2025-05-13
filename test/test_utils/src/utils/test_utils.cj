@@ -23,8 +23,8 @@
 
 package redis_sdk_test_utils.utils
 
-internal import encoding.json.stream.*
-internal import encoding.json.*
+internal import stdx.encoding.json.stream.*
+internal import stdx.encoding.json.*
 internal import std.fs.*
 internal import std.collection.*
 internal import std.convert.*

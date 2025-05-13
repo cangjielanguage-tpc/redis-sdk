@@ -23,7 +23,6 @@
 
 package redis_sdk.client.api
 
-import std.time.Duration
 import std.time.DateTime
 import std.collection.HashMap
 
