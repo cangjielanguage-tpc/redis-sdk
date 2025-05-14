@@ -3,7 +3,7 @@
 
 [package]
   vendor = "Beijing Baolande Software Corporation"
-  cjc-version = "0.53.4"
+  cjc-version = "0.60.5"
   name = "migrate_test"
   description = "Migrate command test"
   version = "2.0.0"

@@ -2,7 +2,7 @@
 
 [package]
   vendor = "Beijing Baolande Software Corporation"
-  cjc-version = "0.53.4"
+  cjc-version = "0.60.5"
   name = "list_example"
   description = "Redis Client: List Example"
   version = "2.0.0"
