@@ -135,16 +135,6 @@ public class ResponseBuilderHelper {
             if (let Some(value) <- (stringMessage.getValue() as T)) {
                 return value
             }
-        } else if (let Some(arrayMessage) <- (redisMessage as ArraysRedisMessage)) {
-            if (let Some(v) <- (ArrayList<String>(0) as T)) {
-                return ResponseBuilderFactory.listOfStringBuilder.build(arrayMessage) as T
-            }
-            if (let Some(v) <- (ArrayList<Float64>(0) as T)) {
-                return ResponseBuilderFactory.listOfDoubleBuilder.build(arrayMessage) as T
-            }
-            if (let Some(v) <- (ArrayList<Int64>(0) as T)) {
-                return ResponseBuilderFactory.listOfIntegerBuilder.build(arrayMessage) as T
-            }
         } else if (let Some(bulkStringMesage) <- (redisMessage as BulkStringRedisMessage)) {
             let bulkStringMesageVal = bulkStringMesage.getStringValue()
             if (let Some(bulkStringMesageVal) <- bulkStringMesageVal) {
@@ -159,12 +149,6 @@ public class ResponseBuilderHelper {
                 } else if (let Some(v) <- (1.1f64 as T)) {
                     return None<T>
                 } else if (let Some(test) <- (1 as T)) {
-                    return None<T>
-                } else if (let Some(test) <- (ArrayList<Int64>(0) as T)) {
-                    return None<T>
-                } else if (let Some(test) <- (ArrayList<Float64>(0) as T)) {
-                    return None<T>
-                } else if (let Some(test) <- (ArrayList<String>(0) as T)) {
                     return None<T>
                 } else {
                     throw RedisException("Incompatible type, ${redisMessage.getType()} is not the expect type")
@@ -1432,7 +1416,6 @@ public class ResponseBuilderFactory {
     public static let listOfNillableStringBuilder = ListOfNillableResponseBuilder<String>()
     public static let listOfNillableIntegerBuilder = ListOfNillableResponseBuilder<Int64>()
     public static let listOfNillableDoubleBuilder = ListOfNillableResponseBuilder<Float64>()
-    public static let listOfNillableListOfStringBuilder = ListOfNillableResponseBuilder<ArrayList<String>>()
     public static let tupleOfStringAndListResponseBuilder = TupleOfStringAndListResponseBuilder<String>()
     public static let tupleOfStringAndTupleListResponseBuilder = TupleOfStringAndTupleListResponseBuilder()
     public static let nillableTupleOfStringAndListResponseBuilder = NillableTupleOfStringAndListResponseBuilder<String>(

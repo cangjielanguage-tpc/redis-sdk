@@ -276,7 +276,7 @@ public class JsonCommandsBuilderImpl <: JsonCommandsBuilder {
         return ParameterizedRedisCommand<ArrayList<?ArrayList<String>>>(
             CommandType.JSONOBJKEYS,
             commandArgs,
-            ResponseBuilderFactory.listOfNillableListOfStringBuilder
+            InnerNillable2DMatrixBuilder<String>()
         )
     }
 
@@ -330,7 +330,7 @@ public class JsonCommandsBuilderImpl <: JsonCommandsBuilder {
         return ParameterizedRedisCommand<ArrayList<?ArrayList<String>>>(
             CommandType.JSONTYPE,
             commandArgs,
-            ResponseBuilderFactory.listOfNillableListOfStringBuilder
+            InnerNillable2DMatrixBuilder<String>()
         )
     }
 
