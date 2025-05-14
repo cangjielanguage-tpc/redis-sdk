@@ -116,7 +116,7 @@ public class ControlCommandsImpl <: BaseCommand & ControlCommands {
     public func aclDryRun(username: String, redisCommand: RedisCommand): String {
         let commandArgs = CommandArgs().add(CommandKeyword.DRYRUN).add(username)
         commandArgs.add(redisCommand.getCommandType())
-        commandArgs.addAll(commandArgs)
+        commandArgs.addAll(redisCommand.getCommandArgs())
 
         let parameterizedCommand = ParameterizedRedisCommand<String>(
             CommandType.ACL,
