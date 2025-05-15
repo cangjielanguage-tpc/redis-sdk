@@ -1432,7 +1432,6 @@ public class ResponseBuilderFactory {
     public static let nillableIntegerDoubleTupleBuilder = NillableIntegerDoubleTupleResponseBuilder()
     public static let listOfStringTupleBuilder = ListOfStringTupleResponseBuilder()
     public static let listOfStringDoubleTupleBuilder = ListOfStringDoubleTupleResponseBuilder()
-    public static let stringToAnyMapBuilder = PrimitiveMapResponseBuilder<Any>()
     public static let stringToStringMapBuilder = PrimitiveMapResponseBuilder<String>()
     public static let stringToIntegerMapBuilder = PrimitiveMapResponseBuilder<Int64>()
     public static let listOfKeyValueBuilder = ListOfKeyValueResponseBuilder()

@@ -319,7 +319,7 @@ public class AclLogEntriesResponseBuilder <: ResponseBuilder<ArrayList<HashMap<S
 
             if (let Some(children) <- arrayMessage.getValue()) {
                 for (child in children) {
-                    let logEntries = ResponseBuilderFactory.stringToAnyMapBuilder.build(child)
+                    let logEntries = ResponseBuilderFactory.mapOfAnyBuilder.build(child)
                     allLogEntries.add(logEntries)
                 }
             }
