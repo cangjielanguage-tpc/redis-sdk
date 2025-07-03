@@ -27,11 +27,20 @@ Redis仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
 `> git clone https://gitcode.com/Cangjie-TPC/redis-sdk.git`
 
 ### 1.4 通过源码方式引入Redis客户端依赖
-仓颉0.53.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+
+仓颉1.0.0 LTS版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
 
 ```
 [dependencies]
-  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "2.0.0"}
+  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "3.0.0"}
+```
+
+
+仓颉0.53.18 Beta版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+
+```
+[dependencies]
+  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "Branch_cj0.53.18", version = "2.0.0"}
 ```
 
 仓颉0.45.2和0.51.4版本，请参考[Branch_cj0.51.4](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.51.4)分支中的说明。

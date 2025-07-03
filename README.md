@@ -8,7 +8,7 @@
 
 ## <img alt="" src="./docs/images/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 1 介绍
 
-仓颉原生Redis客户端。已适配仓颉0.53.18 Beta版本 <br>
+仓颉原生Redis客户端。已适配仓颉1.0.0 LTS版本 <br>
 依赖库为[Hyperion TCP框架](https://gitcode.com/Cangjie-TPC/hyperion.git)，由[北京宝兰德软件股份有限公司](https://www.bessystem.com)实现。<br>
 API设计参考如下项目： <br>
 https://github.com/redis/jedis <br>
@@ -26,16 +26,18 @@ https://github.com/lettuce-core/lettuce-io
 7. 完备的单元测试覆盖
 8. 架构简洁，易于扩展
 
-## 开发计划
-1. 2024.3.22  完成支持单机模式的RESP2和RESP3协议的客户端，提供Beta版本
-2. 2024.4.16  完成支持Sentinel集群模式的客户端，提供Beta版本
-3. 2024.5.31  完成支持Redis集群模式的客户端，提供Beta版本
-4. 2024.6.30  完成1.0.0 RC版本的发布
-
 ## 支持版本
 Redis 7.x： 目前在Redis 7.0.0——Redis 7.2.4版本上完成兼容性测试 <br>
 Redis 6.x： 目前在Redis 6.0.0——Redis 6.2.14版本上完成兼容性测试 <br>
 其他版本的兼容性测试陆续完善中，敬请期待<br>
+
+## 仓颉SDK和分支对应关系
+| 仓颉SDK版本       | 分支                                                                               |
+| -----------------| ---------------------------------------------------------------------------------- |
+| 1.0.0 LTS        | [master](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/master)   |
+| 0.60.5           | [Branch_cj0.60.5](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.60.5)   |
+| 0.53.18 Beta     | [Branch_cj0.53.18](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.53.18) |
+| 0.45.2和0.51.4   | [Branch_cj0.51.4](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.51.4)   |
 
 ## 工程目录结构
 工程目录结构<br>
@@ -283,11 +285,18 @@ String类型，支持超时参数的SET命令的实现如下：
  export LD_LIBRARY_PATH=$CANGJIE_STDX_PATH:$LD_LIBRARY_PATH
  ```
 
-仓颉0.53.4以上版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+仓颉1.0.0 LTS版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
 
 ```
 [dependencies]
-  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "2.0.0"}
+  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "master", version = "3.0.0"}
+```
+
+仓颉0.53.18 Beta版本：在项目的cjpm.toml中添加dependencies引入redis_sdk依赖：
+
+```
+[dependencies]
+  redis_sdk = {git = "https://gitcode.com/Cangjie-TPC/redis-sdk.git", branch = "Branch_cj0.53.18", version = "2.0.0"}
 ```
 
 仓颉0.45.2和0.51.4版本，请参考[Branch_cj0.51.4](https://gitcode.com/Cangjie-TPC/redis-sdk/tree/Branch_cj0.51.4)分支中的说明。
