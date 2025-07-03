@@ -1,12 +1,12 @@
 [dependencies]
-  redis_sdk_test_utils = { path = "../../test_utils", version = "2.0.0" }
+  redis_sdk_test_utils = { path = "../../test_utils", version = "3.0.0" }
 
 [package]
   vendor = "Beijing Baolande Software Corporation"
-  cjc-version = "0.60.5"
+  cjc-version = "1.0.0"
   name = "migrate_test"
   description = "Migrate command test"
-  version = "2.0.0"
+  version = "3.0.0"
   compile-option = "-g -O0"
   link-option = ""
   output-type = "static"
