@@ -26,7 +26,7 @@ package redis_sdk.client
 public open class ClusterInfoCache {
     static let logger: Logger = LoggerFactory.getLogger("redis-sdk")
 
-    private static let initCacheLock = ReentrantMutex()
+    private static let initCacheLock = Mutex()
 
     private static let idGenerator = AtomicInt64(0)
 
@@ -43,11 +43,11 @@ public open class ClusterInfoCache {
 
     private let respVersionAware: RespVersionAware = DefaultRespVersionAware()
 
-    private let rwl = ReentrantReadWriteMutex()
+    private let rwl = ReadWriteLock()
 
-    private let r = rwl.readMutex
+    private let r = rwl.readLock
 
-    private let w = rwl.writeMutex
+    private let w = rwl.writeLock
 
     private let slots = Array<?ClientTcpEndpoint>(CLUSTER_HASHSLOTS, repeat: None)
 
@@ -57,14 +57,14 @@ public open class ClusterInfoCache {
 
     private let threadPool: ThreadPool
 
-    private let rediscoverLock = ReentrantMutex()
+    private let rediscoverLock = Mutex()
 
     private let initialized = AtomicBool(false)
 
     /**
      * 处理Cache引用相关的锁
      */
-    private let refCacheMutex = ReentrantMutex()
+    private let refCacheMutex = Mutex()
 
     private let clusterConnectionProviders = ArrayList<ClusterConnectionProvider>()
 

@@ -1151,7 +1151,7 @@ public class KeyCommandsTest {
             let sortValues = client.sort(testSortNumberListKey1)
             println(sortValues)
             let expected = testSortNumberListValue1.clone()
-            expected.sort()
+            sort(expected)
             @Assert(sortValues.toArray(), expected)
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -1182,7 +1182,7 @@ public class KeyCommandsTest {
             let sortValues = client.lrange(testSortNumberDestKey1, 0, client.llen(testSortNumberDestKey1) - 1)
             println(sortValues)
             let expected = testSortNumberListValue1.clone()
-            expected.sort()
+            sort(expected)
             @Assert(sortValues.toArray(), expected)
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -1208,14 +1208,14 @@ public class KeyCommandsTest {
             var sortValues = client.sort(testSortAplphaListKey1, SortingParams().alpha())
             println(sortValues)
             var expected = testSortAplphaListValue1.clone()
-            expected.sort()
+            sort(expected)
             @Assert(TestUtils.extractToNoneOptionList(sortValues).toArray(), expected)
 
             println("SORT ${testSortAplphaListKey1} ASC")
             sortValues = client.sort(testSortAplphaListKey1, SortingParams().alpha().asc())
             println(sortValues)
             expected = testSortAplphaListValue1.clone()
-            expected.sort()
+            sort(expected)
             @Assert(TestUtils.extractToNoneOptionList(sortValues).toArray(), expected)
 
             println("SORT ${testSortAplphaListKey1} DESC")
@@ -1386,14 +1386,14 @@ public class KeyCommandsTest {
             var sortValues = client.sortReadonly(testSortAplphaListKey1, SortingParams().alpha())
             println(sortValues)
             var expected = testSortAplphaListValue1.clone()
-            expected.sort()
+            sort(expected)
             @Assert(TestUtils.extractToNoneOptionList(sortValues).toArray(), expected)
 
             println("SORT ${testSortAplphaListKey1} ASC")
             sortValues = client.sortReadonly(testSortAplphaListKey1, SortingParams().alpha().asc())
             println(sortValues)
             expected = testSortAplphaListValue1.clone()
-            expected.sort()
+            sort(expected)
             @Assert(TestUtils.extractToNoneOptionList(sortValues).toArray(), expected)
 
             println("SORT ${testSortAplphaListKey1} DESC")

@@ -31,7 +31,7 @@ public class ClusterCommandsTest {
     private var redisClient: ?RedisClient = None<RedisClient>
     private var operateHostAndPort: ?HostAndPort = None
     private var forgetOperateNodeId: ?String = None
-    private let mutex = ReentrantMutex()
+    private let mutex = Mutex()
 
     @BeforeAll
     protected func beforeAll(): Unit {

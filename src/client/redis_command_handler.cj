@@ -31,7 +31,7 @@ public class RedisCommandHandler <: SingularMessageIoFilter {
     }
 
     // 每个连接一个命令队列
-    private let commandsQueueMap = ConcurrentHashMap<Connection, BlockingQueue<RedisCommand>>()
+    private let commandsQueueMap = ConcurrentHashMap<Connection, LinkedBlockingQueue<RedisCommand>>()
 
     public init() {
         // 出现异常时不能跳过此IoFilter
@@ -97,7 +97,7 @@ public class RedisCommandHandler <: SingularMessageIoFilter {
      */
     public open func processInboundException(context: IoFilterContext, session: Session, ex: Exception): Unit {
         let commandsQueue = getCommandsQueue(session.connection)
-        while (let Some(command) <- commandsQueue.tryDequeue()) {
+        while (let Some(command) <- commandsQueue.tryRemove()) {
             // 主动关闭连接导致读数据异常的场景，命令队列中不一定存在RedisCommand
             command.setException(ex)
         }
@@ -145,14 +145,14 @@ public class RedisCommandHandler <: SingularMessageIoFilter {
     /**
      * 获取连接对应的命令队列
      */
-    private func getCommandsQueue(conn: Connection): BlockingQueue<RedisCommand> {
+    private func getCommandsQueue(conn: Connection): LinkedBlockingQueue<RedisCommand> {
         var commandsQueue = commandsQueueMap.get(conn)
         if (let Some(commandsQueue) <- commandsQueue) {
             return commandsQueue
         }
 
-        let createdCommandsQueue = BlockingQueue<RedisCommand>()
-        commandsQueue = commandsQueueMap.putIfAbsent(conn, createdCommandsQueue)
+        let createdCommandsQueue = LinkedBlockingQueue<RedisCommand>()
+        commandsQueue = commandsQueueMap.addIfAbsent(conn, createdCommandsQueue)
         if (let Some(commandsQueue) <- commandsQueue) {
             return commandsQueue
         } else {
@@ -211,21 +211,21 @@ public class RedisCommandHandler <: SingularMessageIoFilter {
  * 用于保证命令入队的顺序，跟请求报文写出的顺序一致
  */
 class EnqueueCommandTask <: WriteActionListener {
-    private let commandQueue: BlockingQueue<RedisCommand>
+    private let commandQueue: LinkedBlockingQueue<RedisCommand>
     private let command: RedisCommand
 
-    public init(commandQueue: BlockingQueue<RedisCommand>, redisCommand: RedisCommand) {
+    public init(commandQueue: LinkedBlockingQueue<RedisCommand>, redisCommand: RedisCommand) {
         this.commandQueue = commandQueue
         this.command = redisCommand
     }
 
     public func beforeWrite() {
         // 将命令入队
-        if (commandQueue.tryEnqueue(command)) {
+        if (commandQueue.tryAdd(command)) {
             return
         }
 
-        commandQueue.enqueue(command)
+        commandQueue.add(command)
     }
 }
 
@@ -234,20 +234,20 @@ class EnqueueCommandTask <: WriteActionListener {
  */
 class DequeueCommandTask <: ReadCompletionListener {
     static let DEQUEUE_COMMAND_KEY = "__dq_cmd"
-    private let commandQueue: BlockingQueue<RedisCommand>
+    private let commandQueue: LinkedBlockingQueue<RedisCommand>
 
-    public init(commandQueue: BlockingQueue<RedisCommand>) {
+    public init(commandQueue: LinkedBlockingQueue<RedisCommand>) {
         this.commandQueue = commandQueue
     }
 
     public func afterRead(completion: ReadCompletion): Unit {
         // 将RedisCommand出队
-        if (let Some(command) <- commandQueue.tryDequeue()) {
+        if (let Some(command) <- commandQueue.tryRemove()) {
             completion.setAttribute(DEQUEUE_COMMAND_KEY, command)
             return
         }
 
-        let command = commandQueue.dequeue()
+        let command = commandQueue.remove()
         completion.setAttribute(DEQUEUE_COMMAND_KEY, command)
     }
 }

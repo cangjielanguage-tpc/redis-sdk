@@ -37,7 +37,7 @@ public class CachedLogEntriesOutputStream <: OutputStream {
      */
     private let logEntries: ArrayList<String>
 
-    private let mutex = ReentrantMutex()
+    private let mutex = Mutex()
 
     public init(out: OutputStream) {
         this.delegate = out

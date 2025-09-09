@@ -23,17 +23,6 @@
 
 package redis_sdk.client
 
-internal import std.collection.HashMap
-internal import std.convert.Parsable
-internal import std.sync.AtomicBool
-internal import std.sync.AtomicReference
-internal import std.sync.ReentrantMutex
-internal import hyperion.transport.ClientTcpEndpoint
-internal import redis_sdk.client.api.CommandArgs
-internal import redis_sdk.client.api.ParameterizedRedisCommand
-internal import redis_sdk.client.api.SentinelKeyWord
-internal import redis_sdk.client.api.SubscriberListener
-
 /**
  * 维护哨兵模式的高可用集群的状态。
  *
@@ -41,7 +30,7 @@ internal import redis_sdk.client.api.SubscriberListener
 public open class SentinelManager {
     static let logger: Logger = LoggerFactory.getLogger("redis-sdk")
 
-    private static let initManagerLock = ReentrantMutex()
+    private static let initManagerLock = Mutex()
 
     private static let idGenerator = AtomicInt64(0)
 
@@ -68,7 +57,7 @@ public open class SentinelManager {
 
     private let masterProviders = ArrayList<SentinelMasterProvider>()
 
-    private let sentinelManagerMutex = ReentrantMutex()
+    private let sentinelManagerMutex = Mutex()
 
     private var closeTaskRef: ?CloseSentinelManagerTask = None
 

@@ -36,7 +36,11 @@ public open class RedisCommand {
 
     private var exception: ?Exception = None<Exception>
 
-    private let monitor = Monitor()
+    private let mutex = Mutex()
+
+    private let monitor = synchronized (mutex) {
+        mutex.condition()
+    }
 
     public init(commandType: CommandType) {
         this.commandType = commandType
@@ -110,14 +114,14 @@ public open class RedisCommand {
 
     public func setResponse(response: RedisMessage) {
         this.response = response
-        synchronized(monitor) {
+        synchronized(mutex) {
             monitor.notifyAll()
         }
     }
 
     public func setException(exception: Exception) {
         this.exception = exception
-        synchronized(monitor) {
+        synchronized(mutex) {
             monitor.notifyAll()
         }
     }
@@ -145,7 +149,7 @@ public open class RedisCommand {
 
         let endTime = DateTime.now().toUnixTimeStamp().toMilliseconds() + duration.toMilliseconds()
         var remainingTime = duration.toMilliseconds()
-        synchronized(monitor) {
+        synchronized(mutex) {
             while (true) {
                 if (let Some(message) <- response) {
                     return message
@@ -174,7 +178,7 @@ public open class RedisCommand {
     }
 
     public func clear() {
-        synchronized(monitor) {
+        synchronized(mutex) {
             response = None
             exception = None
         }

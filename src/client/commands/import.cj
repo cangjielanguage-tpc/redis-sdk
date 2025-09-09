@@ -29,6 +29,6 @@ internal import std.collection.Map
 internal import std.collection.Set
 internal import std.convert.Parsable
 internal import std.sync.AtomicBool
-internal import std.sync.ReentrantMutex
+internal import std.sync.Mutex
 internal import std.time.DateTime
 internal import redis_sdk.client.api.*

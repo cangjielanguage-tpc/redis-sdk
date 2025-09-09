@@ -28,7 +28,7 @@ internal import std.collection.Set
 internal import std.collection.HashSet
 internal import std.collection.HashMap
 internal import std.collection.ArrayList
-internal import std.collection.concurrent.BlockingQueue
+internal import std.collection.concurrent.LinkedBlockingQueue
 internal import std.convert.*
 internal import std.math.*
 internal import std.sort.*

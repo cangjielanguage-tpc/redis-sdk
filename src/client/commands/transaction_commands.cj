@@ -34,7 +34,7 @@ public abstract class Transaction <: BaseCommand & TransactionCommands {
 
     protected let multiResponses: ArrayList<TransactionResponse>
 
-    protected let transactionLock = ReentrantMutex()
+    protected let transactionLock = Mutex()
 
     public init(commandExecutor: CommandExecutor) {
         super(commandExecutor)

@@ -235,11 +235,11 @@ public class PubsubCommandsTest {
 }
 
 class TestSubscriberListener <: SubscriberListener {
-    private let messages = BlockingQueue<(String, String)>()
+    private let messages = LinkedBlockingQueue<(String, String)>()
 
-    private let pmessages = BlockingQueue<(String, String, String)>()
+    private let pmessages = LinkedBlockingQueue<(String, String, String)>()
 
-    private let pongResponses = BlockingQueue<String>()
+    private let pongResponses = LinkedBlockingQueue<String>()
 
     private let dequeueTimeout = Duration.second * 3
 
@@ -257,12 +257,12 @@ class TestSubscriberListener <: SubscriberListener {
 
     public func onMessage(channel: String, message: String): Unit {
         println("Receive mesage: ${message} from channel ${channel}")
-        messages.enqueue((channel, message))
+        messages.add((channel, message))
     }
 
     public func onPMessage(pattern: String, channel: String, message: String): Unit {
         println("Receive pmesage: ${message} from channel ${channel}, pattern: ${pattern}")
-        pmessages.enqueue((pattern, channel, message))
+        pmessages.add((pattern, channel, message))
     }
 
     public func onSubscribe(channel: String, subscribedChannels: Int64): Unit {
@@ -283,7 +283,7 @@ class TestSubscriberListener <: SubscriberListener {
 
     public func onPong(message: String): Unit {
         println("Receive pong mesage: ${message}")
-        pongResponses.enqueue(message)
+        pongResponses.add(message)
     }
 
     public func onExceptionCaught(ex: Exception): Unit {

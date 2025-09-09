@@ -42,15 +42,19 @@ public open class RedisSubscriber <: Subscriber & Resource {
 
     private var checkSubscribeMessageInterval: Duration = Duration.second * 30
 
-    private let switchModeMutex = ReentrantMutex()
+    private let switchModeMutex = Mutex()
 
-    private let blockSubscribeMonitor = Monitor()
+    private let blockSubscribeMutex = Mutex()
+
+    private let blockSubscribeMonitor = synchronized(blockSubscribeMutex) {
+        blockSubscribeMutex.condition()
+    }
 
     private let subscribedChannels = HashSet<String>()
 
     private let psubscribedChannels = HashSet<String>()
 
-    private let subscribedChannelsMutex = ReentrantMutex()
+    private let subscribedChannelsMutex = Mutex()
 
     private let closed = AtomicBool(false)
 
@@ -318,7 +322,7 @@ public open class RedisSubscriber <: Subscriber & Resource {
 
         var keepSubscribe = true
         while (keepSubscribe) {
-            synchronized(blockSubscribeMonitor) {
+            synchronized(blockSubscribeMutex) {
                 try {
                     blockSubscribeMonitor.wait()
                     if (supportRecover()) {
@@ -338,7 +342,7 @@ public open class RedisSubscriber <: Subscriber & Resource {
     }
 
     public open func exitBlockSubscribe() {
-        synchronized(blockSubscribeMonitor) {
+        synchronized(blockSubscribeMutex) {
             try {
                 blockSubscribeMonitor.notifyAll()
             } catch (ex: IllegalSynchronizationStateException) {
@@ -381,7 +385,7 @@ public open class RedisSubscriber <: Subscriber & Resource {
 
         var keepSubscribe = true
         while (keepSubscribe) {
-            synchronized(blockSubscribeMonitor) {
+            synchronized(blockSubscribeMutex) {
                 try {
                     blockSubscribeMonitor.wait()
                     if (supportRecover()) {

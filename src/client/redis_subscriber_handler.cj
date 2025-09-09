@@ -38,10 +38,10 @@ public class RedisSubscriberHandler <: SingularMessageIoFilter {
     }
 
     // 每个连接一个命令队列
-    private let commandsQueueMap = ConcurrentHashMap<Connection, BlockingQueue<RedisCommand>>()
+    private let commandsQueueMap = ConcurrentHashMap<Connection, LinkedBlockingQueue<RedisCommand>>()
 
     // 每个连接一个响应队列, 用于处理订阅模式的命令
-    private let responseQueueMap = ConcurrentHashMap<Connection, BlockingQueue<SubscribeResponse>>()
+    private let responseQueueMap = ConcurrentHashMap<Connection, LinkedBlockingQueue<SubscribeResponse>>()
 
     public init() {
         // 出现异常时不能跳过此IoFilter
@@ -59,23 +59,23 @@ public class RedisSubscriberHandler <: SingularMessageIoFilter {
             let subscribeResponse = SubscribeResponse()
             if (let Some(exception) <- context.getException()) {
                 subscribeResponse.exception = exception
-                responseQueue.enqueue(subscribeResponse)
+                responseQueue.add(subscribeResponse)
                 return
             }
 
             if (let Some(redisMessage) <- (inMessage as RedisMessage)) {
                 // 订阅模式时，不能忽略Pushes
                 subscribeResponse.redisMessage = redisMessage
-                responseQueue.enqueue(subscribeResponse)
+                responseQueue.add(subscribeResponse)
                 return
             }
 
             let exception = TransportException("Unsupported message, only accept RedisMessage")
             subscribeResponse.exception = exception
-            responseQueue.enqueue(subscribeResponse)
+            responseQueue.add(subscribeResponse)
         } else {
             let commandsQueue = getCommandsQueue(session.connection)
-            let command = commandsQueue.dequeue()
+            let command = commandsQueue.remove()
 
             if (let Some(exception) <- context.getException()) {
                 command.setException(exception)
@@ -106,10 +106,10 @@ public class RedisSubscriberHandler <: SingularMessageIoFilter {
             // 订阅模式
             let subscribeResponse = SubscribeResponse()
             subscribeResponse.exception = ex
-            responseQueue.enqueue(subscribeResponse)
+            responseQueue.add(subscribeResponse)
         } else {
             let commandsQueue = getCommandsQueue(session.connection)
-            while (let Some(command) <- commandsQueue.tryDequeue()) {
+            while (let Some(command) <- commandsQueue.tryRemove()) {
                 // 主动关闭连接导致读数据异常的场景，命令队列中不一定存在RedisCommand
                 command.setException(ex)
             }
@@ -132,7 +132,7 @@ public class RedisSubscriberHandler <: SingularMessageIoFilter {
             if (getResponseQueue(session.connection).isNone()) {
                 // 非订阅模式，入栈命令
                 let commandsQueue = getCommandsQueue(session.connection)
-                commandsQueue.enqueue(redisCommand)
+                commandsQueue.add(redisCommand)
             }
 
             return
@@ -162,8 +162,8 @@ public class RedisSubscriberHandler <: SingularMessageIoFilter {
             return
         }
 
-        let craetedResponseQueue = BlockingQueue<SubscribeResponse>()
-        responseQueue = responseQueueMap.putIfAbsent(conn, craetedResponseQueue)
+        let craetedResponseQueue = LinkedBlockingQueue<SubscribeResponse>()
+        responseQueue = responseQueueMap.addIfAbsent(conn, craetedResponseQueue)
         if (responseQueue.isNone()) {
             let removeListener = RomoveResponseQueueLister(conn, this)
             conn.addListener(removeListener)
@@ -175,7 +175,7 @@ public class RedisSubscriberHandler <: SingularMessageIoFilter {
     /**
      * 获取连接对应的响应队列
      */
-    private func getResponseQueue(conn: Connection): ?BlockingQueue<SubscribeResponse> {
+    private func getResponseQueue(conn: Connection): ?LinkedBlockingQueue<SubscribeResponse> {
         let responseQueue = responseQueueMap.get(conn)
         if (let Some(responseQueue) <- responseQueue) {
             return responseQueue
@@ -190,7 +190,7 @@ public class RedisSubscriberHandler <: SingularMessageIoFilter {
     public func popSubscribeResponse(session: Session, waitTime: Duration): ?SubscribeResponse {
         try {
             if (let Some(responseQueue) <- getResponseQueue(session.connection)) {
-                return responseQueue.dequeue(waitTime)
+                return responseQueue.remove(waitTime)
             }
 
             throw RedisException("Not in subscribe mode")
@@ -213,14 +213,14 @@ public class RedisSubscriberHandler <: SingularMessageIoFilter {
     /**
      * 获取连接对应的命令队列
      */
-    private func getCommandsQueue(conn: Connection): BlockingQueue<RedisCommand> {
+    private func getCommandsQueue(conn: Connection): LinkedBlockingQueue<RedisCommand> {
         var commandsQueue = commandsQueueMap.get(conn)
         if (let Some(commandsQueue) <- commandsQueue) {
             return commandsQueue
         }
 
-        let createdCommandsQueue = BlockingQueue<RedisCommand>()
-        commandsQueue = commandsQueueMap.putIfAbsent(conn, createdCommandsQueue)
+        let createdCommandsQueue = LinkedBlockingQueue<RedisCommand>()
+        commandsQueue = commandsQueueMap.addIfAbsent(conn, createdCommandsQueue)
         if (let Some(commandsQueue) <- commandsQueue) {
             return commandsQueue
         } else {

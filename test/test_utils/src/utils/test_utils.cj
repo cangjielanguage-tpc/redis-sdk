@@ -28,7 +28,7 @@ internal import stdx.encoding.json.*
 internal import std.fs.*
 internal import std.collection.*
 internal import std.convert.*
-internal import std.sync.ReentrantMutex
+internal import std.sync.Mutex
 internal import std.fs.Path
 internal import std.fs.OpenMode
 internal import std.env.getWorkingDirectory
@@ -59,7 +59,7 @@ public class TestUtils {
     private static var redisClient: ?RedisClient = None
     private static var redisSubscriber: ?RedisSubscriber = None
 
-    private static let mutex = ReentrantMutex()
+    private static let mutex = Mutex()
 
     public static func getPassword(): ?String {
         return password

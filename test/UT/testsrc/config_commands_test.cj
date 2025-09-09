@@ -119,7 +119,7 @@ public class ConfigCommandsTest {
             configs = client.configGet("slowlog-max-len", "loglevel")
             println(configs)
             let configValues = ArrayList<String>(configs.values())
-            configValues.sort()
+            sort(configValues)
             @Assert(configValues.toArray(), ["256", "verbose"])
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -164,7 +164,7 @@ public class ConfigCommandsTest {
             configs = client.configGet("slowlog-max-len", "loglevel")
             println(configs)
             let configValues = ArrayList<String>(configs.values())
-            configValues.sort()
+            sort(configValues)
             @Assert(configValues.toArray(), ["256", "verbose"])
         } catch (ex: Exception) {
             ex.printStackTrace()

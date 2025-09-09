@@ -23,16 +23,6 @@
 
 package redis_sdk.client
 
-internal import std.collection.HashMap
-internal import std.sync.AtomicReference
-internal import std.sync.AtomicOptionReference
-internal import std.sync.ReentrantMutex
-internal import std.convert.Parsable
-internal import hyperion.transport.ClientTcpEndpoint
-internal import redis_sdk.client.api.CommandArgs
-internal import redis_sdk.client.api.ParameterizedRedisCommand
-internal import redis_sdk.client.api.SentinelKeyWord
-
 /**
  * 哨兵模式下的命令执行器
  */

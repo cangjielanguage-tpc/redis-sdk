@@ -42,7 +42,7 @@ public open class SentinelMasterProvider <: Hashable & Equatable<SentinelMasterP
 
     private let masterEndpoint: AtomicReference<ClientTcpEndpoint>
 
-    private let switchMasterLock = ReentrantMutex()
+    private let switchMasterLock = Mutex()
 
     private let switchingMaster = AtomicBool(false)
 

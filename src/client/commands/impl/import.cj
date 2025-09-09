@@ -24,7 +24,7 @@
 package redis_sdk.client.commands.impl
 
 internal import std.collection.ArrayList
-internal import std.collection.concurrent.BlockingQueue
+internal import std.collection.concurrent.LinkedBlockingQueue
 internal import std.collection.HashMap
 internal import std.collection.HashSet
 internal import std.collection.LinkedList
@@ -32,6 +32,6 @@ internal import std.collection.Map
 internal import std.collection.Set
 internal import std.convert.Parsable
 internal import std.sync.AtomicBool
-internal import std.sync.ReentrantMutex
+internal import std.sync.Mutex
 internal import redis_sdk.client.api.*
 internal import redis_sdk.client.commands.*

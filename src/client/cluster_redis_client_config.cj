@@ -126,7 +126,7 @@ public class ClusterRedisClientConfig <: RedisClientConfigBase & Hashable & Equa
         // 先排序再计算HashCode
         let sortedHostAndPorts = ArrayList<HostAndPort>()
         sortedHostAndPorts.add(all: clusterHostAndPorts)
-        sortedHostAndPorts.sort()
+        sort(sortedHostAndPorts)
         for (hostAndPort in sortedHostAndPorts) {
             hashCode = hashCode + prime * hostAndPort.hashCode()
         }
@@ -212,11 +212,11 @@ public class ClusterRedisClientConfig <: RedisClientConfigBase & Hashable & Equa
 
         let sortedHostAndPorts = ArrayList<HostAndPort>()
         sortedHostAndPorts.add(all: hostAndPorts)
-        sortedHostAndPorts.sort()
+        sort(sortedHostAndPorts)
 
         let otherSortedHostAndPorts = ArrayList<HostAndPort>()
         otherSortedHostAndPorts.add(all: otherHostAndPorts)
-        otherSortedHostAndPorts.sort()
+        sort(otherSortedHostAndPorts)
 
         return sortedHostAndPorts == otherSortedHostAndPorts
     }

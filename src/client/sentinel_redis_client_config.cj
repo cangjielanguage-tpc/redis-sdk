@@ -160,7 +160,7 @@ public class SentinelRedisClientConfig <: RedisClientConfigBase & Hashable & Equ
         // 先排序再计算HashCode
         let sortedHostAndPorts = ArrayList<HostAndPort>()
         sortedHostAndPorts.add(all: sentinelHostAndPorts)
-        sortedHostAndPorts.sort()
+        sort(sortedHostAndPorts)
         for (hostAndPort in sortedHostAndPorts) {
             hashCode = hashCode + prime * hostAndPort.hashCode()
         }
@@ -282,11 +282,11 @@ public class SentinelRedisClientConfig <: RedisClientConfigBase & Hashable & Equ
 
         let sortedHostAndPorts = ArrayList<HostAndPort>()
         sortedHostAndPorts.add(all: hostAndPorts)
-        sortedHostAndPorts.sort()
+        sort(sortedHostAndPorts)
 
         let otherSortedHostAndPorts = ArrayList<HostAndPort>()
         otherSortedHostAndPorts.add(all: otherHostAndPorts)
-        otherSortedHostAndPorts.sort()
+        sort(otherSortedHostAndPorts)
 
         return sortedHostAndPorts == otherSortedHostAndPorts
     }

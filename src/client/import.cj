@@ -24,8 +24,8 @@
 package redis_sdk.client
 
 internal import std.collection.ArrayList
-internal import std.collection.concurrent.BlockingQueue
 internal import std.collection.concurrent.ConcurrentHashMap
+internal import std.collection.concurrent.LinkedBlockingQueue
 internal import std.collection.HashMap
 internal import std.collection.HashSet
 internal import std.collection.LinkedList
@@ -34,12 +34,14 @@ internal import std.collection.Set
 internal import std.convert.Parsable
 internal import std.net.SocketException
 internal import std.sort.SortExtension
+internal import std.sort.sort
 internal import std.sync.AtomicBool
 internal import std.sync.AtomicInt64
+internal import std.sync.AtomicOptionReference
+internal import std.sync.AtomicReference
 internal import std.sync.AtomicUInt64
-internal import std.sync.ReentrantMutex
-internal import std.sync.ReentrantReadWriteMutex
-internal import std.sync.Monitor
+internal import std.sync.Mutex
+internal import std.sync.ReadWriteLock
 internal import std.sync.IllegalSynchronizationStateException
 internal import std.sync.Timer
 internal import std.time.DateTime

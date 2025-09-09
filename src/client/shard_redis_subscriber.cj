@@ -37,9 +37,9 @@ public class ShardRedisSubscriber <: ShardSubscriber & Resource {
 
     private let ssubscribedChannels = HashSet<String>()
 
-    private let ssubscribedChannelsMutex = ReentrantMutex()
+    private let ssubscribedChannelsMutex = Mutex()
 
-    private let switchModeMutex = ReentrantMutex()
+    private let switchModeMutex = Mutex()
 
     private var inSubscribedMode: Bool = false
 

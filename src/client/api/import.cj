@@ -32,7 +32,7 @@ internal import std.collection.Set
 internal import std.convert.Parsable
 internal import std.math.MathExtension
 internal import std.sync.AtomicBool
-internal import std.sync.Monitor
+internal import std.sync.Mutex
 internal import std.time.DateTime
 internal import std.random.Random
 internal import hyperion.buffer.ByteBuffer
