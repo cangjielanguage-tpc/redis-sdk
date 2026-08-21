@@ -76,6 +76,8 @@ public class RedisCommandBuilder {
 
     private static let jsonCommandsBuilderImpl = JsonCommandsBuilderImpl()
 
+    private static let bloomFilterCommandsBuilderImpl = BloomFilterCommandsBuilderImpl()
+
     private init() {
     }
 
@@ -1067,6 +1069,75 @@ public class RedisCommandBuilder {
 
     public static func jsonResp(key: String): ParameterizedRedisCommand<String> {
         return jsonCommandsBuilderImpl.jsonResp(key)
+    }
+
+    public static func bfadd(key: String, item: String): ParameterizedRedisCommand<Bool> {
+        return bloomFilterCommandsBuilderImpl.bfadd(key, item)
+    }
+
+    public static func bfcard(key: String): ParameterizedRedisCommand<Int64> {
+        return bloomFilterCommandsBuilderImpl.bfcard(key)
+    }
+
+    public static func bfexists(key: String, item: String): ParameterizedRedisCommand<Bool> {
+        return bloomFilterCommandsBuilderImpl.bfexists(key, item)
+    }
+
+    public static func bfinfo(key: String): ParameterizedRedisCommand<BloomFilterInfo> {
+        return bloomFilterCommandsBuilderImpl.bfinfo(key)
+    }
+
+    public static func bfinfo(key: String, section: BloomFilterInfoSection): ParameterizedRedisCommand<Int64> {
+        return bloomFilterCommandsBuilderImpl.bfinfo(key, section)
+    }
+
+    public static func bfinsert(key: String, items: Array<String>): ParameterizedRedisCommand<ArrayList<Bool>> {
+        return bloomFilterCommandsBuilderImpl.bfinsert(key, items)
+    }
+
+    public static func bfinsert(
+        key: String,
+        items: Array<String>,
+        params: BloomFilterInsertParams
+    ): ParameterizedRedisCommand<ArrayList<Bool>> {
+        return bloomFilterCommandsBuilderImpl.bfinsert(key, items, params)
+    }
+
+    public static func bfloadchunk(
+        key: String,
+        iterator: Int64,
+        data: Array<Byte>
+    ): ParameterizedRedisCommand<String> {
+        return bloomFilterCommandsBuilderImpl.bfloadchunk(key, iterator, data)
+    }
+
+    public static func bfmadd(key: String, items: Array<String>): ParameterizedRedisCommand<ArrayList<Bool>> {
+        return bloomFilterCommandsBuilderImpl.bfmadd(key, items)
+    }
+
+    public static func bfmexists(key: String, items: Array<String>): ParameterizedRedisCommand<ArrayList<Bool>> {
+        return bloomFilterCommandsBuilderImpl.bfmexists(key, items)
+    }
+
+    public static func bfreserve(
+        key: String,
+        errorRate: Float64,
+        capacity: Int64
+    ): ParameterizedRedisCommand<String> {
+        return bloomFilterCommandsBuilderImpl.bfreserve(key, errorRate, capacity)
+    }
+
+    public static func bfreserve(
+        key: String,
+        errorRate: Float64,
+        capacity: Int64,
+        params: BloomFilterReserveParams
+    ): ParameterizedRedisCommand<String> {
+        return bloomFilterCommandsBuilderImpl.bfreserve(key, errorRate, capacity, params)
+    }
+
+    public static func bfscandump(key: String, iterator: Int64): ParameterizedRedisCommand<(Int64, ?Array<Byte>)> {
+        return bloomFilterCommandsBuilderImpl.bfscandump(key, iterator)
     }
 
     public static func exists(key: String): ParameterizedRedisCommand<Bool> {

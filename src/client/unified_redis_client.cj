@@ -57,6 +57,8 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
 
     private let jsonCommands: JsonCommandsImpl
 
+    private let bloomFilterCommands: BloomFilterCommandsImpl
+
     public init(clientConfig: RedisClientConfigBase, commandExecutor: CommandExecutor) {
         this.clientConfig = clientConfig
         this.commandExecutor = commandExecutor
@@ -73,6 +75,7 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
         this.streamCommands = StreamCommandsImpl(commandExecutor)
         this.stringCommands = StringCommandsImpl(commandExecutor)
         this.jsonCommands = JsonCommandsImpl(commandExecutor)
+        this.bloomFilterCommands = BloomFilterCommandsImpl(commandExecutor)
     }
 
     public func getCommandExecutor(): CommandExecutor {
@@ -690,6 +693,76 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
     public func jsonResp(key: String): String {
         checkIsInMulti()
         return jsonCommands.jsonResp(key)
+    }
+
+    public func bfadd(key: String, item: String): Bool {
+        checkIsInMulti()
+        return bloomFilterCommands.bfadd(key, item)
+    }
+
+    public func bfcard(key: String): Int64 {
+        checkIsInMulti()
+        return bloomFilterCommands.bfcard(key)
+    }
+
+    public func bfexists(key: String, item: String): Bool {
+        checkIsInMulti()
+        return bloomFilterCommands.bfexists(key, item)
+    }
+
+    public func bfinfo(key: String): BloomFilterInfo {
+        checkIsInMulti()
+        return bloomFilterCommands.bfinfo(key)
+    }
+
+    public func bfinfo(key: String, section: BloomFilterInfoSection): Int64 {
+        checkIsInMulti()
+        return bloomFilterCommands.bfinfo(key, section)
+    }
+
+    public func bfinsert(key: String, items: Array<String>): ArrayList<Bool> {
+        checkIsInMulti()
+        return bloomFilterCommands.bfinsert(key, items)
+    }
+
+    public func bfinsert(key: String, items: Array<String>, params: BloomFilterInsertParams): ArrayList<Bool> {
+        checkIsInMulti()
+        return bloomFilterCommands.bfinsert(key, items, params)
+    }
+
+    public func bfloadchunk(key: String, iterator: Int64, data: Array<Byte>): String {
+        checkIsInMulti()
+        return bloomFilterCommands.bfloadchunk(key, iterator, data)
+    }
+
+    public func bfmadd(key: String, items: Array<String>): ArrayList<Bool> {
+        checkIsInMulti()
+        return bloomFilterCommands.bfmadd(key, items)
+    }
+
+    public func bfmexists(key: String, items: Array<String>): ArrayList<Bool> {
+        checkIsInMulti()
+        return bloomFilterCommands.bfmexists(key, items)
+    }
+
+    public func bfreserve(key: String, errorRate: Float64, capacity: Int64): String {
+        checkIsInMulti()
+        return bloomFilterCommands.bfreserve(key, errorRate, capacity)
+    }
+
+    public func bfreserve(
+        key: String,
+        errorRate: Float64,
+        capacity: Int64,
+        params: BloomFilterReserveParams
+    ): String {
+        checkIsInMulti()
+        return bloomFilterCommands.bfreserve(key, errorRate, capacity, params)
+    }
+
+    public func bfscandump(key: String, iterator: Int64): (Int64, ?Array<Byte>) {
+        checkIsInMulti()
+        return bloomFilterCommands.bfscandump(key, iterator)
     }
 
     public func exists(key: String): Bool {

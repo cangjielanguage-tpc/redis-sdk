@@ -333,6 +333,18 @@ public enum CommandType <: ProtocolKeyword {
     | JSONTYPE
     | JSONRESP
 
+    // Bloom Filter
+    | BFADD
+    | BFCARD
+    | BFEXISTS
+    | BFINFO
+    | BFINSERT
+    | BFLOADCHUNK
+    | BFMADD
+    | BFMEXISTS
+    | BFRESERVE
+    | BFSCANDUMP
+
     // Others
     | TIME
     | WAIT
@@ -661,6 +673,18 @@ public enum CommandType <: ProtocolKeyword {
             case JSONTYPE => "JSON.TYPE"
             case JSONRESP => "JSON.RESP"
 
+            // Bloom Filter
+            case BFADD => "BF.ADD"
+            case BFCARD => "BF.CARD"
+            case BFEXISTS => "BF.EXISTS"
+            case BFINFO => "BF.INFO"
+            case BFINSERT => "BF.INSERT"
+            case BFLOADCHUNK => "BF.LOADCHUNK"
+            case BFMADD => "BF.MADD"
+            case BFMEXISTS => "BF.MEXISTS"
+            case BFRESERVE => "BF.RESERVE"
+            case BFSCANDUMP => "BF.SCANDUMP"
+
             // Others
             case TIME => return "TIME"
             case WAIT => return "WAIT"
@@ -982,6 +1006,18 @@ public enum CommandType <: ProtocolKeyword {
             case "JSON.TOGGLE" => return JSONTOGGLE
             case "JSON.RESP" => return JSONRESP
 
+            // Bloom Filter
+            case "BF.ADD" => return BFADD
+            case "BF.CARD" => return BFCARD
+            case "BF.EXISTS" => return BFEXISTS
+            case "BF.INFO" => return BFINFO
+            case "BF.INSERT" => return BFINSERT
+            case "BF.LOADCHUNK" => return BFLOADCHUNK
+            case "BF.MADD" => return BFMADD
+            case "BF.MEXISTS" => return BFMEXISTS
+            case "BF.RESERVE" => return BFRESERVE
+            case "BF.SCANDUMP" => return BFSCANDUMP
+
             // Others
             case "TIME" => return TIME
             case "WAIT" => return WAIT
@@ -1163,6 +1199,16 @@ public enum CommandKeyword <: ProtocolKeyword & Hashable & Equatable<CommandKeyw
     | SPACE
     | MEMORY
 
+    // Bloom Filter keywords
+    | CAPACITY
+    | ERROR
+    | EXPANSION
+    | NONSCALING
+    | NOCREATE
+    | ITEMS
+    | SIZE
+    | FILTERS
+
     /**
      *
      * @return byte[] encoded representation.
@@ -1333,6 +1379,14 @@ public enum CommandKeyword <: ProtocolKeyword & Hashable & Equatable<CommandKeyw
             case NEWLINE => "NEWLINE"
             case SPACE => "SPACE"
             case MEMORY => "MEMORY"
+            case CAPACITY => "CAPACITY"
+            case ERROR => "ERROR"
+            case EXPANSION => "EXPANSION"
+            case NONSCALING => "NONSCALING"
+            case NOCREATE => "NOCREATE"
+            case ITEMS => "ITEMS"
+            case SIZE => "SIZE"
+            case FILTERS => "FILTERS"
         }
     }
 

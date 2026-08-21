@@ -248,14 +248,39 @@ public class SetCommandsBuilderImpl <: SetCommandsBuilder {
 
 public class ListOfBoolBuilder <: ResponseBuilder<ArrayList<Bool>> {
     public func build(message: RedisMessage): ArrayList<Bool> {
-        let response = ResponseBuilderFactory.listOfIntegerBuilder.build(message)
         let result = ArrayList<Bool>()
-        for (item in response) {
-            match (item) {
-                case 1 => result.add(true)
-                case _ => result.add(false)
+        if (let Some(message) <- (message as ArraysRedisMessage)) {
+            if (message.isNull() || message.getSize() == 0) {
+                return result
             }
+
+            let children = message.getValue()
+            if (let Some(children) <- children) {
+                for (child in children) {
+                    result.add(toBool(child))
+                }
+            }
+            return result
+        } else if (let Some(message) <- (message as ErrorRedisMessage)) {
+            throw RedisException(message.getValue())
         }
-        return result
+
+        throw RedisException("Unsupported message type: ${message.getType()}")
+    }
+
+    private static func toBool(redisMessage: RedisMessage): Bool {
+        if (let Some(integerMessage) <- (redisMessage as IntegerRedisMessage)) {
+            match (integerMessage.getValue()) {
+                case 0 => return false
+                case 1 => return true
+                case _ => throw RedisException("Invalid integer ${integerMessage.getValue()} for bool response")
+            }
+        } else if (let Some(boolMessage) <- (redisMessage as BooleanRedisMessage)) {
+            return boolMessage.getValue()
+        } else if (let Some(errorMesage) <- (redisMessage as ErrorRedisMessage)) {
+            throw RedisException(errorMesage.getValue())
+        }
+
+        throw RedisException("Incompatible type, ${redisMessage.getType()} is not the expect type")
     }
 }

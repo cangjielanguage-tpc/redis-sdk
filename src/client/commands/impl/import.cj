@@ -33,5 +33,7 @@ internal import std.collection.Set
 internal import std.convert.Parsable
 internal import std.sync.AtomicBool
 internal import std.sync.Mutex
+internal import hyperion.logadapter.Logger
+internal import hyperion.logadapter.LoggerFactory
 internal import redis_sdk.client.api.*
 internal import redis_sdk.client.commands.*
