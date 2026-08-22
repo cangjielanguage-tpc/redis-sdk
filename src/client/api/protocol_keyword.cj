@@ -345,6 +345,20 @@ public enum CommandType <: ProtocolKeyword {
     | BFRESERVE
     | BFSCANDUMP
 
+    // Cuckoo Filter
+    | CFADD
+    | CFADDNX
+    | CFCOUNT
+    | CFDEL
+    | CFEXISTS
+    | CFINFO
+    | CFINSERT
+    | CFINSERTNX
+    | CFLOADCHUNK
+    | CFMEXISTS
+    | CFRESERVE
+    | CFSCANDUMP
+
     // Others
     | TIME
     | WAIT
@@ -685,6 +699,20 @@ public enum CommandType <: ProtocolKeyword {
             case BFRESERVE => "BF.RESERVE"
             case BFSCANDUMP => "BF.SCANDUMP"
 
+            // Cuckoo Filter
+            case CFADD => "CF.ADD"
+            case CFADDNX => "CF.ADDNX"
+            case CFCOUNT => "CF.COUNT"
+            case CFDEL => "CF.DEL"
+            case CFEXISTS => "CF.EXISTS"
+            case CFINFO => "CF.INFO"
+            case CFINSERT => "CF.INSERT"
+            case CFINSERTNX => "CF.INSERTNX"
+            case CFLOADCHUNK => "CF.LOADCHUNK"
+            case CFMEXISTS => "CF.MEXISTS"
+            case CFRESERVE => "CF.RESERVE"
+            case CFSCANDUMP => "CF.SCANDUMP"
+
             // Others
             case TIME => return "TIME"
             case WAIT => return "WAIT"
@@ -1018,6 +1046,20 @@ public enum CommandType <: ProtocolKeyword {
             case "BF.RESERVE" => return BFRESERVE
             case "BF.SCANDUMP" => return BFSCANDUMP
 
+            // Cuckoo Filter
+            case "CF.ADD" => return CFADD
+            case "CF.ADDNX" => return CFADDNX
+            case "CF.COUNT" => return CFCOUNT
+            case "CF.DEL" => return CFDEL
+            case "CF.EXISTS" => return CFEXISTS
+            case "CF.INFO" => return CFINFO
+            case "CF.INSERT" => return CFINSERT
+            case "CF.INSERTNX" => return CFINSERTNX
+            case "CF.LOADCHUNK" => return CFLOADCHUNK
+            case "CF.MEXISTS" => return CFMEXISTS
+            case "CF.RESERVE" => return CFRESERVE
+            case "CF.SCANDUMP" => return CFSCANDUMP
+
             // Others
             case "TIME" => return TIME
             case "WAIT" => return WAIT
@@ -1209,6 +1251,10 @@ public enum CommandKeyword <: ProtocolKeyword & Hashable & Equatable<CommandKeyw
     | SIZE
     | FILTERS
 
+    // Cuckoo Filter keywords
+    | BUCKETSIZE
+    | MAXITERATIONS
+
     /**
      *
      * @return byte[] encoded representation.
@@ -1387,6 +1433,8 @@ public enum CommandKeyword <: ProtocolKeyword & Hashable & Equatable<CommandKeyw
             case ITEMS => "ITEMS"
             case SIZE => "SIZE"
             case FILTERS => "FILTERS"
+            case BUCKETSIZE => "BUCKETSIZE"
+            case MAXITERATIONS => "MAXITERATIONS"
         }
     }
 

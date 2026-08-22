@@ -59,6 +59,8 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
 
     private let bloomFilterCommands: BloomFilterCommandsImpl
 
+    private let cuckooFilterCommands: CuckooFilterCommandsImpl
+
     public init(clientConfig: RedisClientConfigBase, commandExecutor: CommandExecutor) {
         this.clientConfig = clientConfig
         this.commandExecutor = commandExecutor
@@ -76,6 +78,7 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
         this.stringCommands = StringCommandsImpl(commandExecutor)
         this.jsonCommands = JsonCommandsImpl(commandExecutor)
         this.bloomFilterCommands = BloomFilterCommandsImpl(commandExecutor)
+        this.cuckooFilterCommands = CuckooFilterCommandsImpl(commandExecutor)
     }
 
     public func getCommandExecutor(): CommandExecutor {
@@ -763,6 +766,81 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
     public func bfscandump(key: String, iterator: Int64): (Int64, ?Array<Byte>) {
         checkIsInMulti()
         return bloomFilterCommands.bfscandump(key, iterator)
+    }
+
+    public func cfadd(key: String, item: String): Bool {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfadd(key, item)
+    }
+
+    public func cfaddnx(key: String, item: String): Bool {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfaddnx(key, item)
+    }
+
+    public func cfcount(key: String, item: String): Int64 {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfcount(key, item)
+    }
+
+    public func cfdel(key: String, item: String): Bool {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfdel(key, item)
+    }
+
+    public func cfexists(key: String, item: String): Bool {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfexists(key, item)
+    }
+
+    public func cfinfo(key: String): CuckooFilterInfo {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfinfo(key)
+    }
+
+    public func cfinsert(key: String, items: Array<String>): ArrayList<Int64> {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfinsert(key, items)
+    }
+
+    public func cfinsert(key: String, items: Array<String>, params: CuckooFilterInsertParams): ArrayList<Int64> {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfinsert(key, items, params)
+    }
+
+    public func cfinsertnx(key: String, items: Array<String>): ArrayList<Int64> {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfinsertnx(key, items)
+    }
+
+    public func cfinsertnx(key: String, items: Array<String>, params: CuckooFilterInsertParams): ArrayList<Int64> {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfinsertnx(key, items, params)
+    }
+
+    public func cfloadchunk(key: String, iterator: Int64, data: Array<Byte>): String {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfloadchunk(key, iterator, data)
+    }
+
+    public func cfmexists(key: String, items: Array<String>): ArrayList<Bool> {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfmexists(key, items)
+    }
+
+    public func cfreserve(key: String, capacity: Int64): String {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfreserve(key, capacity)
+    }
+
+    public func cfreserve(key: String, capacity: Int64, params: CuckooFilterReserveParams): String {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfreserve(key, capacity, params)
+    }
+
+    public func cfscandump(key: String, iterator: Int64): (Int64, ?Array<Byte>) {
+        checkIsInMulti()
+        return cuckooFilterCommands.cfscandump(key, iterator)
     }
 
     public func exists(key: String): Bool {

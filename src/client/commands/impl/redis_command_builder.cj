@@ -78,6 +78,8 @@ public class RedisCommandBuilder {
 
     private static let bloomFilterCommandsBuilderImpl = BloomFilterCommandsBuilderImpl()
 
+    private static let cuckooFilterCommandsBuilderImpl = CuckooFilterCommandsBuilderImpl()
+
     private init() {
     }
 
@@ -1138,6 +1140,82 @@ public class RedisCommandBuilder {
 
     public static func bfscandump(key: String, iterator: Int64): ParameterizedRedisCommand<(Int64, ?Array<Byte>)> {
         return bloomFilterCommandsBuilderImpl.bfscandump(key, iterator)
+    }
+
+    public static func cfadd(key: String, item: String): ParameterizedRedisCommand<Bool> {
+        return cuckooFilterCommandsBuilderImpl.cfadd(key, item)
+    }
+
+    public static func cfaddnx(key: String, item: String): ParameterizedRedisCommand<Bool> {
+        return cuckooFilterCommandsBuilderImpl.cfaddnx(key, item)
+    }
+
+    public static func cfcount(key: String, item: String): ParameterizedRedisCommand<Int64> {
+        return cuckooFilterCommandsBuilderImpl.cfcount(key, item)
+    }
+
+    public static func cfdel(key: String, item: String): ParameterizedRedisCommand<Bool> {
+        return cuckooFilterCommandsBuilderImpl.cfdel(key, item)
+    }
+
+    public static func cfexists(key: String, item: String): ParameterizedRedisCommand<Bool> {
+        return cuckooFilterCommandsBuilderImpl.cfexists(key, item)
+    }
+
+    public static func cfinfo(key: String): ParameterizedRedisCommand<CuckooFilterInfo> {
+        return cuckooFilterCommandsBuilderImpl.cfinfo(key)
+    }
+
+    public static func cfinsert(key: String, items: Array<String>): ParameterizedRedisCommand<ArrayList<Int64>> {
+        return cuckooFilterCommandsBuilderImpl.cfinsert(key, items)
+    }
+
+    public static func cfinsert(
+        key: String,
+        items: Array<String>,
+        params: CuckooFilterInsertParams
+    ): ParameterizedRedisCommand<ArrayList<Int64>> {
+        return cuckooFilterCommandsBuilderImpl.cfinsert(key, items, params)
+    }
+
+    public static func cfinsertnx(key: String, items: Array<String>): ParameterizedRedisCommand<ArrayList<Int64>> {
+        return cuckooFilterCommandsBuilderImpl.cfinsertnx(key, items)
+    }
+
+    public static func cfinsertnx(
+        key: String,
+        items: Array<String>,
+        params: CuckooFilterInsertParams
+    ): ParameterizedRedisCommand<ArrayList<Int64>> {
+        return cuckooFilterCommandsBuilderImpl.cfinsertnx(key, items, params)
+    }
+
+    public static func cfloadchunk(
+        key: String,
+        iterator: Int64,
+        data: Array<Byte>
+    ): ParameterizedRedisCommand<String> {
+        return cuckooFilterCommandsBuilderImpl.cfloadchunk(key, iterator, data)
+    }
+
+    public static func cfmexists(key: String, items: Array<String>): ParameterizedRedisCommand<ArrayList<Bool>> {
+        return cuckooFilterCommandsBuilderImpl.cfmexists(key, items)
+    }
+
+    public static func cfreserve(key: String, capacity: Int64): ParameterizedRedisCommand<String> {
+        return cuckooFilterCommandsBuilderImpl.cfreserve(key, capacity)
+    }
+
+    public static func cfreserve(
+        key: String,
+        capacity: Int64,
+        params: CuckooFilterReserveParams
+    ): ParameterizedRedisCommand<String> {
+        return cuckooFilterCommandsBuilderImpl.cfreserve(key, capacity, params)
+    }
+
+    public static func cfscandump(key: String, iterator: Int64): ParameterizedRedisCommand<(Int64, ?Array<Byte>)> {
+        return cuckooFilterCommandsBuilderImpl.cfscandump(key, iterator)
     }
 
     public static func exists(key: String): ParameterizedRedisCommand<Bool> {
