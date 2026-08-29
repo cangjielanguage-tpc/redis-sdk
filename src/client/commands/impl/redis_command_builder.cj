@@ -80,6 +80,8 @@ public class RedisCommandBuilder {
 
     private static let cuckooFilterCommandsBuilderImpl = CuckooFilterCommandsBuilderImpl()
 
+    private static let searchCommandsBuilderImpl = SearchCommandsBuilderImpl()
+
     private init() {
     }
 
@@ -1216,6 +1218,192 @@ public class RedisCommandBuilder {
 
     public static func cfscandump(key: String, iterator: Int64): ParameterizedRedisCommand<(Int64, ?Array<Byte>)> {
         return cuckooFilterCommandsBuilderImpl.cfscandump(key, iterator)
+    }
+
+    public static func ftList(): ParameterizedRedisCommand<HashSet<String>> {
+        return searchCommandsBuilderImpl.ftList()
+    }
+
+    public static func ftAggregate(index: String, query: String): ParameterizedRedisCommand<AggregateResult> {
+        return searchCommandsBuilderImpl.ftAggregate(index, query)
+    }
+
+    public static func ftAggregate(
+        index: String,
+        query: String,
+        params: AggregateParams
+    ): ParameterizedRedisCommand<AggregateResult> {
+        return searchCommandsBuilderImpl.ftAggregate(index, query, params)
+    }
+
+    public static func ftAliasAdd(alias: String, index: String): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftAliasAdd(alias, index)
+    }
+
+    public static func ftAliasDel(alias: String): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftAliasDel(alias)
+    }
+
+    public static func ftAliasUpdate(alias: String, index: String): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftAliasUpdate(alias, index)
+    }
+
+    public static func ftAlter(index: String, fields: Array<SearchSchemaField>): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftAlter(index, fields)
+    }
+
+    public static func ftAlter(
+        index: String,
+        fields: Array<SearchSchemaField>,
+        skipInitialScan: Bool
+    ): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftAlter(index, fields, skipInitialScan)
+    }
+
+    public static func ftConfigGet(option: String): ParameterizedRedisCommand<HashMap<String, ?String>> {
+        return searchCommandsBuilderImpl.ftConfigGet(option)
+    }
+
+    public static func ftConfigSet(option: String, value: String): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftConfigSet(option, value)
+    }
+
+    public static func ftCreate(index: String, schema: Array<SearchSchemaField>): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftCreate(index, schema)
+    }
+
+    public static func ftCreate(
+        index: String,
+        params: SearchCreateParams,
+        schema: Array<SearchSchemaField>
+    ): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftCreate(index, params, schema)
+    }
+
+    public static func ftCursorDel(index: String, cursorId: Int64): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftCursorDel(index, cursorId)
+    }
+
+    public static func ftCursorRead(index: String, cursorId: Int64): ParameterizedRedisCommand<AggregateResult> {
+        return searchCommandsBuilderImpl.ftCursorRead(index, cursorId)
+    }
+
+    public static func ftCursorRead(
+        index: String,
+        cursorId: Int64,
+        count: Int64
+    ): ParameterizedRedisCommand<AggregateResult> {
+        return searchCommandsBuilderImpl.ftCursorRead(index, cursorId, count)
+    }
+
+    public static func ftDictAdd(dict: String, terms: Array<String>): ParameterizedRedisCommand<Int64> {
+        return searchCommandsBuilderImpl.ftDictAdd(dict, terms)
+    }
+
+    public static func ftDictDel(dict: String, terms: Array<String>): ParameterizedRedisCommand<Int64> {
+        return searchCommandsBuilderImpl.ftDictDel(dict, terms)
+    }
+
+    public static func ftDictDump(dict: String): ParameterizedRedisCommand<ArrayList<String>> {
+        return searchCommandsBuilderImpl.ftDictDump(dict)
+    }
+
+    public static func ftDropIndex(index: String): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftDropIndex(index)
+    }
+
+    public static func ftDropIndex(index: String, deleteDocs: Bool): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftDropIndex(index, deleteDocs)
+    }
+
+    public static func ftExplain(index: String, query: String): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftExplain(index, query)
+    }
+
+    public static func ftExplain(index: String, query: String, dialect: Int64): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftExplain(index, query, dialect)
+    }
+
+    public static func ftExplainCli(index: String, query: String): ParameterizedRedisCommand<ArrayList<String>> {
+        return searchCommandsBuilderImpl.ftExplainCli(index, query)
+    }
+
+    public static func ftExplainCli(
+        index: String,
+        query: String,
+        dialect: Int64
+    ): ParameterizedRedisCommand<ArrayList<String>> {
+        return searchCommandsBuilderImpl.ftExplainCli(index, query, dialect)
+    }
+
+    public static func ftInfo(index: String): ParameterizedRedisCommand<HashMap<String, Any>> {
+        return searchCommandsBuilderImpl.ftInfo(index)
+    }
+
+    public static func ftProfile(
+        index: String,
+        queryType: SearchProfileType,
+        query: String
+    ): ParameterizedRedisCommand<SearchProfileResult> {
+        return searchCommandsBuilderImpl.ftProfile(index, queryType, query)
+    }
+
+    public static func ftProfile(
+        index: String,
+        queryType: SearchProfileType,
+        query: String,
+        limited: Bool
+    ): ParameterizedRedisCommand<SearchProfileResult> {
+        return searchCommandsBuilderImpl.ftProfile(index, queryType, query, limited)
+    }
+
+    public static func ftSearch(index: String, query: String): ParameterizedRedisCommand<SearchResult> {
+        return searchCommandsBuilderImpl.ftSearch(index, query)
+    }
+
+    public static func ftSearch(
+        index: String,
+        query: String,
+        params: SearchParams
+    ): ParameterizedRedisCommand<SearchResult> {
+        return searchCommandsBuilderImpl.ftSearch(index, query, params)
+    }
+
+    public static func ftSpellCheck(index: String, query: String): ParameterizedRedisCommand<ArrayList<SpellCheckResult>> {
+        return searchCommandsBuilderImpl.ftSpellCheck(index, query)
+    }
+
+    public static func ftSpellCheck(
+        index: String,
+        query: String,
+        params: SpellCheckParams
+    ): ParameterizedRedisCommand<ArrayList<SpellCheckResult>> {
+        return searchCommandsBuilderImpl.ftSpellCheck(index, query, params)
+    }
+
+    public static func ftSynDump(index: String): ParameterizedRedisCommand<HashMap<String, ArrayList<String>>> {
+        return searchCommandsBuilderImpl.ftSynDump(index)
+    }
+
+    public static func ftSynUpdate(
+        index: String,
+        synonymGroupId: String,
+        terms: Array<String>
+    ): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftSynUpdate(index, synonymGroupId, terms)
+    }
+
+    public static func ftSynUpdate(
+        index: String,
+        synonymGroupId: String,
+        terms: Array<String>,
+        skipInitialScan: Bool
+    ): ParameterizedRedisCommand<String> {
+        return searchCommandsBuilderImpl.ftSynUpdate(index, synonymGroupId, terms, skipInitialScan)
+    }
+
+    public static func ftTagVals(index: String, fieldName: String): ParameterizedRedisCommand<HashSet<String>> {
+        return searchCommandsBuilderImpl.ftTagVals(index, fieldName)
     }
 
     public static func exists(key: String): ParameterizedRedisCommand<Bool> {

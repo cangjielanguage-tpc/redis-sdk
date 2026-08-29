@@ -61,6 +61,8 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
 
     private let cuckooFilterCommands: CuckooFilterCommandsImpl
 
+    private let searchCommands: SearchCommandsImpl
+
     public init(clientConfig: RedisClientConfigBase, commandExecutor: CommandExecutor) {
         this.clientConfig = clientConfig
         this.commandExecutor = commandExecutor
@@ -79,6 +81,7 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
         this.jsonCommands = JsonCommandsImpl(commandExecutor)
         this.bloomFilterCommands = BloomFilterCommandsImpl(commandExecutor)
         this.cuckooFilterCommands = CuckooFilterCommandsImpl(commandExecutor)
+        this.searchCommands = SearchCommandsImpl(commandExecutor)
     }
 
     public func getCommandExecutor(): CommandExecutor {
@@ -841,6 +844,186 @@ public open class UnifiedRedisClient <: UnifiedRedisCommands & Resource {
     public func cfscandump(key: String, iterator: Int64): (Int64, ?Array<Byte>) {
         checkIsInMulti()
         return cuckooFilterCommands.cfscandump(key, iterator)
+    }
+
+    public func ftList(): HashSet<String> {
+        checkIsInMulti()
+        return searchCommands.ftList()
+    }
+
+    public func ftAggregate(index: String, query: String): AggregateResult {
+        checkIsInMulti()
+        return searchCommands.ftAggregate(index, query)
+    }
+
+    public func ftAggregate(index: String, query: String, params: AggregateParams): AggregateResult {
+        checkIsInMulti()
+        return searchCommands.ftAggregate(index, query, params)
+    }
+
+    public func ftAliasAdd(alias: String, index: String): String {
+        checkIsInMulti()
+        return searchCommands.ftAliasAdd(alias, index)
+    }
+
+    public func ftAliasDel(alias: String): String {
+        checkIsInMulti()
+        return searchCommands.ftAliasDel(alias)
+    }
+
+    public func ftAliasUpdate(alias: String, index: String): String {
+        checkIsInMulti()
+        return searchCommands.ftAliasUpdate(alias, index)
+    }
+
+    public func ftAlter(index: String, fields: Array<SearchSchemaField>): String {
+        checkIsInMulti()
+        return searchCommands.ftAlter(index, fields)
+    }
+
+    public func ftAlter(index: String, fields: Array<SearchSchemaField>, skipInitialScan: Bool): String {
+        checkIsInMulti()
+        return searchCommands.ftAlter(index, fields, skipInitialScan)
+    }
+
+    public func ftConfigGet(option: String): HashMap<String, ?String> {
+        checkIsInMulti()
+        return searchCommands.ftConfigGet(option)
+    }
+
+    public func ftConfigSet(option: String, value: String): String {
+        checkIsInMulti()
+        return searchCommands.ftConfigSet(option, value)
+    }
+
+    public func ftCreate(index: String, schema: Array<SearchSchemaField>): String {
+        checkIsInMulti()
+        return searchCommands.ftCreate(index, schema)
+    }
+
+    public func ftCreate(index: String, params: SearchCreateParams, schema: Array<SearchSchemaField>): String {
+        checkIsInMulti()
+        return searchCommands.ftCreate(index, params, schema)
+    }
+
+    public func ftCursorDel(index: String, cursorId: Int64): String {
+        checkIsInMulti()
+        return searchCommands.ftCursorDel(index, cursorId)
+    }
+
+    public func ftCursorRead(index: String, cursorId: Int64): AggregateResult {
+        checkIsInMulti()
+        return searchCommands.ftCursorRead(index, cursorId)
+    }
+
+    public func ftCursorRead(index: String, cursorId: Int64, count: Int64): AggregateResult {
+        checkIsInMulti()
+        return searchCommands.ftCursorRead(index, cursorId, count)
+    }
+
+    public func ftDictAdd(dict: String, terms: Array<String>): Int64 {
+        checkIsInMulti()
+        return searchCommands.ftDictAdd(dict, terms)
+    }
+
+    public func ftDictDel(dict: String, terms: Array<String>): Int64 {
+        checkIsInMulti()
+        return searchCommands.ftDictDel(dict, terms)
+    }
+
+    public func ftDictDump(dict: String): ArrayList<String> {
+        checkIsInMulti()
+        return searchCommands.ftDictDump(dict)
+    }
+
+    public func ftDropIndex(index: String): String {
+        checkIsInMulti()
+        return searchCommands.ftDropIndex(index)
+    }
+
+    public func ftDropIndex(index: String, deleteDocs: Bool): String {
+        checkIsInMulti()
+        return searchCommands.ftDropIndex(index, deleteDocs)
+    }
+
+    public func ftExplain(index: String, query: String): String {
+        checkIsInMulti()
+        return searchCommands.ftExplain(index, query)
+    }
+
+    public func ftExplain(index: String, query: String, dialect: Int64): String {
+        checkIsInMulti()
+        return searchCommands.ftExplain(index, query, dialect)
+    }
+
+    public func ftExplainCli(index: String, query: String): ArrayList<String> {
+        checkIsInMulti()
+        return searchCommands.ftExplainCli(index, query)
+    }
+
+    public func ftExplainCli(index: String, query: String, dialect: Int64): ArrayList<String> {
+        checkIsInMulti()
+        return searchCommands.ftExplainCli(index, query, dialect)
+    }
+
+    public func ftInfo(index: String): HashMap<String, Any> {
+        checkIsInMulti()
+        return searchCommands.ftInfo(index)
+    }
+
+    public func ftProfile(index: String, queryType: SearchProfileType, query: String): SearchProfileResult {
+        checkIsInMulti()
+        return searchCommands.ftProfile(index, queryType, query)
+    }
+
+    public func ftProfile(
+        index: String,
+        queryType: SearchProfileType,
+        query: String,
+        limited: Bool
+    ): SearchProfileResult {
+        checkIsInMulti()
+        return searchCommands.ftProfile(index, queryType, query, limited)
+    }
+
+    public func ftSearch(index: String, query: String): SearchResult {
+        checkIsInMulti()
+        return searchCommands.ftSearch(index, query)
+    }
+
+    public func ftSearch(index: String, query: String, params: SearchParams): SearchResult {
+        checkIsInMulti()
+        return searchCommands.ftSearch(index, query, params)
+    }
+
+    public func ftSpellCheck(index: String, query: String): ArrayList<SpellCheckResult> {
+        checkIsInMulti()
+        return searchCommands.ftSpellCheck(index, query)
+    }
+
+    public func ftSpellCheck(index: String, query: String, params: SpellCheckParams): ArrayList<SpellCheckResult> {
+        checkIsInMulti()
+        return searchCommands.ftSpellCheck(index, query, params)
+    }
+
+    public func ftSynDump(index: String): HashMap<String, ArrayList<String>> {
+        checkIsInMulti()
+        return searchCommands.ftSynDump(index)
+    }
+
+    public func ftSynUpdate(index: String, synonymGroupId: String, terms: Array<String>): String {
+        checkIsInMulti()
+        return searchCommands.ftSynUpdate(index, synonymGroupId, terms)
+    }
+
+    public func ftSynUpdate(index: String, synonymGroupId: String, terms: Array<String>, skipInitialScan: Bool): String {
+        checkIsInMulti()
+        return searchCommands.ftSynUpdate(index, synonymGroupId, terms, skipInitialScan)
+    }
+
+    public func ftTagVals(index: String, fieldName: String): HashSet<String> {
+        checkIsInMulti()
+        return searchCommands.ftTagVals(index, fieldName)
     }
 
     public func exists(key: String): Bool {

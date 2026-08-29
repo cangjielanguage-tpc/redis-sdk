@@ -359,6 +359,30 @@ public enum CommandType <: ProtocolKeyword {
     | CFRESERVE
     | CFSCANDUMP
 
+    // Search
+    | FT_LIST
+    | FTAGGREGATE
+    | FTALIASADD
+    | FTALIASDEL
+    | FTALIASUPDATE
+    | FTALTER
+    | FTCONFIG
+    | FTCREATE
+    | FTCURSOR
+    | FTDICTADD
+    | FTDICTDEL
+    | FTDICTDUMP
+    | FTDROPINDEX
+    | FTEXPLAIN
+    | FTEXPLAINCLI
+    | FTINFO
+    | FTPROFILE
+    | FTSEARCH
+    | FTSPELLCHECK
+    | FTSYNDUMP
+    | FTSYNUPDATE
+    | FTTAGVALS
+
     // Others
     | TIME
     | WAIT
@@ -713,6 +737,30 @@ public enum CommandType <: ProtocolKeyword {
             case CFRESERVE => "CF.RESERVE"
             case CFSCANDUMP => "CF.SCANDUMP"
 
+            // Search
+            case FT_LIST => "FT._LIST"
+            case FTAGGREGATE => "FT.AGGREGATE"
+            case FTALIASADD => "FT.ALIASADD"
+            case FTALIASDEL => "FT.ALIASDEL"
+            case FTALIASUPDATE => "FT.ALIASUPDATE"
+            case FTALTER => "FT.ALTER"
+            case FTCONFIG => "FT.CONFIG"
+            case FTCREATE => "FT.CREATE"
+            case FTCURSOR => "FT.CURSOR"
+            case FTDICTADD => "FT.DICTADD"
+            case FTDICTDEL => "FT.DICTDEL"
+            case FTDICTDUMP => "FT.DICTDUMP"
+            case FTDROPINDEX => "FT.DROPINDEX"
+            case FTEXPLAIN => "FT.EXPLAIN"
+            case FTEXPLAINCLI => "FT.EXPLAINCLI"
+            case FTINFO => "FT.INFO"
+            case FTPROFILE => "FT.PROFILE"
+            case FTSEARCH => "FT.SEARCH"
+            case FTSPELLCHECK => "FT.SPELLCHECK"
+            case FTSYNDUMP => "FT.SYNDUMP"
+            case FTSYNUPDATE => "FT.SYNUPDATE"
+            case FTTAGVALS => "FT.TAGVALS"
+
             // Others
             case TIME => return "TIME"
             case WAIT => return "WAIT"
@@ -1060,6 +1108,30 @@ public enum CommandType <: ProtocolKeyword {
             case "CF.RESERVE" => return CFRESERVE
             case "CF.SCANDUMP" => return CFSCANDUMP
 
+            // Search
+            case "FT._LIST" => return FT_LIST
+            case "FT.AGGREGATE" => return FTAGGREGATE
+            case "FT.ALIASADD" => return FTALIASADD
+            case "FT.ALIASDEL" => return FTALIASDEL
+            case "FT.ALIASUPDATE" => return FTALIASUPDATE
+            case "FT.ALTER" => return FTALTER
+            case "FT.CONFIG" => return FTCONFIG
+            case "FT.CREATE" => return FTCREATE
+            case "FT.CURSOR" => return FTCURSOR
+            case "FT.DICTADD" => return FTDICTADD
+            case "FT.DICTDEL" => return FTDICTDEL
+            case "FT.DICTDUMP" => return FTDICTDUMP
+            case "FT.DROPINDEX" => return FTDROPINDEX
+            case "FT.EXPLAIN" => return FTEXPLAIN
+            case "FT.EXPLAINCLI" => return FTEXPLAINCLI
+            case "FT.INFO" => return FTINFO
+            case "FT.PROFILE" => return FTPROFILE
+            case "FT.SEARCH" => return FTSEARCH
+            case "FT.SPELLCHECK" => return FTSPELLCHECK
+            case "FT.SYNDUMP" => return FTSYNDUMP
+            case "FT.SYNUPDATE" => return FTSYNUPDATE
+            case "FT.TAGVALS" => return FTTAGVALS
+
             // Others
             case "TIME" => return TIME
             case "WAIT" => return WAIT
@@ -1255,6 +1327,81 @@ public enum CommandKeyword <: ProtocolKeyword & Hashable & Equatable<CommandKeyw
     | BUCKETSIZE
     | MAXITERATIONS
 
+    // Search keywords
+    | ADD
+    | ADDSCORES
+    | APPLY
+    | AS
+    | CASESENSITIVE
+    | DD
+    | DEL
+    | DIALECT
+    | DISTANCE
+    | EXCLUDE
+    | EXPANDER
+    | FIELDS
+    | FRAGS
+    | GEO
+    | GEOFILTER
+    | GEOSHAPE
+    | GROUPBY
+    | HASH
+    | HIGHLIGHT
+    | INCLUDE
+    | INDEXEMPTY
+    | INDEXMISSING
+    | INFIELDS
+    | INKEYS
+    | INORDER
+    | JSON
+    | LANGUAGE
+    | LANGUAGE_FIELD
+    | LIMITED
+    | MAX
+    | MAXIDLE
+    | MAXTEXTFIELDS
+    | NOCONTENT
+    | NOFREQS
+    | NOFIELDS
+    | NOHL
+    | NOINDEX
+    | NOOFFSETS
+    | NOSTEM
+    | NOSTOPWORDS
+    | NUMERIC
+    | PAYLOAD_FIELD
+    | PARAMS
+    | PHONETIC
+    | PREFIX
+    | QUERY
+    | READ
+    | REDUCE
+    | RETURN
+    | SCHEMA
+    | SCORE
+    | SCORE_FIELD
+    | SCORER
+    | SEARCH
+    | SEPARATOR
+    | SKIPINITIALSCAN
+    | SLOP
+    | SORTABLE
+    | SORTBY
+    | STOPWORDS
+    | SUMMARIZE
+    | TAG
+    | TAGS
+    | TEMPORARY
+    | TERMS
+    | TEXT
+    | UNF
+    | VECTOR
+    | VERBATIM
+    | WEIGHT
+    | WITHCURSOR
+    | WITHPAYLOADS
+    | WITHSUFFIXTRIE
+
     /**
      *
      * @return byte[] encoded representation.
@@ -1435,6 +1582,79 @@ public enum CommandKeyword <: ProtocolKeyword & Hashable & Equatable<CommandKeyw
             case FILTERS => "FILTERS"
             case BUCKETSIZE => "BUCKETSIZE"
             case MAXITERATIONS => "MAXITERATIONS"
+            case ADD => "ADD"
+            case ADDSCORES => "ADDSCORES"
+            case APPLY => "APPLY"
+            case AS => "AS"
+            case CASESENSITIVE => "CASESENSITIVE"
+            case DD => "DD"
+            case DEL => "DEL"
+            case DIALECT => "DIALECT"
+            case DISTANCE => "DISTANCE"
+            case EXCLUDE => "EXCLUDE"
+            case EXPANDER => "EXPANDER"
+            case FIELDS => "FIELDS"
+            case FRAGS => "FRAGS"
+            case GEO => "GEO"
+            case GEOFILTER => "GEOFILTER"
+            case GEOSHAPE => "GEOSHAPE"
+            case GROUPBY => "GROUPBY"
+            case HASH => "HASH"
+            case HIGHLIGHT => "HIGHLIGHT"
+            case INCLUDE => "INCLUDE"
+            case INDEXEMPTY => "INDEXEMPTY"
+            case INDEXMISSING => "INDEXMISSING"
+            case INFIELDS => "INFIELDS"
+            case INKEYS => "INKEYS"
+            case INORDER => "INORDER"
+            case JSON => "JSON"
+            case LANGUAGE => "LANGUAGE"
+            case LANGUAGE_FIELD => "LANGUAGE_FIELD"
+            case LIMITED => "LIMITED"
+            case MAX => "MAX"
+            case MAXIDLE => "MAXIDLE"
+            case MAXTEXTFIELDS => "MAXTEXTFIELDS"
+            case NOCONTENT => "NOCONTENT"
+            case NOFREQS => "NOFREQS"
+            case NOFIELDS => "NOFIELDS"
+            case NOHL => "NOHL"
+            case NOINDEX => "NOINDEX"
+            case NOOFFSETS => "NOOFFSETS"
+            case NOSTEM => "NOSTEM"
+            case NOSTOPWORDS => "NOSTOPWORDS"
+            case NUMERIC => "NUMERIC"
+            case PAYLOAD_FIELD => "PAYLOAD_FIELD"
+            case PARAMS => "PARAMS"
+            case PHONETIC => "PHONETIC"
+            case PREFIX => "PREFIX"
+            case QUERY => "QUERY"
+            case READ => "READ"
+            case REDUCE => "REDUCE"
+            case RETURN => "RETURN"
+            case SCHEMA => "SCHEMA"
+            case SCORE => "SCORE"
+            case SCORE_FIELD => "SCORE_FIELD"
+            case SCORER => "SCORER"
+            case SEARCH => "SEARCH"
+            case SEPARATOR => "SEPARATOR"
+            case SKIPINITIALSCAN => "SKIPINITIALSCAN"
+            case SLOP => "SLOP"
+            case SORTABLE => "SORTABLE"
+            case SORTBY => "SORTBY"
+            case STOPWORDS => "STOPWORDS"
+            case SUMMARIZE => "SUMMARIZE"
+            case TAG => "TAG"
+            case TAGS => "TAGS"
+            case TEMPORARY => "TEMPORARY"
+            case TERMS => "TERMS"
+            case TEXT => "TEXT"
+            case UNF => "UNF"
+            case VECTOR => "VECTOR"
+            case VERBATIM => "VERBATIM"
+            case WEIGHT => "WEIGHT"
+            case WITHCURSOR => "WITHCURSOR"
+            case WITHPAYLOADS => "WITHPAYLOADS"
+            case WITHSUFFIXTRIE => "WITHSUFFIXTRIE"
         }
     }
 
